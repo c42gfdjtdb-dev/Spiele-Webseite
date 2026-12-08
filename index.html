@@ -13,296 +13,157 @@
       font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      min-width: 320px;
-      min-height: 100vh;
-      margin: 0;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, .34), transparent 24rem),
-        radial-gradient(circle at 88% 82%, rgba(168, 85, 247, .28), transparent 26rem),
-        radial-gradient(circle at 70% 8%, rgba(56, 189, 248, .18), transparent 20rem),
-        linear-gradient(145deg, #070916 0%, #11142b 48%, #090b18 100%);
-      background-attachment: fixed;
+      min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden;
+      background: radial-gradient(circle at 12% 18%, rgba(99,102,241,.34), transparent 24rem), radial-gradient(circle at 88% 82%, rgba(168,85,247,.28), transparent 26rem), linear-gradient(145deg,#070916,#11142b 48%,#090b18);
     }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      width: 34rem;
-      height: 34rem;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .16;
-      pointer-events: none;
-      animation: drift 14s ease-in-out infinite alternate;
-    }
-
-    body::before {
-      top: -18rem;
-      right: -8rem;
-      background: #22d3ee;
-    }
-
-    body::after {
-      bottom: -20rem;
-      left: -10rem;
-      background: #a855f7;
-      animation-delay: -7s;
-    }
-
-    .screen {
-      position: relative;
-      display: none;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .screen { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .screen.active { display: flex; }
     .card {
-      position: relative;
-      width: min(100%, 620px);
-      padding: clamp(1.5rem, 5vw, 2.75rem);
-      border: 1px solid rgba(255, 255, 255, .13);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(24, 28, 54, .92), rgba(13, 15, 35, .88));
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, .42),
-        inset 0 1px 0 rgba(255, 255, 255, .08);
-      backdrop-filter: blur(18px);
-      isolation: isolate;
+      width: min(100%, 700px); padding: clamp(1.25rem, 5vw, 2.5rem); border: 1px solid rgba(255,255,255,.13);
+      border-radius: 22px; background: linear-gradient(145deg,rgba(24,28,54,.94),rgba(13,15,35,.92));
+      box-shadow: 0 30px 90px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08);
     }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(120deg, rgba(96, 165, 250, .06), transparent 35%, rgba(192, 132, 252, .06));
-      pointer-events: none;
+    h1 { margin: 0 0 .55rem; font-size: clamp(2.15rem,7vw,3.25rem); line-height: 1.08; letter-spacing:-.04em; }
+    h2 { margin: 0; }
+    .subtitle { margin: 0 0 1.75rem; color:#adb4c9; }
+    .game-list { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; }
+    .game-card, .action, .mode-button {
+      border:1px solid rgba(255,255,255,.11); border-radius:12px; background:rgba(255,255,255,.055); cursor:pointer;
+      transition:.18s ease;
     }
+    .game-card { min-height:150px; padding:1.1rem; text-align:left; }
+    .game-card:hover, .action:hover, .mode-button:hover { transform:translateY(-2px); border-color:rgba(147,197,253,.58); background:rgba(96,165,250,.13); }
+    .game-icon { display:block; font-size:2.2rem; margin-bottom:.8rem; }
+    .game-card strong { display:block; font-size:1.12rem; }
+    .game-card span:last-child { display:block; margin-top:.45rem; color:#adb4c9; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; }
+    .action { padding:.7rem 1rem; font-weight:700; }
+    .action.secondary { background:rgba(255,255,255,.08); }
+    .status { min-height:28px; margin:.9rem 0; text-align:center; font-weight:700; }
 
-    h1 {
-      margin: 0 0 .55rem;
-      font-size: clamp(2.15rem, 7vw, 3.25rem);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-      background: linear-gradient(100deg, #fff 20%, #bcdcff 70%, #d8c2ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    /* Sudoku */
+    .sudoku-grid { width:min(100%,450px); aspect-ratio:1; display:grid; grid-template-columns:repeat(9,1fr); margin:0 auto; border:2px solid #d6daea; }
+    .sudoku-cell { width:100%; min-width:0; height:100%; padding:0; border:0; border-right:1px solid #596078; border-bottom:1px solid #596078; border-radius:0; background:#202638; color:#f8faff; text-align:center; outline:none; font-size:clamp(.85rem,4vw,1.35rem); }
+    .sudoku-cell.given { background:#30374b; color:#c2c9dc; font-weight:800; }
+    .sudoku-cell:nth-child(3n){border-right:2px solid #d6daea}.sudoku-cell:nth-child(9n){border-right:0}
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),.sudoku-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #d6daea}
+    .controls { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; margin-top:1rem; }
+    .explanation-link { color:#a8c8ff; }
 
-    .subtitle {
-      margin: 0 0 1.75rem;
-      color: #adb4c9;
-    }
+    /* Wordle */
+    .wordle-board { width:min(100%,310px); display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin:0 auto; }
+    .word-cell { aspect-ratio:1; display:grid; place-items:center; border:2px solid #454c60; border-radius:7px; font-size:clamp(1.2rem,7vw,1.7rem); font-weight:800; text-transform:uppercase; }
+    .word-cell.correct { background:#55b88a;border-color:#55b88a}.word-cell.present{background:#d3a943;border-color:#d3a943}.word-cell.absent{background:#454c60;border-color:#454c60}
+    .wordle-keyboard { display:grid; gap:6px; max-width:500px; margin:1.2rem auto 0; }
+    .keyboard-row { display:flex; justify-content:center; gap:5px; }
+    .key { min-width:30px;height:42px;padding:0 8px;border:0;border-radius:6px;background:#555d72;font-weight:700;cursor:pointer; }
+    .key.wide { min-width:58px;font-size:.82rem }.key.correct{background:#55b88a}.key.present{background:#d3a943}.key.absent{background:#303646;color:#abb2c4}
 
-    .name-list,
-    .game-list {
-      display: grid;
-      gap: .75rem;
-    }
+    /* Tic-Tac-Toe */
+    .mode-list { display:flex; justify-content:center; flex-wrap:wrap; gap:.7rem; margin:0 0 1rem; }
+    .mode-button { padding:.75rem 1rem; font-weight:700; }
+    .mode-button.selected { border-color:#93c5fd; background:linear-gradient(100deg,rgba(96,165,250,.25),rgba(168,85,247,.17)); }
+    .tic-board { width:min(330px,100%); aspect-ratio:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:10px; margin:0 auto; }
+    .tic-cell { width:100%; height:100%; min-width:0; min-height:0; aspect-ratio:1; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.055); font-size:clamp(3rem,15vw,5.5rem); font-weight:800; line-height:1; cursor:pointer; }
+    .tic-cell.x { color:#9c8cff }.tic-cell.o { color:#62cba0 }
 
-    .name-link,
-    .game-link {
-      display: flex;
-      min-height: 58px;
-      align-items: center;
-      justify-content: space-between;
-      padding: .95rem 1.1rem;
-      border: 1px solid rgba(255, 255, 255, .11);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .055);
-      color: #eef2ff;
-      text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
-      transition:
-        transform .18s ease,
-        border-color .18s ease,
-        background .18s ease,
-        box-shadow .18s ease;
-    }
-
-    .name-link:hover,
-    .name-link:focus-visible,
-    .game-link[href]:hover,
-    .game-link[href]:focus-visible {
-      transform: translateY(-2px);
-      border-color: rgba(147, 197, 253, .58);
-      background: linear-gradient(100deg, rgba(96, 165, 250, .16), rgba(168, 85, 247, .11));
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
-      outline: none;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.5rem;
-      color: #bbc5dc;
-      text-decoration: none;
-      transition: color .15s ease;
-    }
-
-    .back-link:hover,
-    .back-link:focus-visible {
-      color: #fff;
-    }
-
-    .game-link.pending {
-      color: #8e96aa;
-      cursor: default;
-    }
-
-    .game-link.pending:hover {
-      transform: none;
-      border-color: rgba(255, 255, 255, .11);
-      background: rgba(255, 255, 255, .055);
-      box-shadow: none;
-    }
-
-    @keyframes drift {
-      from { transform: translate3d(-2%, -2%, 0) scale(.95); }
-      to { transform: translate3d(5%, 6%, 0) scale(1.08); }
-    }
-
-    @media (max-width: 520px) {
-      body {
-        background:
-          radial-gradient(circle at 15% 12%, rgba(99, 102, 241, .30), transparent 20rem),
-          radial-gradient(circle at 90% 88%, rgba(168, 85, 247, .22), transparent 22rem),
-          linear-gradient(145deg, #070916 0%, #11142b 58%, #090b18 100%);
-      }
-
-      .card {
-        border-radius: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
+    @media(max-width:600px){.game-list{grid-template-columns:1fr}.game-card{min-height:auto}.tic-board{gap:7px}.screen{padding:1rem}.card{border-radius:16px}.key{min-width:25px;height:40px;padding:0 5px}.key.wide{min-width:48px}}
   </style>
 </head>
 <body>
-  <main id="selection" class="screen active">
-    <section class="card" aria-labelledby="selection-title">
-      <h1 id="selection-title">Unsere Spiele</h1>
-      <p class="subtitle">Wähle eine Person aus:</p>
-      <nav class="name-list" aria-label="Person auswählen">
-        <a class="name-link" href="#/jojonas">JoJonas <span aria-hidden="true">→</span></a>
-        <a class="name-link" href="#/kocherx9">kocherX9 <span aria-hidden="true">→</span></a>
-        <a class="name-link" href="#/marlo">Marlo <span aria-hidden="true">→</span></a>
+  <main id="menu" class="screen active">
+    <section class="card">
+      <h1>Unsere Spiele</h1>
+      <p class="subtitle">Wähle ein Spiel aus:</p>
+      <nav class="game-list" aria-label="Spiele auswählen">
+        <button class="game-card" data-game="sudoku"><span class="game-icon">🔢</span><strong>Sudoku</strong><span>Fülle das 9×9-Feld aus.</span></button>
+        <button class="game-card" data-game="wordle"><span class="game-icon">🔤</span><strong>Wordle</strong><span>Errate das deutsche Wort.</span></button>
+        <button class="game-card" data-game="tic"><span class="game-icon">❌⭕</span><strong>Tic-Tac-Toe</strong><span>Gegen den Bot oder zu zweit.</span></button>
       </nav>
     </section>
   </main>
 
-  <main id="profile" class="screen">
-    <section class="card" aria-labelledby="profileName">
-      <a class="back-link" href="#/">← Zurück zur Auswahl</a>
-      <h1 id="profileName"></h1>
-      <p class="subtitle">Spiele-Websites</p>
-      <nav id="gameList" class="game-list" aria-label="Spiele-Websites"></nav>
+  <main id="sudoku" class="screen">
+    <section class="card">
+      <div class="top-row"><h2>Sudoku</h2><button class="action secondary menu-button">Hauptmenü</button></div>
+      <p class="subtitle">Jede Zeile, Spalte und jedes 3×3-Feld enthält die Zahlen 1–9.<br><a class="explanation-link" href="https://de.wikipedia.org/wiki/Sudoku" target="_blank" rel="noopener noreferrer">So funktioniert Sudoku →</a></p>
+      <div id="sudokuGrid" class="sudoku-grid"></div>
+      <div id="sudokuStatus" class="status" aria-live="polite"></div>
+      <div class="controls"><button id="checkSudoku" class="action">Lösung prüfen</button><button id="clearSudoku" class="action secondary">Eingaben löschen</button></div>
     </section>
   </main>
 
-  <script>
-    const profiles = {
-      jojonas: {
-        name: "JoJonas",
-        games: [
-          { title: "Neon Defender: Omega", url: "https://jonas26711.github.io/HTML---ah-Game/" },
-          { title: "DEBTLINE", url: "https://jonas26711.github.io/DEBTLINE/" },
-          { title: "Spiel 3", url: "" }
-        ]
-      },
-      kocherx9: {
-        name: "kocherX9",
-        games: [
-          { title: "Block Jump", url: "https://c42gfdjtdb-dev.github.io/Browser-Game/" },
-          { title: "Snake.io", url: "https://c42gfdjtdb-dev.github.io/Shake.io.lernplattform.de/" },
-          { title: "Spiel 3", url: "" }
-        ]
-      },
-      marlo: {
-        name: "Marlo",
-        games: [
-          { title: "Spiel 1", url: "" },
-          { title: "Spiel 2", url: "" },
-          { title: "Spiel 3", url: "" }
-        ]
-      }
-    };
+  <main id="wordle" class="screen">
+    <section class="card">
+      <div class="top-row"><h2>Wordle</h2><button class="action secondary menu-button">Hauptmenü</button></div>
+      <p class="subtitle">Errate ein deutsches fünfstelliges Wort in sechs Versuchen.</p>
+      <div id="wordleBoard" class="wordle-board"></div>
+      <div id="wordleStatus" class="status" aria-live="polite"></div>
+      <div id="wordleKeyboard" class="wordle-keyboard"></div>
+      <div class="controls"><button id="newWordle" class="action secondary">Neues Wort</button></div>
+    </section>
+  </main>
 
-    const selection = document.getElementById("selection");
-    const profile = document.getElementById("profile");
-    const profileName = document.getElementById("profileName");
-    const gameList = document.getElementById("gameList");
+  <main id="tic" class="screen">
+    <section class="card">
+      <div class="top-row"><h2>Tic-Tac-Toe</h2><button class="action secondary menu-button">Hauptmenü</button></div>
+      <div class="mode-list" aria-label="Spielmodus">
+        <button id="botMode" class="mode-button selected">Allein gegen Bot</button>
+        <button id="multiMode" class="mode-button">Lokaler Multiplayer</button>
+      </div>
+      <div id="ticStatus" class="status">Du bist X – du bist dran</div>
+      <div id="ticBoard" class="tic-board"></div>
+      <div class="controls"><button id="resetTic" class="action secondary">Neues Spiel</button></div>
+    </section>
+  </main>
 
-    function render() {
-      const key = window.location.hash.replace(/^#\/?/, "").toLowerCase();
-      const selectedProfile = profiles[key];
+<script>
+  const screens=[...document.querySelectorAll('.screen')];
+  function showScreen(name){ screens.forEach(s=>s.classList.remove('active')); document.getElementById(name).classList.add('active'); }
+  document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.game)));
+  document.querySelectorAll('.menu-button').forEach(b=>b.addEventListener('click',()=>showScreen('menu')));
 
-      if (!selectedProfile) {
-        selection.classList.add("active");
-        profile.classList.remove("active");
-        return;
-      }
+  // Sudoku
+  const sudokuPuzzle=["530070000","600195000","098000060","800060003","400803001","700020006","060000280","000419005","000080079"];
+  const sudokuSolution=["534678912","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"];
+  const sudokuGrid=document.getElementById('sudokuGrid');
+  function buildSudoku(){sudokuGrid.innerHTML='';sudokuPuzzle.forEach((row,r)=>{[...row].forEach((value,c)=>{const input=document.createElement('input');input.className='sudoku-cell';input.type='text';input.inputMode='numeric';input.maxLength=1;input.setAttribute('aria-label',`Zeile ${r+1}, Spalte ${c+1}`);if(value!=='0'){input.value=value;input.readOnly=true;input.classList.add('given')}else{input.addEventListener('input',()=>{input.value=input.value.replace(/[^1-9]/g,'').slice(0,1);document.getElementById('sudokuStatus').textContent=''})}sudokuGrid.appendChild(input)})})}
+  buildSudoku();
+  document.getElementById('checkSudoku').addEventListener('click',()=>{const cells=[...sudokuGrid.querySelectorAll('input')];let complete=true,correct=true;cells.forEach((cell,i)=>{const r=Math.floor(i/9),c=i%9;if(!cell.value)complete=false;if(cell.value!==sudokuSolution[r][c])correct=false});const s=document.getElementById('sudokuStatus');if(!complete){s.textContent='Fülle zuerst alle leeren Felder aus.';s.style.color='#d3a943'}else if(correct){s.textContent='Richtig gelöst! 🎉';s.style.color='#55b88a'}else{s.textContent='Noch nicht ganz richtig.';s.style.color='#e56c7a'}});
+  document.getElementById('clearSudoku').addEventListener('click',()=>{sudokuGrid.querySelectorAll('input:not([readonly])').forEach(i=>i.value='');document.getElementById('sudokuStatus').textContent=''});
 
-      selection.classList.remove("active");
-      profile.classList.add("active");
-      profileName.textContent = selectedProfile.name;
-      gameList.replaceChildren();
+  // Wordle
+  const wordleAnswers=["APFEL","BANNE","BLUME","BIRNE","FISCH","LAMPE","MAUER","KATZE","KREIS","WOLKE","TAFEL","STERN","VOGEL","KERZE","SALAT","PFERD","TISCH","KUEHE","KRAUT","ROBOT"];
+  const dictionary=new Set([ ...wordleAnswers, "WASSER","BUECHER","WORTE","PILZE","HASEN","BAEUME","WOLKE","FUECHS","GARTEN","WINDY","HUEND" ]);
+  let answer, guesses=[], currentGuess='', wordleOver=false, keyboardStates={};
+  function startWordle(){answer=wordleAnswers[Math.floor(Math.random()*wordleAnswers.length)];guesses=[];currentGuess='';wordleOver=false;Object.keys(keyboardStates).forEach(k=>delete keyboardStates[k]);document.getElementById('wordleStatus').textContent='';drawWordle();drawKeyboard()}
+  function drawWordle(){const board=document.getElementById('wordleBoard');board.innerHTML='';for(let r=0;r<6;r++){const submitted=guesses[r];for(let c=0;c<5;c++){const cell=document.createElement('div');cell.className='word-cell';if(submitted){cell.textContent=submitted.word[c];cell.classList.add(submitted.result[c])}else if(r===guesses.length){cell.textContent=currentGuess[c]||''}board.appendChild(cell)}}}
+  function makeKey(label,extra=''){const key=document.createElement('button');key.type='button';key.className=`key ${extra}`;key.textContent=label;return key}
+  function drawKeyboard(){const keyboard=document.getElementById('wordleKeyboard');keyboard.innerHTML='';const rows=['QWERTZUIOP','ASDFGHJKL','YXCVBNM'];rows.forEach((row,r)=>{const rowEl=document.createElement('div');rowEl.className='keyboard-row';if(r===2){const enter=makeKey('ENTER','wide');enter.addEventListener('click',submitGuess);rowEl.appendChild(enter)}[...row].forEach(letter=>{const key=makeKey(letter,keyboardStates[letter]||'');key.addEventListener('click',()=>addLetter(letter));rowEl.appendChild(key)});if(r===2){const back=makeKey('⌫','wide');back.addEventListener('click',()=>removeLetter());rowEl.appendChild(back)}keyboard.appendChild(rowEl)})}
+  function addLetter(letter){if(wordleOver||currentGuess.length>=5)return;currentGuess+=letter;drawWordle()}function removeLetter(){if(wordleOver)return;currentGuess=currentGuess.slice(0,-1);drawWordle()}
+  function submitGuess(){if(wordleOver)return;const status=document.getElementById('wordleStatus');if(currentGuess.length!==5){status.textContent='Das Wort muss fünf Buchstaben haben.';status.style.color='#d3a943';return}const normalized=currentGuess.replace(/Ü/g,'UE').replace(/Ö/g,'OE').replace(/Ä/g,'AE').replace(/ß/g,'SS');if(!dictionary.has(normalized)&&!dictionary.has(currentGuess)){status.textContent='Das eingegebene Wort ist nicht in der deutschen Wortliste.';status.style.color='#e56c7a';return}const result=Array(5).fill('absent'),remaining=answer.split('');for(let i=0;i<5;i++){if(currentGuess[i]===answer[i]){result[i]='correct';remaining[i]=null}}for(let i=0;i<5;i++){if(result[i]==='correct')continue;const m=remaining.indexOf(currentGuess[i]);if(m!==-1){result[i]='present';remaining[m]=null}}guesses.push({word:currentGuess,result});currentGuess='';guesses[guesses.length-1].word.split('').forEach((letter,i)=>{const state=result[i],old=keyboardStates[letter];if(state==='correct'||(state==='present'&&old!=='correct'))keyboardStates[letter]=state;else if(!old)keyboardStates[letter]=state});if(result.every(s=>s==='correct')){wordleOver=true;status.textContent='Super, du hast das Wort erraten! 🎉';status.style.color='#55b88a'}else if(guesses.length===6){wordleOver=true;status.textContent=`Leider vorbei – das Wort war ${answer}.`;status.style.color='#e56c7a'}else status.textContent='';drawWordle();drawKeyboard()}
+  document.getElementById('newWordle').addEventListener('click',startWordle);
+  document.addEventListener('keydown',e=>{if(!document.getElementByById('wordle').classList.contains('active'))return;if(e.key==='Enter')submitGuess();else if(e.key==='Backspace')removeLetter();else if(/^[a-zA-Z]$/.test(e.key))addLetter(e.key.toUpperCase())});
+  startWordle();
 
-      selectedProfile.games.forEach((game) => {
-        const link = document.createElement("a");
-        link.className = "game-link";
-        link.textContent = game.title;
-
-        if (game.url.trim()) {
-          link.href = game.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          const arrow = document.createElement("span");
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "↗";
-          link.appendChild(arrow);
-        } else {
-          link.classList.add("pending");
-          link.setAttribute("aria-disabled", "true");
-          const status = document.createElement("span");
-          status.textContent = "Link folgt";
-          link.appendChild(status);
-        }
-
-        gameList.appendChild(link);
-      });
-    }
-
-    window.addEventListener("hashchange", render);
-
-    if (!window.location.hash) {
-      window.location.hash = "/";
-    } else {
-      render();
-    }
-  </script>
+  // Tic-Tac-Toe
+  let mode='bot',ticBoard=Array(9).fill(''),currentPlayer='X',ticOver=false,botThinking=false;
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const ticBoardElement=document.getElementById('ticBoard'),ticStatus=document.getElementById('ticStatus');
+  function drawTic(){ticBoardElement.innerHTML='';ticBoard.forEach((value,i)=>{const c=document.createElement('button');c.type='button';c.className=`tic-cell ${value.toLowerCase()}`;c.textContent=value;c.setAttribute('aria-label',`Feld ${i+1}${value?': '+value:''}`);c.addEventListener('click',()=>playTic(i));ticBoardElement.appendChild(c)})}
+  function winner(board){for(const line of lines){const [a,b,c]=line;if(board[a]&&board[a===b?0:0]===board[a]){if(board[a]===board[b]&&board[a]===board[c])return board[a]}}return null}
+  function findMove(player){for(let i=0;i<9;i++)if(!ticBoard[i]){ticBoard[i]=player;if(winner(ticBoard)===player){ticBoard[i]='';return i}ticBoard[i]=''}return -1}
+  function botMove(){if(ticOver)return;botThinking=true;ticStatus.textContent='Der Bot denkt nach…';let move=findMove('O');if(move<0)move=findMove('X');if(move<0&&ticBoard[4]==='')move=4;if(move<0){const empty=ticBoard.map((v,i)=>v?'':i).filter(v=>v!=='');move=empty[Math.floor(Math.random()*empty.length)]}if(move!==undefined){ticBoard[move]='O';if(winner(ticBoard)){ticOver=true;ticStatus.textContent='Der Bot gewinnt! 🤖'}else if(ticBoard.every(Boolean)){ticOver=true;ticStatus.textContent='Unentschieden!'}else{currentPlayer='X';ticStatus.textContent='Du bist X – du bist dran'}}botThinking=false;drawTic()}
+  function playTic(i){if(ticOver||botThinking||ticBoard[i])return;if(mode==='bot'&&currentPlayer==='O')return;ticBoard[i]=currentPlayer;if(winner(ticBoard)){ticOver=true;ticStatus.textContent=`Spieler ${currentPlayer} gewinnt! 🎉`;drawTic();return}if(ticBoard.every(Boolean)){ticOver=true;ticStatus.textContent='Unentschieden!';drawTic();return}if(mode==='bot'){currentPlayer='O';drawTic();setTimeout(botMove,350)}else{currentPlayer=currentPlayer==='X'?'O':'X';ticStatus.textContent=`Spieler ${currentPlayer} ist dran`;drawTic()}}
+  function resetTic(){ticBoard=Array(9).fill('');currentPlayer='X';ticOver=false;botThinking=false;if(mode==='bot')ticStatus.textContent='Du bist X – du bist dran';else ticStatus.textContent='Spieler X ist dran';drawTic()}
+  document.getElementById('botMode').addEventListener('click',()=>{mode='bot';document.getElementById('botMode').classList.add('selected');document.getElementById('multiMode').classList.remove('selected');resetTic()});
+  document.getElementById('multiMode').addEventListener('click',()=>{mode='multi';document.getElementById('multiMode').classList.add('selected');document.getElementById('botMode').classList.remove('selected');resetTic()});
+  document.getElementById('resetTic').addEventListener('click',resetTic);
+  resetTic();
+</script>
 </body>
 </html>
