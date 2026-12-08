@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f5f7">
+  <meta name="theme-color" content="#090b18">
   <title>Unsere Spiele</title>
   <style>
     :root {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #252a34;
-      background: #f4f5f7;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f8faff;
+      background: #090b18;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
@@ -22,9 +22,44 @@
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, .34), transparent 24rem),
+        radial-gradient(circle at 88% 82%, rgba(168, 85, 247, .28), transparent 26rem),
+        radial-gradient(circle at 70% 8%, rgba(56, 189, 248, .18), transparent 20rem),
+        linear-gradient(145deg, #070916 0%, #11142b 48%, #090b18 100%);
+      background-attachment: fixed;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 34rem;
+      height: 34rem;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .16;
+      pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      top: -18rem;
+      right: -8rem;
+      background: #22d3ee;
+    }
+
+    body::after {
+      bottom: -20rem;
+      left: -10rem;
+      background: #a855f7;
+      animation-delay: -7s;
     }
 
     .screen {
+      position: relative;
       display: none;
       min-height: 100vh;
       align-items: center;
@@ -37,22 +72,43 @@
     }
 
     .card {
-      width: min(100%, 600px);
-      padding: clamp(1.5rem, 5vw, 2.5rem);
-      border: 1px solid #e1e4e9;
-      border-radius: 14px;
-      background: #fff;
+      position: relative;
+      width: min(100%, 620px);
+      padding: clamp(1.5rem, 5vw, 2.75rem);
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(24, 28, 54, .92), rgba(13, 15, 35, .88));
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, .42),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+      backdrop-filter: blur(18px);
+      isolation: isolate;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(96, 165, 250, .06), transparent 35%, rgba(192, 132, 252, .06));
+      pointer-events: none;
     }
 
     h1 {
-      margin: 0 0 .5rem;
-      font-size: clamp(2rem, 7vw, 3rem);
-      line-height: 1.15;
+      margin: 0 0 .55rem;
+      font-size: clamp(2.15rem, 7vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      background: linear-gradient(100deg, #fff 20%, #bcdcff 70%, #d8c2ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
       margin: 0 0 1.75rem;
-      color: #697180;
+      color: #adb4c9;
     }
 
     .name-list,
@@ -64,46 +120,81 @@
     .name-link,
     .game-link {
       display: flex;
-      min-height: 54px;
+      min-height: 58px;
       align-items: center;
       justify-content: space-between;
-      padding: .9rem 1rem;
-      border: 1px solid #e1e4e9;
-      border-radius: 9px;
-      background: #fff;
-      color: #303642;
+      padding: .95rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, .11);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .055);
+      color: #eef2ff;
       text-decoration: none;
-      transition: background-color .15s ease, border-color .15s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+      transition:
+        transform .18s ease,
+        border-color .18s ease,
+        background .18s ease,
+        box-shadow .18s ease;
     }
 
     .name-link:hover,
     .name-link:focus-visible,
     .game-link[href]:hover,
     .game-link[href]:focus-visible {
-      border-color: #b7bdc7;
-      background: #f7f8fa;
+      transform: translateY(-2px);
+      border-color: rgba(147, 197, 253, .58);
+      background: linear-gradient(100deg, rgba(96, 165, 250, .16), rgba(168, 85, 247, .11));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
       outline: none;
     }
 
     .back-link {
       display: inline-block;
       margin-bottom: 1.5rem;
-      color: #555e6d;
+      color: #bbc5dc;
       text-decoration: none;
+      transition: color .15s ease;
     }
 
     .back-link:hover,
     .back-link:focus-visible {
-      text-decoration: underline;
+      color: #fff;
     }
 
     .game-link.pending {
-      color: #8a909a;
+      color: #8e96aa;
       cursor: default;
+    }
+
+    .game-link.pending:hover {
+      transform: none;
+      border-color: rgba(255, 255, 255, .11);
+      background: rgba(255, 255, 255, .055);
+      box-shadow: none;
+    }
+
+    @keyframes drift {
+      from { transform: translate3d(-2%, -2%, 0) scale(.95); }
+      to { transform: translate3d(5%, 6%, 0) scale(1.08); }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        background:
+          radial-gradient(circle at 15% 12%, rgba(99, 102, 241, .30), transparent 20rem),
+          radial-gradient(circle at 90% 88%, rgba(168, 85, 247, .22), transparent 22rem),
+          linear-gradient(145deg, #070916 0%, #11142b 58%, #090b18 100%);
+      }
+
+      .card {
+        border-radius: 16px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
       }
@@ -133,8 +224,6 @@
   </main>
 
   <script>
-    // Trage die Spielnamen und URLs hier ein. Beispiel:
-    // { title: "Mein Spiel", url: "https://example.com" }
     const profiles = {
       jojonas: {
         name: "JoJonas",
