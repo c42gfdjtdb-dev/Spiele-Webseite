@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reise zum Mond</title>
+  <meta name="theme-color" content="#f4f5f7">
+  <title>Unsere Spiele</title>
   <style>
     :root {
-      color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #070b1c;
-      color: #fff;
+      color: #252a34;
+      background: #f4f5f7;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
 
     * {
@@ -17,375 +19,122 @@
     }
 
     body {
-      margin: 0;
+      min-width: 320px;
       min-height: 100vh;
-      overflow: hidden;
-    }
-
-    button, a {
-      font: inherit;
+      margin: 0;
     }
 
     .screen {
-      position: relative;
       display: none;
-      width: 100%;
       min-height: 100vh;
-      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
     }
 
     .screen.active {
       display: flex;
     }
 
-    /* Weltraum-Reise */
-    #journey {
-      align-items: center;
-      justify-content: center;
-      isolation: isolate;
-      background:
-        radial-gradient(circle at 75% 15%, #202c59 0, transparent 30%),
-        linear-gradient(160deg, #090d24 0%, #111a3a 75%, #172346 100%);
-    }
-
-    .stars {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      opacity: .8;
-      background-image:
-        radial-gradient(2px 2px at 10% 18%, #fff 50%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 35% 12%, #fff 50%, transparent 60%),
-        radial-gradient(2px 2px at 58% 30%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 82% 22%, #fff 50%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 92% 52%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 20% 62%, #fff 50%, transparent 60%),
-        radial-gradient(2px 2px at 68% 70%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 44% 82%, #fff 50%, transparent 60%);
-    }
-
-    .scene-title {
-      position: absolute;
-      top: 5vh;
-      left: 50%;
-      z-index: 3;
-      margin: 0;
-      color: #e7edff;
-      font-size: clamp(1.2rem, 3vw, 2rem);
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-align: center;
-      text-transform: uppercase;
-      transform: translateX(-50%);
-      white-space: nowrap;
-    }
-
-    .earth {
-      position: absolute;
-      bottom: 10vh;
-      left: 8vw;
-      width: clamp(100px, 22vw, 260px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background:
-        radial-gradient(ellipse at 60% 38%, #65c979 0 11%, transparent 12%),
-        radial-gradient(ellipse at 38% 55%, #4cae67 0 13%, transparent 14%),
-        radial-gradient(circle at 35% 32%, #65baff, #1765b8 72%);
-      box-shadow: inset -18px -12px 30px #061338, 0 0 40px #4588ff66;
-      animation: earth-away 10s ease-in forwards;
-      animation-delay: 1s;
-      transform-origin: center;
-    }
-
-    .moon {
-      position: absolute;
-      top: 10vh;
-      right: 12vw;
-      width: clamp(120px, 25vw, 290px);
-      aspect-ratio: 1;
-      overflow: hidden;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 28% 30%, #aaa 0 5%, transparent 5.5%),
-        radial-gradient(circle at 68% 24%, #aaa 0 8%, transparent 8.5%),
-        radial-gradient(circle at 52% 58%, #aaa 0 6%, transparent 6.5%),
-        radial-gradient(circle at 30% 72%, #aaa 0 10%, transparent 10.5%),
-        radial-gradient(circle at 75% 70%, #aaa 0 4%, transparent 4.5%),
-        radial-gradient(circle at 36% 35%, #f2f0e9, #bbb9b0 75%);
-      box-shadow: inset -25px -18px 35px #55545a, 0 0 60px #d8d8dc44;
-      animation: moon-approach 10s ease-in forwards;
-      animation-delay: 1s;
-      transform: scale(.2);
-      transform-origin: 70% 30%;
-    }
-
-    .rocket {
-      position: absolute;
-      z-index: 2;
-      bottom: 17vh;
-      left: 14vw;
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      filter: drop-shadow(0 8px 12px #0008);
-      transform: rotate(45deg);
-      animation: rocket-flight 10s cubic-bezier(.45, 0, .55, 1) forwards;
-      animation-delay: 1s;
-    }
-
-    .grass {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 15vh;
-      background: linear-gradient(#3da84f, #197b39);
-      clip-path: polygon(0 13%, 12% 6%, 25% 14%, 39% 4%, 54% 13%, 68% 5%, 83% 14%, 100% 6%, 100% 100%, 0 100%);
-      animation: grass-away 10s ease-in forwards;
-      animation-delay: 1s;
-    }
-
-    .launch-label {
-      position: absolute;
-      bottom: 5vh;
-      left: 7vw;
-      z-index: 1;
-      color: #e7ffe9;
-      font-size: .9rem;
-      animation: fade-away 3s ease forwards;
-      animation-delay: 3s;
-    }
-
-    .arrival-panel {
-      position: relative;
-      z-index: 5;
-      width: min(90vw, 440px);
+    .card {
+      width: min(100%, 600px);
       padding: clamp(1.5rem, 5vw, 2.5rem);
-      border: 1px solid #ffffff44;
-      border-radius: 24px;
-      background: #101629dd;
-      box-shadow: 0 24px 80px #0008;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(18px) scale(.96);
-      transition: opacity .8s ease, transform .8s ease;
-      backdrop-filter: blur(12px);
+      border: 1px solid #e1e4e9;
+      border-radius: 14px;
+      background: #fff;
     }
 
-    .arrival-panel.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-    }
-
-    .arrival-panel h2 {
+    h1 {
       margin: 0 0 .5rem;
-      font-size: clamp(1.6rem, 5vw, 2rem);
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.15;
     }
 
-    .arrival-panel p {
-      margin: 0 0 1.4rem;
-      color: #c6cce0;
+    .subtitle {
+      margin: 0 0 1.75rem;
+      color: #697180;
     }
 
-    .name-list {
-      display: grid;
-      gap: .75rem;
-    }
-
-    .name-link {
-      display: block;
-      padding: .8rem 1rem;
-      border: 1px solid #ffffff2c;
-      border-radius: 12px;
-      color: #fff;
-      text-decoration: none;
-      transition: color .18s ease, background .18s ease, border-color .18s ease;
-    }
-
-    .name-link:hover,
-    .name-link:focus-visible,
-    .name-link.selected {
-      border-color: #69a8ff;
-      background: #1b3d72;
-      color: #79b4ff;
-      outline: none;
-    }
-
-    .replay-button {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 6;
-      padding: .55rem .85rem;
-      border: 1px solid #ffffff55;
-      border-radius: 999px;
-      background: #101629bb;
-      color: #fff;
-      cursor: pointer;
-    }
-
-    /* Einfache Profilseiten */
-    #profile {
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      background: #f3f5f8;
-      color: #202636;
-    }
-
-    .profile-card {
-      width: min(100%, 620px);
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      color: #52627d;
-      text-decoration: none;
-    }
-
-    .back-link:hover {
-      color: #1768d1;
-    }
-
-    .profile-card h1 {
-      margin: 0 0 .5rem;
-      font-size: clamp(2rem, 7vw, 3.2rem);
-    }
-
-    .profile-card > p {
-      margin: 0 0 2rem;
-      color: #697386;
-    }
-
+    .name-list,
     .game-list {
       display: grid;
       gap: .75rem;
     }
 
+    .name-link,
     .game-link {
       display: flex;
+      min-height: 54px;
       align-items: center;
       justify-content: space-between;
-      padding: 1rem 1.1rem;
-      border: 1px solid #dfe4ec;
-      border-radius: 12px;
+      padding: .9rem 1rem;
+      border: 1px solid #e1e4e9;
+      border-radius: 9px;
       background: #fff;
-      color: #263248;
+      color: #303642;
       text-decoration: none;
-      transition: border-color .2s, transform .2s;
+      transition: background-color .15s ease, border-color .15s ease;
     }
 
-    .game-link:hover {
-      border-color: #1768d1;
-      transform: translateY(-2px);
+    .name-link:hover,
+    .name-link:focus-visible,
+    .game-link[href]:hover,
+    .game-link[href]:focus-visible {
+      border-color: #b7bdc7;
+      background: #f7f8fa;
+      outline: none;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: #555e6d;
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      text-decoration: underline;
     }
 
     .game-link.pending {
-      color: #8a93a3;
+      color: #8a909a;
       cursor: default;
-    }
-
-    .game-link.pending:hover {
-      border-color: #dfe4ec;
-      transform: none;
-    }
-
-    @keyframes rocket-flight {
-      0%   { left: 14vw; bottom: 17vh; transform: rotate(45deg) scale(1); }
-      75%  { left: 62vw; bottom: 56vh; transform: rotate(45deg) scale(.7); }
-      100% { left: 72vw; bottom: 66vh; transform: rotate(45deg) scale(.55); }
-    }
-
-    @keyframes earth-away {
-      0%   { transform: scale(1); opacity: 1; }
-      100% { transform: scale(.12); opacity: .35; }
-    }
-
-    @keyframes moon-approach {
-      0%   { transform: scale(.2); }
-      100% { transform: scale(1.35); }
-    }
-
-    @keyframes grass-away {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    @keyframes fade-away {
-      to { opacity: 0; }
-    }
-
-    @media (max-width: 600px) {
-      .scene-title {
-        top: 3vh;
-      }
-
-      .earth {
-        bottom: 14vh;
-        left: -3vw;
-      }
-
-      .moon {
-        top: 13vh;
-        right: -15vw;
-      }
-
-      .rocket {
-        bottom: 18vh;
-        left: 10vw;
-      }
-
-      @keyframes rocket-flight {
-        0%   { left: 10vw; bottom: 18vh; transform: rotate(45deg) scale(1); }
-        75%  { left: 58vw; bottom: 53vh; transform: rotate(45deg) scale(.7); }
-        100% { left: 64vw; bottom: 62vh; transform: rotate(45deg) scale(.55); }
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-delay: 0ms !important;
         scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <main id="journey" class="screen active" aria-label="Reise zum Mond">
-    <div class="stars" aria-hidden="true"></div>
-    <h1 class="scene-title">Eine Reise zum Mond</h1>
-    <div class="earth" aria-label="Erde"></div>
-    <div class="moon" aria-label="Mond"></div>
-    <div class="rocket" aria-label="Rakete">🚀</div>
-    <div class="grass" aria-hidden="true"></div>
-    <div class="launch-label">Start auf der Erde</div>
-
-    <section class="arrival-panel" id="arrivalPanel" aria-labelledby="arrivalTitle">
-      <h2 id="arrivalTitle">Wir sind auf dem Mond! 🌕</h2>
-      <p>Wessen Spiele möchtest du entdecken?</p>
+  <main id="selection" class="screen active">
+    <section class="card" aria-labelledby="selection-title">
+      <h1 id="selection-title">Unsere Spiele</h1>
+      <p class="subtitle">Wähle eine Person aus:</p>
       <nav class="name-list" aria-label="Person auswählen">
-        <a class="name-link" href="#/jojonas">JoJonas</a>
-        <a class="name-link" href="#/kocherX9">kocherX9</a>
-        <a class="name-link" href="#/marlo">Marlo</a>
+        <a class="name-link" href="#/jojonas">JoJonas <span aria-hidden="true">→</span></a>
+        <a class="name-link" href="#/kocherx9">kocherX9 <span aria-hidden="true">→</span></a>
+        <a class="name-link" href="#/marlo">Marlo <span aria-hidden="true">→</span></a>
       </nav>
     </section>
-
-    <button class="replay-button" id="replayButton" type="button">Reise wiederholen</button>
   </main>
 
-  <main id="profile" class="screen" aria-label="Spieleprofil">
-    <article class="profile-card">
-      <a class="back-link" href="#/">← Zurück zum Mond</a>
+  <main id="profile" class="screen">
+    <section class="card" aria-labelledby="profileName">
+      <a class="back-link" href="#/">← Zurück zur Auswahl</a>
       <h1 id="profileName"></h1>
-      <p>Hier findest du die Spiele-Websites.</p>
-      <nav class="game-list" id="gameList" aria-label="Spiele-Websites"></nav>
-    </article>
+      <p class="subtitle">Spiele-Websites</p>
+      <nav id="gameList" class="game-list" aria-label="Spiele-Websites"></nav>
+    </section>
   </main>
 
   <script>
-    // Sobald du die echten Links hast, hier die leeren url-Werte ersetzen.
+    // Trage die Spielnamen und URLs hier ein. Beispiel:
+    // { title: "Mein Spiel", url: "https://example.com" }
     const profiles = {
       jojonas: {
         name: "JoJonas",
@@ -413,81 +162,51 @@
       }
     };
 
-    const journey = document.getElementById("journey");
+    const selection = document.getElementById("selection");
     const profile = document.getElementById("profile");
-    const arrivalPanel = document.getElementById("arrivalPanel");
     const profileName = document.getElementById("profileName");
     const gameList = document.getElementById("gameList");
-    let arrivalTimer;
-
-    function showArrival() {
-      arrivalPanel.classList.add("visible");
-    }
-
-    function startJourney() {
-      clearTimeout(arrivalTimer);
-      arrivalPanel.classList.remove("visible");
-
-      // Animations neu starten
-      journey.querySelectorAll(".earth, .moon, .rocket, .grass, .launch-label")
-        .forEach((element) => {
-          element.style.animation = "none";
-          void element.offsetWidth;
-          element.style.animation = "";
-        });
-
-      arrivalTimer = setTimeout(showArrival, 8500);
-    }
 
     function render() {
       const key = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+      const selectedProfile = profiles[key];
 
-      if (profiles[key]) {
-        journey.classList.remove("active");
-        profile.classList.add("active");
-        profileName.textContent = profiles[key].name;
-        gameList.replaceChildren();
-
-        profiles[key].games.forEach((game) => {
-          const link = document.createElement("a");
-          link.className = "game-link";
-          link.textContent = game.title;
-
-          if (game.url) {
-            link.href = game.url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.insertAdjacentHTML("beforeend", "<span aria-hidden='true'>↗</span>");
-          } else {
-            link.href = "#";
-            link.classList.add("pending");
-            link.setAttribute("aria-label", `${game.title} – Link folgt`);
-            link.insertAdjacentHTML("beforeend", "<span>Link folgt</span>");
-            link.addEventListener("click", (event) => event.preventDefault());
-          }
-
-          gameList.appendChild(link);
-        });
-      } else {
+      if (!selectedProfile) {
+        selection.classList.add("active");
         profile.classList.remove("active");
-        journey.classList.add("active");
-        startJourney();
+        return;
       }
+
+      selection.classList.remove("active");
+      profile.classList.add("active");
+      profileName.textContent = selectedProfile.name;
+      gameList.replaceChildren();
+
+      selectedProfile.games.forEach((game) => {
+        const link = document.createElement("a");
+        link.className = "game-link";
+        link.textContent = game.title;
+
+        if (game.url.trim()) {
+          link.href = game.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          const arrow = document.createElement("span");
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "↗";
+          link.appendChild(arrow);
+        } else {
+          link.classList.add("pending");
+          link.setAttribute("aria-disabled", "true");
+          const status = document.createElement("span");
+          status.textContent = "Link folgt";
+          link.appendChild(status);
+        }
+
+        gameList.appendChild(link);
+      });
     }
 
-    document.querySelectorAll(".name-link").forEach((link) => {
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        link.classList.add("selected");
-        const destination = link.getAttribute("href");
-
-        setTimeout(() => {
-          window.location.hash = destination;
-        }, 250);
-      });
-    });
-
-    document.getElementById("replayButton").addEventListener("click", startJourney);
     window.addEventListener("hashchange", render);
 
     if (!window.location.hash) {
