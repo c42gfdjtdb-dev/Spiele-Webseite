@@ -48,6 +48,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 .trash-content svg{width:min(190px,42%);max-height:230px;filter:drop-shadow(0 12px 12px rgba(32,66,100,.16))}
 .trash-content h2{font-size:23px;font-weight:500;margin:14px 0 5px}
 .trash-content p{color:#71849a;font-size:13px;margin:0}
+.desktop{--darkness:0}
+.desktop:after{background:linear-gradient(rgba(0,0,0,var(--darkness)),rgba(0,0,0,var(--darkness))),linear-gradient(115deg,transparent 35%,rgba(105,219,255,.15) 48%,transparent 65%)}
+.desktop[data-wallpaper="ocean"]{background:linear-gradient(145deg,#031b42,#087da5 52%,#062d5d)}
+.desktop[data-wallpaper="sunset"]{background:linear-gradient(145deg,#30154f,#b64d65 48%,#f2a45b)}
+.desktop[data-wallpaper="midnight"]{background:linear-gradient(145deg,#020817,#111d39 55%,#090d20)}
+.desktop[data-wallpaper="ocean"]:before{background:conic-gradient(from 25deg,rgba(60,220,240,.12),rgba(8,145,190,.8),rgba(3,43,105,.95),rgba(40,190,220,.75),rgba(3,43,105,.95))}
+.desktop[data-wallpaper="sunset"]:before{background:conic-gradient(from 25deg,rgba(255,201,125,.08),rgba(255,126,91,.8),rgba(100,39,105,.95),rgba(255,177,106,.8),rgba(100,39,105,.95))}
+.desktop[data-wallpaper="midnight"]:before{background:conic-gradient(from 25deg,rgba(100,125,190,.04),rgba(44,68,120,.7),rgba(3,9,30,.98),rgba(45,69,125,.65),rgba(3,9,30,.98))}
+.settings-window{position:absolute;z-index:12;width:min(820px,calc(100vw - 32px));height:min(590px,calc(100dvh - 100px));left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.5);border-radius:9px;overflow:hidden;background:#f2f6fb;box-shadow:0 24px 80px rgba(0,0,0,.48);display:none;min-height:390px;color:#24364a}
+.settings-window.open{display:flex;flex-direction:column}
+.settings-window .window-titlebar{background:#e5edf5;border-bottom:1px solid #ccd8e4}
+.settings-window .window-brand{color:#25384d}
+.settings-window .window-controls button{color:#25384d}
+.settings-window .window-controls button:hover{background:#d1dce8}
+.settings-window .window-controls button:last-child:hover{background:#d94848;color:white}
+.settings-layout{display:flex;min-height:0;flex:1}
+.settings-nav{width:205px;flex-shrink:0;background:#e8eff7;padding:22px 14px;border-right:1px solid #d5e0eb}
+.settings-user{display:flex;align-items:center;gap:10px;padding:8px 4px 24px;font-size:13px}
+.settings-user small{display:block;color:#71849a;font-size:11px;margin-top:3px}
+.settings-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#688bad;color:white}
+.settings-nav-item{padding:11px 9px;border-radius:5px;font-size:12px;color:#344b62}
+.settings-nav-item.selected{background:#d3e5f5;border-left:3px solid #1684d4}
+.settings-main{flex:1;overflow:auto;padding:28px clamp(18px,4vw,38px)}
+.settings-main h2{font-size:25px;font-weight:500;margin:0 0 5px}
+.settings-intro,.settings-section p{color:#70849a;font-size:12px;margin:5px 0 0}
+.settings-section{margin-top:27px;padding:19px;background:#fff;border:1px solid #dce5ee;border-radius:7px}
+.settings-section h3{font-size:15px;font-weight:600;margin:0}
+.wallpaper-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.wallpaper-choice{border:2px solid transparent;background:transparent;color:#344b62;border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:7px;font-size:11px}
+.wallpaper-choice.selected{border-color:#1684d4;background:#edf6fd}
+.wallpaper-preview{height:65px;width:100%;border-radius:4px;display:block}
+.bloom-preview{background:radial-gradient(ellipse at 70% 55%,#13b8ed,#0756a4 50%,#061d53)}
+.ocean-preview{background:linear-gradient(145deg,#031b42,#087da5 52%,#062d5d)}
+.sunset-preview{background:linear-gradient(145deg,#30154f,#b64d65 48%,#f2a45b)}
+.midnight-preview{background:linear-gradient(145deg,#020817,#111d39 55%,#090d20)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.setting-row output{font-size:13px;font-weight:600;color:#1679c2}
+.darkness-slider{width:100%;margin:20px 0 6px;accent-color:#1684d4}
+.slider-labels{display:flex;justify-content:space-between;color:#8092a5;font-size:11px}
+@media(max-width:600px){.settings-nav{display:none}.settings-main{padding:20px 14px}.wallpaper-options{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-window{height:calc(100dvh - 78px);top:46%}}
 .window-titlebar{height:38px;flex-shrink:0;background:#111720;display:flex;align-items:center;justify-content:space-between;padding-left:13px;user-select:none;cursor:grab}
 .window-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1}.window-brand svg{width:20px;height:20px}
 .window-controls{height:100%;display:flex}.window-controls button{width:46px;border:0;background:transparent;color:#cbd5e1;font-size:15px}.window-controls button:hover{background:#344256}.window-controls button:last-child:hover{background:#d94848;color:white}
@@ -100,6 +140,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span class="icon-art"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#7b9ab6" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#eaf4fc" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8ca9c3" stroke-width="2"/></svg></span>
       <span>Papierkorb</span>
     </button>
+    <button class="desktop-icon" id="settingsDesktop" aria-label="Einstellungen öffnen">
+      <span class="icon-art"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#d9e7f4" stroke="#7994ad" stroke-width="1.5" d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#6584a2" stroke="#f4f8fc" stroke-width="3"/></svg></span>
+      <span>Einstellungen</span>
+    </button>
   </div>
 
   <div class="start-menu" id="startMenu">
@@ -145,6 +189,30 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <section class="settings-window" id="settingsWindow" aria-label="Einstellungen">
+    <div class="window-titlebar" id="settingsWindowDrag">
+      <div class="window-brand"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1  -1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#8da8c0"/><circle cx="24" cy="24" r="8" fill="#edf5fc"/></svg> Einstellungen</div>
+      <div class="window-controls"><button id="minimizeSettings" aria-label="Minimieren">—</button><button id="maximizeSettings" aria-label="Maximieren">□</button><button id="closeSettings" aria-label="Schließen">×</button></div>
+    </div>
+    <div class="settings-layout">
+      <aside class="settings-nav"><div class="settings-user"><span class="settings-avatar">G</span><span><b>Gast</b><small>Desktop-Einstellungen</small></span></div><div class="settings-nav-item selected">🎨　Personalisierung</div><div class="settings-nav-item">☼　Anzeige</div></aside>
+      <main class="settings-main">
+        <h2>Personalisierung</h2><p class="settings-intro">Passe deinen Desktop an.</p>
+        <section class="settings-section"><h3>Hintergrund</h3><p>Wähle einen Desktop-Hintergrund aus.</p>
+          <div class="wallpaper-options">
+            <button class="wallpaper-choice selected" data-wallpaper="bloom"><span class="wallpaper-preview bloom-preview"></span><span>Windows Bloom</span></button>
+            <button class="wallpaper-choice" data-wallpaper="ocean"><span class="wallpaper-preview ocean-preview"></span><span>Ozean</span></button>
+            <button class="wallpaper-choice" data-wallpaper="sunset"><span class="wallpaper-preview sunset-preview"></span><span>Sonnenuntergang</span></button>
+            <button class="wallpaper-choice" data-wallpaper="midnight"><span class="wallpaper-preview midnight-preview"></span><span>Mitternacht</span></button>
+          </div>
+        </section>
+        <section class="settings-section"><div class="setting-row"><div><h3>Helligkeit / Dunkelheit</h3><p>Stelle ein, wie dunkel dein Desktop erscheinen soll.</p></div><output id="darknessValue">0%</output></div>
+          <input id="darknessSlider" class="darkness-slider" type="range" min="0" max="70" value="0" step="1"><div class="slider-labels"><span>Hell</span><span>Dunkel</span></div>
+        </section>
+      </main>
+    </div>
+  </section>
+
   <div class="taskbar">
     <div class="task-center">
       <button class="task-button" id="startButton" aria-label="Startmenü"><svg viewBox="0 0 24 24"><path fill="#087bd1" d="M2 3.2L10.7 2v9H2zm10.2-1.4L22 0v11H12.2zM2 12.8h8.7v9L2 20.6zm10.2 0H22v11l-9.8-1.8z"/></svg></button>
@@ -153,6 +221,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span class="task-separator"></span>
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
+      <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
     </div>
     <div class="tray"><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -211,6 +280,22 @@ const trashDrag=document.getElementById("trashWindowDrag");let trashDragState=nu
 trashDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||trashMaximized)return;const r=trashWindow.getBoundingClientRect();trashDragState={x:e.clientX-r.left,y:e.clientY-r.top};trashDrag.setPointerCapture(e.pointerId)});
 trashDrag.addEventListener("pointermove",e=>{if(!trashDragState)return;trashWindow.style.left=Math.max(0,Math.min(innerWidth-trashWindow.offsetWidth,e.clientX-trashDragState.x))+"px";trashWindow.style.top=Math.max(0,Math.min(innerHeight-trashWindow.offsetHeight-54,e.clientY-trashDragState.y))+"px";trashWindow.style.transform="none"});
 trashDrag.addEventListener("pointerup",()=>trashDragState=null);trashDrag.addEventListener("pointercancel",()=>trashDragState=null);
+const settingsWindow=document.getElementById("settingsWindow");
+let settingsMaximized=false,settingsPreviousRect=null;
+function openSettings(){settingsWindow.classList.add("open");startMenu.classList.remove("open");document.getElementById("taskSettings").classList.add("active")}
+function closeSettings(){settingsWindow.classList.remove("open");document.getElementById("taskSettings").classList.remove("active")}
+document.getElementById("settingsDesktop").addEventListener("click",openSettings);
+document.getElementById("taskSettings").addEventListener("click",()=>settingsWindow.classList.contains("open")?closeSettings():openSettings());
+document.getElementById("closeSettings").addEventListener("click",closeSettings);
+document.getElementById("minimizeSettings").addEventListener("click",closeSettings);
+document.getElementById("maximizeSettings").addEventListener("click",()=>{settingsMaximized=!settingsMaximized;if(settingsMaximized){settingsPreviousRect={left:settingsWindow.style.left,top:settingsWindow.style.top,width:settingsWindow.style.width,height:settingsWindow.style.height,transform:settingsWindow.style.transform};Object.assign(settingsWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{settingsWindow.style.left=settingsPreviousRect?.left||"50%";settingsWindow.style.top=settingsPreviousRect?.top||"48%";settingsWindow.style.width=settingsPreviousRect?.width||"min(820px,calc(100vw - 32px))";settingsWindow.style.height=settingsPreviousRect?.height||"min(590px,calc(100dvh - 100px))";settingsWindow.style.transform=settingsPreviousRect?.transform||"translate(-50%,-50%)"}});
+const settingsDrag=document.getElementById("settingsWindowDrag");let settingsDragState=null;
+settingsDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||settingsMaximized)return;const r=settingsWindow.getBoundingClientRect();settingsDragState={x:e.clientX-r.left,y:e.clientY-r.top};settingsDrag.setPointerCapture(e.pointerId)});
+settingsDrag.addEventListener("pointermove",e=>{if(!settingsDragState)return;settingsWindow.style.left=Math.max(0,Math.min(innerWidth-settingsWindow.offsetWidth,e.clientX-settingsDragState.x))+"px";settingsWindow.style.top=Math.max(0,Math.min(innerHeight-settingsWindow.offsetHeight-54,e.clientY-settingsDragState.y))+"px";settingsWindow.style.transform="none"});
+settingsDrag.addEventListener("pointerup",()=>settingsDragState=null);settingsDrag.addEventListener("pointercancel",()=>settingsDragState=null);
+document.querySelectorAll(".wallpaper-choice").forEach(button=>button.addEventListener("click",()=>{document.getElementById("desktop").dataset.wallpaper=button.dataset.wallpaper;document.querySelectorAll(".wallpaper-choice").forEach(b=>b.classList.toggle("selected",b===button))}));
+const darknessSlider=document.getElementById("darknessSlider");
+darknessSlider.addEventListener("input",()=>{const v=Number(darknessSlider.value);document.getElementById("desktop").style.setProperty("--darkness",(v/100).toFixed(2));document.getElementById("darknessValue").textContent=v+"%"}));
 document.querySelectorAll(".steam-tab").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;renderSteam()}));
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;activeTab="library";renderSteam()}));
 document.addEventListener("click",e=>{if(!startMenu.contains(e.target)&&!document.getElementById("startButton").contains(e.target)&&!document.getElementById("startSteam").contains(e.target))startMenu.classList.remove("open")});
