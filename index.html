@@ -36,6 +36,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .start-recent-list{display:flex;gap:8px;flex-wrap:wrap}
 .start-recent-item,.start-game-result{border:0;border-radius:5px;background:rgba(255,255,255,.62);color:#26364b;padding:8px 11px;font-size:12px;text-align:left}
 .start-recent-item:hover,.start-game-result:hover{background:#fff}
+.start-all-apps-toggle{border:0;background:transparent;color:#2563a6;font:inherit;cursor:pointer;padding:2px 0}
+.start-all-apps-panel{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.start-all-apps-panel[hidden]{display:none}
+.start-all-apps-panel .start-game-result{display:flex;justify-content:space-between;align-items:center}
+.start-recent-item:first-child{background:#dcecff;outline:1px solid #b5d3f3;font-weight:600}
+.start-recent-item:first-child:before{content:"Zuletzt: ";font-weight:400;color:#55718f}
 .start-search-results{display:none;flex-direction:column;gap:5px;overflow:auto;min-height:0}
 .start-search-results.visible{display:flex}
 .start-search-results .start-game-result{display:flex;justify-content:space-between;align-items:center}
@@ -338,13 +344,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="start-menu" id="startMenu">
     <label class="start-search">⌕ &nbsp; <input id="startSearchInput" type="search" placeholder="Suchen – Apps und Spiele" autocomplete="off"></label>
     <div class="start-search-results" id="startSearchResults" aria-live="polite"></div>
-    <div class="start-heading"><span>Angeheftet</span><span>Alle Apps　›</span></div>
+    <div class="start-heading"><span>Angeheftet</span><button class="start-all-apps-toggle" id="startAllAppsToggle" type="button">Alle Apps　›</button></div>
     <div class="pinned-grid">
       <button class="pinned" id="startSteam"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></span>Steam</button>
       <button class="pinned"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#f3c64e" d="M4 11h16l4 4h20v25H4z"/><path fill="#ffe18b" d="M4 17h40v23H4z"/></svg></span>Explorer</button>
       <button class="pinned"><span class="icon-art"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="8" fill="#1686d9"/><path d="M24 10v28M10 24h28" stroke="white" stroke-width="5"/></svg></span>Store</button>
       <button class="pinned"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#1686d9" d="M24 3L4 14v20l20 11 20-11V14z"/><path fill="white" d="M14 16h20v4H14zm0 7h20v4H14zm0 7h13v4H14z"/></svg></span>Einstellungen</button>
     </div>
+    <div class="start-all-apps-panel" id="startAllAppsPanel" hidden></div>
     <div class="start-recent"><div class="start-recent-title">Zuletzt verwendet</div><div class="start-recent-list" id="startRecentList"><span style="font-size:12px;color:#718096">Noch keine Apps geöffnet</span></div></div>
     <div class="start-footer"><div class="start-user"><span class="avatar">G</span> Gast</div><span>⏻</span></div>
   </div>
@@ -586,18 +593,31 @@ document.addEventListener("click",e=>{
  const label=(app.getAttribute("aria-label")||app.innerText||"").replace(/ öffnen$/,"").trim();
  if(label)rememberRecentApp(label,()=>{const desktop=document.querySelector(".desktop-icon[aria-label='"+label+" öffnen'],.desktop-icon");if(desktop&&desktop.getAttribute("aria-label")===label+" öffnen")desktop.click();else if(app.id==="taskSteam")openSteam();});
 },true);
-const startSearchInput=document.getElementById("startSearchInput"),startSearchResults=document.getElementById("startSearchResults");
+const startSearchInput=document.getElementById("startSearchInput"),startSearchResults=document.getElementById("startSearchResults"),startAllAppsPanel=document.getElementById("startAllAppsPanel");
+const desktopPrograms=Array.from(document.querySelectorAll(".desktop-icon")).map(el=>({title:(el.innerText||el.getAttribute("aria-label")||"Programm").trim(),element:el}));
+const allGames=Object.values(profiles).flatMap(p=>p.games.map(g=>({title:g.title,owner:p.name,url:g.url})));
+function launchDesktopProgram(program){startMenu.classList.remove("open");program.element.click()}
+function makeStartResult(title,detail,onClick){const b=document.createElement("button");b.type="button";b.className="start-game-result";const name=document.createElement("span");name.textContent=title;const sub=document.createElement("small");sub.textContent=detail;b.append(name,sub);b.addEventListener("click",onClick);return b}
+function showAllStartApps(){
+ startAllAppsPanel.innerHTML="";
+ const appTitle=document.createElement("div");appTitle.className="start-recent-title";appTitle.textContent="Programme";startAllAppsPanel.appendChild(appTitle);
+ desktopPrograms.forEach(program=>startAllAppsPanel.appendChild(makeStartResult(program.title,"App öffnen",()=>launchDesktopProgram(program))));
+ const gameTitle=document.createElement("div");gameTitle.className="start-recent-title";gameTitle.style.marginTop="10px";gameTitle.textContent="Alle Games";startAllAppsPanel.appendChild(gameTitle);
+ allGames.forEach(game=>startAllAppsPanel.appendChild(makeStartResult(game.title,"Von "+game.owner,()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()})));
+}
 function renderStartSearch(){
  const query=startSearchInput.value.trim().toLocaleLowerCase("de");
- const games=Object.values(profiles).flatMap(p=>p.games.map(g=>({title:g.title,owner:p.name,url:g.url})));
- const matches=games.filter(g=>(g.title+" "+g.owner).toLocaleLowerCase("de").includes(query));
+ const apps=desktopPrograms.filter(a=>a.title.toLocaleLowerCase("de").includes(query));
+ const games=allGames.filter(g=>(g.title+" "+g.owner).toLocaleLowerCase("de").includes(query));
  startSearchResults.innerHTML="";
- if(!matches.length){const empty=document.createElement("div");empty.className="start-game-result";empty.textContent="Keine passenden Spiele gefunden.";startSearchResults.appendChild(empty)}
- matches.forEach(game=>{const b=document.createElement("button");b.className="start-game-result";const name=document.createElement("span");name.textContent=game.title;const owner=document.createElement("small");owner.textContent="Von "+game.owner;b.append(name,owner);b.addEventListener("click",()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()});startSearchResults.appendChild(b)});
+ if(!apps.length&&!games.length){const empty=document.createElement("div");empty.className="start-game-result";empty.textContent="Keine passenden Apps oder Spiele gefunden.";startSearchResults.appendChild(empty)}
+ apps.forEach(app=>startSearchResults.appendChild(makeStartResult(app.title,"Programm",()=>launchDesktopProgram(app))));
+ games.forEach(game=>startSearchResults.appendChild(makeStartResult(game.title,"Spiel · "+game.owner,()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()})));
 }
-startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add("visible");renderStartSearch()});
-startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");renderStartSearch()});
-document.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible")}});
+document.getElementById("startAllAppsToggle").addEventListener("click",()=>{const show=startAllAppsPanel.hidden;startAllAppsPanel.hidden=!show;if(show)showAllStartApps();startSearchResults.classList.remove("visible")});
+startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
+startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
+document.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible");startAllAppsPanel.hidden=true}});
 
 document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
 const trashWindow=document.getElementById("trashWindow");
