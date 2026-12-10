@@ -29,7 +29,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .clock{text-align:right;line-height:1.35;min-width:76px}
 .start-menu{position:absolute;z-index:30;bottom:62px;left:50%;transform:translateX(-50%);width:min(610px,calc(100vw - 24px));height:min(650px,calc(100dvh - 85px));border:1px solid rgba(255,255,255,.65);border-radius:9px;background:rgba(241,246,252,.91);backdrop-filter:blur(35px);box-shadow:0 18px 55px rgba(0,0,0,.32);color:#182334;padding:26px 30px;display:none}
 .start-menu.open{display:flex;flex-direction:column;gap:24px}
-.start-search{height:38px;border:1px solid #b9c9dc;border-radius:5px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#66758a;font-size:13px}
+.start-search{height:38px;flex:0 0 38px;border:1px solid #b9c9dc;border-radius:5px;background:#fff;display:flex;align-items:center;padding:0 12px;color:#66758a;font-size:13px}
+.start-search input{border:0;outline:0;background:transparent;color:#182334;width:100%;font:inherit}
+.start-recent{display:flex;flex-direction:column;gap:8px;min-height:0}
+.start-recent-title{font-size:14px;font-weight:600}
+.start-recent-list{display:flex;gap:8px;flex-wrap:wrap}
+.start-recent-item,.start-game-result{border:0;border-radius:5px;background:rgba(255,255,255,.62);color:#26364b;padding:8px 11px;font-size:12px;text-align:left}
+.start-recent-item:hover,.start-game-result:hover{background:#fff}
+.start-search-results{display:none;flex-direction:column;gap:5px;overflow:auto;min-height:0}
+.start-search-results.visible{display:flex}
+.start-search-results .start-game-result{display:flex;justify-content:space-between;align-items:center}
+.start-search-results small{color:#718096}
 .start-heading{font-size:14px;font-weight:600;display:flex;justify-content:space-between}
 .pinned-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}
 .pinned{border:0;background:transparent;color:#26364b;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px}
@@ -326,7 +336,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
 
   <div class="start-menu" id="startMenu">
-    <div class="start-search">⌕ &nbsp; Suchen</div>
+    <label class="start-search">⌕ &nbsp; <input id="startSearchInput" type="search" placeholder="Suchen – Apps und Spiele" autocomplete="off"></label>
+    <div class="start-search-results" id="startSearchResults" aria-live="polite"></div>
     <div class="start-heading"><span>Angeheftet</span><span>Alle Apps　›</span></div>
     <div class="pinned-grid">
       <button class="pinned" id="startSteam"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></span>Steam</button>
@@ -334,6 +345,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="pinned"><span class="icon-art"><svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="8" fill="#1686d9"/><path d="M24 10v28M10 24h28" stroke="white" stroke-width="5"/></svg></span>Store</button>
       <button class="pinned"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#1686d9" d="M24 3L4 14v20l20 11 20-11V14z"/><path fill="white" d="M14 16h20v4H14zm0 7h20v4H14zm0 7h13v4H14z"/></svg></span>Einstellungen</button>
     </div>
+    <div class="start-recent"><div class="start-recent-title">Zuletzt verwendet</div><div class="start-recent-list" id="startRecentList"><span style="font-size:12px;color:#718096">Noch keine Apps geöffnet</span></div></div>
     <div class="start-footer"><div class="start-user"><span class="avatar">G</span> Gast</div><span>⏻</span></div>
   </div>
 
@@ -556,7 +568,37 @@ document.getElementById("startSteam").addEventListener("click",openSteam);
 document.getElementById("closeSteam").addEventListener("click",closeSteam);
 document.getElementById("minimizeSteam").addEventListener("click",closeSteam);
 document.getElementById("maximizeSteam").addEventListener("click",()=>{maximized=!maximized;if(maximized){previousRect={left:steamWindow.style.left,top:steamWindow.style.top,width:steamWindow.style.width,height:steamWindow.style.height,transform:steamWindow.style.transform};Object.assign(steamWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{steamWindow.style.left=previousRect?.left||"50%";steamWindow.style.top=previousRect?.top||"48%";steamWindow.style.width=previousRect?.width||"min(930px,calc(100vw - 40px))";steamWindow.style.height=previousRect?.height||"min(620px,calc(100dvh - 105px))";steamWindow.style.transform=previousRect?.transform||"translate(-50%,-50%)"}});
-document.getElementById("startButton").addEventListener("click",()=>startMenu.classList.toggle("open"));
+const recentApps=[];
+const recentList=document.getElementById("startRecentList");
+function rememberRecentApp(name,action){
+ if(!name)return;
+ const key=name.trim();
+ const existing=recentApps.findIndex(item=>item.name===key);
+ if(existing>=0)recentApps.splice(existing,1);
+ recentApps.unshift({name:key,action});
+ recentApps.splice(5);
+ recentList.innerHTML="";
+ recentApps.forEach(item=>{const b=document.createElement("button");b.className="start-recent-item";b.textContent=item.name;b.addEventListener("click",()=>{startMenu.classList.remove("open");item.action?.()});recentList.appendChild(b)});
+}
+document.addEventListener("click",e=>{
+ const app=e.target.closest(".desktop-icon,.task-button,.pinned");
+ if(!app||app.id==="startButton"||app.id==="startSteam")return;
+ const label=(app.getAttribute("aria-label")||app.innerText||"").replace(/ öffnen$/,"").trim();
+ if(label)rememberRecentApp(label,()=>{const desktop=document.querySelector(".desktop-icon[aria-label='"+label+" öffnen'],.desktop-icon");if(desktop&&desktop.getAttribute("aria-label")===label+" öffnen")desktop.click();else if(app.id==="taskSteam")openSteam();});
+},true);
+const startSearchInput=document.getElementById("startSearchInput"),startSearchResults=document.getElementById("startSearchResults");
+function renderStartSearch(){
+ const query=startSearchInput.value.trim().toLocaleLowerCase("de");
+ const games=Object.values(profiles).flatMap(p=>p.games.map(g=>({title:g.title,owner:p.name,url:g.url})));
+ const matches=games.filter(g=>(g.title+" "+g.owner).toLocaleLowerCase("de").includes(query));
+ startSearchResults.innerHTML="";
+ if(!matches.length){const empty=document.createElement("div");empty.className="start-game-result";empty.textContent="Keine passenden Spiele gefunden.";startSearchResults.appendChild(empty)}
+ matches.forEach(game=>{const b=document.createElement("button");b.className="start-game-result";const name=document.createElement("span");name.textContent=game.title;const owner=document.createElement("small");owner.textContent="Von "+game.owner;b.append(name,owner);b.addEventListener("click",()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()});startSearchResults.appendChild(b)});
+}
+startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add("visible");renderStartSearch()});
+startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");renderStartSearch()});
+document.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible")}});
+
 document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
 const trashWindow=document.getElementById("trashWindow");
 let trashMaximized=false,trashPreviousRect=null;
