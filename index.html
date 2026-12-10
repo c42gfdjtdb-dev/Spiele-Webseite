@@ -502,7 +502,7 @@ document.getElementById("chromeReload").addEventListener("click",()=>{
  if(!tab||!wrap)return;
  if(tab.dataset.kind==="google-search"){
   const target=wrap.querySelector(".google-cse-results");
-  const element=target&&google?.search?.cse?.element?.getElement(target.id);
+  const element=target&&window.google?.search?.cse?.element?.getElement(target.id);
   if(element){
    try{element.clearAllResults();element.execute(tab.dataset.query||"");}
    catch(error){renderGoogleCse(target.id,tab.dataset.query||"")}
