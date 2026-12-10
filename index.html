@@ -37,12 +37,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .start-recent-item,.start-game-result{border:0;border-radius:5px;background:rgba(255,255,255,.62);color:#26364b;padding:8px 11px;font-size:12px;text-align:left}
 .start-recent-item:hover,.start-game-result:hover{background:#fff}
 .start-all-apps-toggle{border:0;background:transparent;color:#2563a6;font:inherit;cursor:pointer;padding:2px 0}
-.start-all-apps-panel{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.start-all-apps-panel{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:5px}
 .start-all-apps-panel[hidden]{display:none}
 .start-all-apps-panel .start-game-result{display:flex;justify-content:space-between;align-items:center}
 .start-recent-item:first-child{background:#dcecff;outline:1px solid #b5d3f3;font-weight:600}
 .start-recent-item:first-child:before{content:"Zuletzt: ";font-weight:400;color:#55718f}
-.start-search-results{display:none;flex-direction:column;gap:5px;overflow:auto;min-height:0}
+.start-search-results{display:none;flex:1;flex-direction:column;gap:5px;overflow:auto;min-height:0}
 .start-search-results.visible{display:flex}
 .start-search-results .start-game-result{display:flex;justify-content:space-between;align-items:center}
 .start-search-results small{color:#718096}
