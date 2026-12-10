@@ -617,7 +617,9 @@ renderCookieGame();
   cookieState.coins-=item.cost;roomOwned.push(item.id);saveCookieState();saveRoom();renderCookieGame();renderRoom();
  });
 
-renderRoom();
+const renderCookieGameBase=renderCookieGame;
+ renderCookieGame=function(){renderCookieGameBase();renderRoom()};
+ renderRoom();
 
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
