@@ -225,10 +225,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .empty-note{color:#9aadc0;font-size:13px;padding:18px 0}
 @media(max-width:650px){.desktop-icons{top:8px;left:6px;gap:4px}.desktop-icon{width:70px;min-height:72px}.taskbar{justify-content:flex-start;padding-left:calc(50% - 85px)}.tray{right:7px;gap:7px}.tray-icons{display:none}.steam-window{width:calc(100vw - 12px);height:calc(100dvh - 75px);top:46%}.steam-sidebar{width:138px;padding:12px 7px}.steam-content{padding:17px 12px}.steam-topnav{gap:12px;padding:0 12px}.steam-logo-word{margin-right:0}.game-grid{grid-template-columns:1fr}.game-cover{height:92px}.start-menu{padding:20px}.start-footer{margin-left:-20px;margin-right:-20px;margin-bottom:-20px}.pinned-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:390px){.tray{font-size:10px}.task-center{gap:0}.task-button{width:37px}.steam-sidebar{width:116px}.side-link{font-size:11px;padding:8px 5px}.steam-tab{font-size:11px}.steam-logo-word{font-size:14px}}
+
+/* Gemeinsame Spielwährung */
+.desktop-money{position:absolute;z-index:3;top:18px;right:18px;padding:10px 14px;border:1px solid #ffffff55;border-radius:12px;background:#10294bbd;backdrop-filter:blur(12px);color:#fff;font-size:12px;text-align:right;box-shadow:0 8px 25px #001b4833}
+.desktop-money strong{display:block;font-size:19px;color:#a9f0c4}.desktop-money small{color:#d5e7f8}
+.tray-money{font-weight:700;color:#176b3a;white-space:nowrap;margin-right:4px}
+.cookie-wallet-euro{display:block;margin-top:4px;font-size:12px;color:#18834d;font-weight:700}
+.blackjack-window{background:#102b25;color:#f5f2e8}
+.blackjack-game{flex:1;min-height:0;overflow:auto;padding:clamp(14px,3vw,26px);background:radial-gradient(ellipse at top,#236b4c,#102b25 72%);color:#f5f2e8}
+.bj-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bj-wallet{padding:9px 13px;border-radius:9px;background:#ffffff14;border:1px solid #ffffff2b;text-align:right}
+.bj-wallet strong{display:block;color:#a8efbd;font-size:19px}.bj-wallet small{font-size:10px;color:#d0dfd5}
+.bj-table{margin:18px auto;padding:18px;border:2px solid #c8a75c;border-radius:18px;background:radial-gradient(ellipse,#19724b,#0d4b35 75%);box-shadow:inset 0 0 30px #002b1c;min-height:300px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bj-hand{padding:12px;border-radius:10px;background:#001e1628;min-width:0}.bj-hand h3{margin:0 0 10px;font-size:14px;color:#f8e6ae}.bj-cards{display:flex;flex-wrap:wrap;gap:7px;min-height:94px;align-content:flex-start}
+.bj-card{width:55px;height:78px;border-radius:7px;background:#fff;color:#17251f;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-weight:800;box-shadow:0 3px 7px #001b18a0;font-size:16px}
+.bj-card.red{color:#c73535}.bj-card .suit{font-size:20px;text-align:center}.bj-total{font-size:12px;color:#f8e6ae;margin-top:7px}
+.bj-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px;border-radius:12px;background:#ffffff12}
+.bj-controls label{font-size:12px}.bj-controls input{width:90px;padding:9px;border:1px solid #b7c8bd;border-radius:6px;color:#183328}
+.bj-btn{border:0;border-radius:7px;padding:10px 15px;background:#e4bd64;color:#243021;font-weight:800}.bj-btn.secondary{background:#dce7df}.bj-btn:disabled{opacity:.45;cursor:not-allowed}
+.bj-message{min-height:24px;margin:12px 2px;color:#ffe4a0;font-weight:700;font-size:13px}
+.bj-rules{font-size:10px;color:#c5d8cc;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.bj-table{grid-template-columns:1fr}.desktop-money{top:12px;right:10px;padding:7px 9px}.desktop-money strong{font-size:16px}}
+
 </style>
 </head>
 <body>
 <div class="desktop" id="desktop">
+  <div class="desktop-money">💶 Kontostand<strong id="desktopEuro">0,00 €</strong><small id="desktopCoinBalance">0 Münzen</small></div>
   <div class="desktop-icons">
     <button class="desktop-icon" id="steamDesktop" aria-label="Steam öffnen">
       <span class="icon-art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></span>
@@ -253,6 +276,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="desktop-icon" id="wordDesktop" aria-label="Word öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#185abd" d="M25 4h19v40H25z"/><path fill="#2b7cd3" d="M4 10h26v28H4z"/><path fill="#103f91" d="M4 10h9v28H4z"/><path d="m9 17 3 14 4-9 4 9 3-14h-4l-1 8-3-8h-3l-2 8-1-8z" fill="#fff"/></svg></span><span>Word</span></button>
     <button class="desktop-icon" id="teamsDesktop" aria-label="Teams öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="36" cy="13" r="7" fill="#7b83eb"/><path d="M27 21h16v20H27z" fill="#505ac9"/><rect x="4" y="12" width="30" height="29" rx="5" fill="#6264a7"/><path d="M11 19h16v4h-6v13h-5V23h-5z" fill="#fff"/></svg></span><span>Teams</span></button>
     <button class="desktop-icon" id="cookieDesktop" aria-label="Cookie Clicker öffnen"><span class="icon-art" style="font-size:36px">🍪</span><span>Cookie Clicker</span></button>
+    <button class="desktop-icon" id="blackjackDesktop" aria-label="Blackjack öffnen"><span class="icon-art" style="font-size:36px">🃏</span><span>Blackjack</span></button>
     <button class="desktop-icon" id="chromeDesktop" aria-label="Chrome öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbbc05"/><path d="M24 24 13 44A22 22 0 0 1 4.5 13h22z" fill="#34a853"/><path d="M24 24h23A22 22 0 0 1 13 44z" fill="#ea4335"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg></span><span>Chrome</span></button>
   </div>
 
@@ -326,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section class="app-window cookie-window" id="cookieWindow" aria-label="Cookie Clicker">
     <div class="app-titlebar" id="cookieDrag"><div class="app-title"><span>🍪</span> Cookie Clicker</div><div class="window-controls"><button id="cookieMin" aria-label="Minimieren">—</button><button id="cookieMax" aria-label="Maximieren">□</button><button id="cookieClose" aria-label="Schließen">×</button></div></div>
     <div class="cookie-game">
-      <header class="cookie-header"><div><div class="cookie-eyebrow">DEINE KLEINE KLICKER-FABRIK</div><h2>Cookie Clicker</h2><p>Klicke, sammle Münzen und baue deine Keks-Fabrik aus.</p></div><div class="cookie-wallet">🪙 <strong id="cookieCoins">0</strong><small>Münzen</small></div></header>
+      <header class="cookie-header"><div><div class="cookie-eyebrow">DEINE KLEINE KLICKER-FABRIK</div><h2>Cookie Clicker</h2><p>Klicke, sammle Münzen und baue deine Keks-Fabrik aus.</p></div><div class="cookie-wallet">🪙 <strong id="cookieCoins">0</strong><small>Münzen</small><span class="cookie-wallet-euro" id="cookieEuro">0,00 €</span></div></header>
       <div class="cookie-layout">
         <section class="cookie-play">
           <div class="cookie-stats"><span>👆 Klicks: <b id="cookieClicks">0/3</b></span><span>🍪 Gesamt: <b id="cookieBaked">0</b></span></div>
@@ -342,6 +366,21 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="cookie-shop-foot">Dein Fortschritt wird automatisch gespeichert.</div>
         </aside>
       </div>
+    </div>
+  </section>
+
+
+  <section class="app-window blackjack-window" id="blackjackWindow" aria-label="Blackjack">
+    <div class="app-titlebar" id="blackjackDrag"><div class="app-title"><span>🃏</span> Blackjack</div><div class="window-controls"><button id="blackjackMin" aria-label="Minimieren">—</button><button id="blackjackMax" aria-label="Maximieren">□</button><button id="blackjackClose" aria-label="Schließen">×</button></div></div>
+    <div class="blackjack-game">
+      <div class="bj-top"><div><div class="cookie-eyebrow" style="color:#e5c779">CASINO AM DESKTOP</div><h2 style="margin:5px 0">Blackjack 21</h2><p style="margin:0;color:#d0dfd5;font-size:12px">Spiele mit deinen Cookie-Münzen. Kein echtes Geld.</p></div><div class="bj-wallet">Dein Guthaben<strong id="bjEuro">0,00 €</strong><small id="bjCoins">0 Münzen</small></div></div>
+      <div class="bj-table">
+        <section class="bj-hand"><h3>Dealer</h3><div class="bj-cards" id="dealerCards"></div><div class="bj-total" id="dealerTotal">Punkte: –</div></section>
+        <section class="bj-hand"><h3>Du</h3><div class="bj-cards" id="playerCards"></div><div class="bj-total" id="playerTotal">Punkte: –</div></section>
+      </div>
+      <div class="bj-controls"><label for="bjBet">Einsatz (€)</label><input id="bjBet" type="number" min="0.10" step="0.10" value="1.00"><button class="bj-btn" id="bjDeal">Karten geben</button><button class="bj-btn secondary" id="bjHit" disabled>Karte</button><button class="bj-btn secondary" id="bjStand" disabled>Halten</button></div>
+      <div class="bj-message" id="bjMessage">Wähle deinen Einsatz und starte eine Runde.</div>
+      <div class="bj-rules">Ziel: möglichst nah an 21 Punkte kommen, ohne sie zu überschreiten. Dealer zieht bis mindestens 17. Sieg: 2× Einsatz zurück (inklusive Gewinn), Blackjack: 2,5×, Unentschieden: Einsatz zurück. 10 Münzen = 1 €.</div>
     </div>
   </section>
 
@@ -371,9 +410,9 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
-      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button>
     </div>
-    <div class="tray"><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
+    <div class="tray"><span class="tray-money" id="trayEuro">0,00 €</span><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
 </div>
 <script>
@@ -458,41 +497,88 @@ function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaul
  bar.addEventListener("pointermove",e=>{if(!dragState)return;win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragState.x))+"px";win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight-54,e.clientY-dragState.y))+"px";win.style.transform="none"});
  bar.addEventListener("pointerup",()=>dragState=null);bar.addEventListener("pointercancel",()=>dragState=null);
 }
-// Cookie Clicker: lokaler Spielstand und Upgrades
+// Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
 const cookieSaveKey="spieleDesktopCookieClickerV1";
 let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
 try{const saved=JSON.parse(localStorage.getItem(cookieSaveKey)||"null");if(saved&&typeof saved==="object")cookieState={...cookieState,...saved}}catch(error){}
+cookieState.coins=Math.max(0,Number(cookieState.coins)||0);
+cookieState.clicks=Math.max(0,Number(cookieState.clicks)||0);
+cookieState.clicksPerCoin=Math.max(1,Math.floor(Number(cookieState.clicksPerCoin)||3));
+cookieState.coinMultiplier=Math.max(1,Number(cookieState.coinMultiplier)||1);
+function formatGameNumber(n){if(!Number.isFinite(n))return "∞";if(n>=1e9)return n.toExponential(2).replace(".",",");return Math.floor(n).toLocaleString("de-DE")}
+function euroText(coins){return (coins/10).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
+function updateMoneyDisplays(){
+ const coins=cookieState.coins,euros=euroText(coins);
+ ["desktopEuro","cookieEuro","bjEuro","trayEuro"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=euros});
+ ["desktopCoinBalance","bjCoins"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formatGameNumber(coins)+" Münzen"});
+}
 function saveCookieState(){try{localStorage.setItem(cookieSaveKey,JSON.stringify(cookieState))}catch(error){}}
-function cookieCost(type){return type==="click"?10*Math.pow(2,cookieState.clickLevel):type==="bonus"?25*Math.pow(2,cookieState.bonusLevel):40*Math.pow(2,cookieState.autoLevel)}
+function cookieCost(type){
+ const level=type==="click"?cookieState.clickLevel:type==="bonus"?cookieState.bonusLevel:cookieState.autoLevel;
+ const base=type==="click"?1:type==="bonus"?5:8;
+ return Math.min(1e300,Math.ceil(base*Math.pow(1.7,level)));
+}
 function renderCookieGame(){
- document.getElementById("cookieCoins").textContent=Math.floor(cookieState.coins);
+ document.getElementById("cookieCoins").textContent=formatGameNumber(cookieState.coins);
  document.getElementById("cookieClicks").textContent=cookieState.clicks+"/"+cookieState.clicksPerCoin;
- document.getElementById("cookieBaked").textContent=cookieState.baked;
- document.getElementById("cookieHint").textContent="Noch "+(cookieState.clicksPerCoin-cookieState.clicks)+" Klicks bis zur nächsten Münze!";
+ document.getElementById("cookieBaked").textContent=formatGameNumber(cookieState.baked);
+ document.getElementById("cookieHint").textContent=cookieState.clicksPerCoin>1?"Noch "+(cookieState.clicksPerCoin-cookieState.clicks)+" Klicks bis zur nächsten Münze!":"Jeder Klick bringt Münzen!";
  document.getElementById("cookieProgress").style.width=(cookieState.clicks/cookieState.clicksPerCoin*100)+"%";
- document.getElementById("cookieRate").textContent=cookieState.coinMultiplier+" Münze"+(cookieState.coinMultiplier===1?"":"n")+" pro "+cookieState.clicksPerCoin+" Klick"+(cookieState.clicksPerCoin===1?"":"s");
+ document.getElementById("cookieRate").textContent=formatGameNumber(cookieState.coinMultiplier)+" Münze"+(cookieState.coinMultiplier===1?"":"n")+" pro Auszahlung";
  document.getElementById("cookieClickLevel").textContent="Stufe "+cookieState.clickLevel;
- document.getElementById("cookieClickDesc").textContent=cookieState.clicksPerCoin>1?"Du brauchst nur noch "+(cookieState.clicksPerCoin-1)+" Klick"+(cookieState.clicksPerCoin-1===1?"":"s")+" pro Münze.":"Du verdienst schon mit jedem Klick Münzen.";
+ document.getElementById("cookieClickDesc").textContent=cookieState.clicksPerCoin>1?"Noch "+(cookieState.clicksPerCoin-1)+" Klick(s) bis zur Münze.":"Maximale Klickgeschwindigkeit erreicht: jede weitere Stufe verdoppelt deine Münzen pro Klick.";
  document.getElementById("cookieBonusLevel").textContent="Stufe "+cookieState.bonusLevel;
- document.getElementById("cookieBonusDesc").textContent="Deine Münzen pro Auszahlung: "+cookieState.coinMultiplier+".";
+ document.getElementById("cookieBonusDesc").textContent="Deine Münzen pro Auszahlung: "+formatGameNumber(cookieState.coinMultiplier)+".";
  document.getElementById("cookieAutoLevel").textContent="Stufe "+cookieState.autoLevel;
- document.getElementById("cookieAutoDesc").textContent=cookieState.autoLevel?"Automatisch "+cookieState.autoLevel+" Münzen alle 10 Sekunden.":"Verdient automatisch 1 Münze alle 10 Sekunden.";
- [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id);b.textContent=cookieCost(type)+" 🪙";b.disabled=cookieState.coins<cookieCost(type)||(type==="click"&&cookieState.clicksPerCoin===1)});
+ document.getElementById("cookieAutoDesc").textContent="Verdient automatisch "+formatGameNumber(cookieState.autoLevel)+" Münzen alle 10 Sekunden.";
+ [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id),cost=cookieCost(type);b.textContent=formatGameNumber(cost)+" 🪙";b.disabled=cookieState.coins<cost});
+ updateMoneyDisplays();
 }
 document.getElementById("bigCookie").addEventListener("click",()=>{
  cookieState.clicks++;cookieState.baked++;
  if(cookieState.clicks>=cookieState.clicksPerCoin){cookieState.clicks=0;cookieState.coins+=cookieState.coinMultiplier}
  saveCookieState();renderCookieGame();
 });
-document.getElementById("buyCookieClick").addEventListener("click",()=>{const cost=cookieCost("click");if(cookieState.coins<cost||cookieState.clicksPerCoin===1)return;cookieState.coins-=cost;cookieState.clicksPerCoin--;cookieState.clickLevel++;saveCookieState();renderCookieGame()});
+document.getElementById("buyCookieClick").addEventListener("click",()=>{
+ const cost=cookieCost("click");if(cookieState.coins<cost)return;
+ cookieState.coins-=cost;cookieState.clickLevel++;
+ if(cookieState.clicksPerCoin>1)cookieState.clicksPerCoin--;
+ else cookieState.coinMultiplier*=2;
+ saveCookieState();renderCookieGame();
+});
 document.getElementById("buyCookieBonus").addEventListener("click",()=>{const cost=cookieCost("bonus");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.coinMultiplier*=2;cookieState.bonusLevel++;saveCookieState();renderCookieGame()});
 document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
 setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},10000);
 renderCookieGame();
-setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
+
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("chromeWindow","taskChrome","chromeDrag","chromeMin","chromeMax","chromeClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
+
+// Blackjack: nutzt exakt denselben Münzestand wie der Cookie Clicker
+let bjDeck=[],bjPlayer=[],bjDealer=[],bjBetCoins=0,bjActive=false;
+const bjSuits=["♠","♥","♦","♣"],bjRanks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function bjShuffle(){bjDeck=[];for(const suit of bjSuits)for(const rank of bjRanks)bjDeck.push({suit,rank});for(let i=bjDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bjDeck[i],bjDeck[j]]=[bjDeck[j],bjDeck[i]]}}
+function bjValue(hand){let total=0,aces=0;for(const c of hand){if(c.rank==="A"){total+=11;aces++}else total+=["J","Q","K"].includes(c.rank)?10:Number(c.rank)}while(total>21&&aces){total-=10;aces--}return total}
+function bjRenderHand(id,hand,hideSecond=false){const el=document.getElementById(id);el.innerHTML="";hand.forEach((c,i)=>{const card=document.createElement("div");card.className="bj-card"+(["♥","♦"].includes(c.suit)?" red":"");if(hideSecond&&i===1){card.style.background="linear-gradient(135deg,#315b8b,#172e4b)";card.style.color="#fff";card.innerHTML="<span>★</span><span class='suit'>🂠</span><span>★</span>"}else{card.innerHTML="<span>"+c.rank+"</span><span class='suit'>"+c.suit+"</span><span style='text-align:right'>"+c.rank+"</span>"}el.append(card)})}
+function bjRender(hideDealer=false){bjRenderHand("playerCards",bjPlayer);bjRenderHand("dealerCards",bjDealer,hideDealer);document.getElementById("playerTotal").textContent="Punkte: "+bjValue(bjPlayer);document.getElementById("dealerTotal").textContent="Punkte: "+(hideDealer?"?":bjValue(bjDealer));updateMoneyDisplays()}
+function bjMessage(t){document.getElementById("bjMessage").textContent=t}
+function bjEnd(result,multiplier,message){bjActive=false;if(multiplier)cookieState.coins+=bjBetCoins*multiplier;saveCookieState();renderCookieGame();bjRender(false);bjMessage(message);document.getElementById("bjHit").disabled=true;document.getElementById("bjStand").disabled=true;document.getElementById("bjDeal").disabled=false}
+function bjStand(){if(!bjActive)return;while(bjValue(bjDealer)<17)bjDealer.push(bjDeck.pop());const p=bjValue(bjPlayer),d=bjValue(bjDealer);if(d>21||p>d)bjEnd("win",2,"Du gewinnst! Dein Einsatz wurde verdoppelt zurückgebucht.");else if(p===d)bjEnd("push",1,"Unentschieden – dein Einsatz kommt zurück.");else bjEnd("lose",0,"Der Dealer gewinnt. Dein Einsatz ist verloren.");}
+document.getElementById("bjDeal").addEventListener("click",()=>{
+ if(bjActive)return;const euros=Number(document.getElementById("bjBet").value),stake=Math.round(euros*10);
+ if(!Number.isFinite(euros)||stake<1||stake>cookieState.coins){bjMessage("Bitte einen gültigen Einsatz wählen, den du dir leisten kannst.");return}
+ bjBetCoins=stake;cookieState.coins-=stake;saveCookieState();bjShuffle();bjPlayer=[bjDeck.pop(),bjDeck.pop()];bjDealer=[bjDeck.pop(),bjDeck.pop()];bjActive=true;
+ document.getElementById("bjHit").disabled=false;document.getElementById("bjStand").disabled=false;document.getElementById("bjDeal").disabled=true;
+ const playerBJ=bjValue(bjPlayer)===21,dealerBJ=bjValue(bjDealer)===21;
+ if(playerBJ&&dealerBJ)bjEnd("push",1,"Beide haben Blackjack – Einsatz zurück!");
+ else if(playerBJ)bjEnd("blackjack",2.5,"Blackjack! Du erhältst das 2,5-Fache deines Einsatzes.");
+ else if(dealerBJ)bjEnd("lose",0,"Der Dealer hat Blackjack. Runde verloren.");
+ else{bjRender(true);bjMessage("Du bist dran. Karte ziehen oder halten.")}
+});
+document.getElementById("bjHit").addEventListener("click",()=>{if(!bjActive)return;bjPlayer.push(bjDeck.pop());if(bjValue(bjPlayer)>21)bjEnd("bust",0,"Überkauft! Du hast mehr als 21 Punkte.");else if(bjValue(bjPlayer)===21)bjStand();else bjRender(true)});
+document.getElementById("bjStand").addEventListener("click",bjStand);
+
 // Word-Werkzeuge
 const wordPage=document.getElementById("wordPage");
 document.querySelectorAll(".word-tools [data-cmd]").forEach(b=>b.addEventListener("click",()=>{wordPage.focus();document.execCommand(b.dataset.cmd,false,null)}));
