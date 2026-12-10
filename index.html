@@ -469,7 +469,7 @@ async function renderGoogleCse(elementId,q){
  try{
   await loadGoogleCse();
   if(!target.isConnected)return;
-  google.search.cse.element.render({div:elementId,tag:"search",gname:elementId});
+  google.search.cse.element.render({div:elementId,tag:"searchresults-only",gname:elementId,attributes:{linkTarget:"_blank",mobileLayout:"disabled"}});
   google.setOnLoadCallback(()=>{
    const element=google.search.cse.element.getElement(elementId);
    if(element&&target.isConnected&&q)element.execute(q);
