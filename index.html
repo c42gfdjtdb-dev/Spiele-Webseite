@@ -618,6 +618,10 @@ startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add(
 startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
 document.getElementById("shutdownButton").addEventListener("click",()=>{
  const screen=document.getElementById("shutdownScreen");
+ // Den Shutdown-Layer direkt an den body hängen, damit er garantiert über allen Fenstern liegt.
+ if(screen.parentElement!==document.body)document.body.appendChild(screen);
+ document.documentElement.style.background="#000";
+ document.body.style.background="#000";
  screen.hidden=false;
  document.getElementById("startMenu").classList.remove("open");
  document.body.style.overflow="hidden";
