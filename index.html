@@ -497,6 +497,9 @@ function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaul
  bar.addEventListener("pointermove",e=>{if(!dragState)return;win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragState.x))+"px";win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight-54,e.clientY-dragState.y))+"px";win.style.transform="none"});
  bar.addEventListener("pointerup",()=>dragState=null);bar.addEventListener("pointercancel",()=>dragState=null);
 }
+// Fenster-Handler für beide Spiele aktivieren (Desktop-Symbol und Taskleiste)
+setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
+setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin","blackjackMax","blackjackClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 // Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
 const cookieSaveKey="spieleDesktopCookieClickerV1";
 let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
