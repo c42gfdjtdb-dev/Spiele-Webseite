@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <nav class="steam-topnav"><span class="steam-logo-word">STEAM</span><button class="steam-tab" data-tab="store">Shop</button><button class="steam-tab selected" data-tab="library">Bibliothek</button><button class="steam-tab" data-tab="community">Community</button></nav>
     <div class="steam-body">
-      <aside class="steam-sidebar"><p class="side-label">BIBLIOTHEK</p><button class="side-link selected" data-filter="all">▦ &nbsp; Alle Spiele</button><button class="side-link" data-filter="JoJonas">◈ &nbsp; JoJonas</button><button class="side-link" data-filter="kocherX9">◈ &nbsp; kocherX9</button><button class="side-link" data-filter="Marlo">◈ &nbsp; Marlo</button></aside>
+      <aside class="steam-sidebar"><p class="side-label">BIBLIOTHEK</p><button class="side-link selected" data-filter="all">▦ &nbsp; Alle Spiele</button><button class="side-link" data-filter="JoJonas">◈ &nbsp; JoJonas</button><button class="side-link" data-filter="kocherX9">◈ &nbsp; kocherX9</button><button class="side-link" id="geizhalsLink">↗ &nbsp; Geizhals</button><button class="side-link" data-filter="Marlo">◈ &nbsp; Marlo</button></aside>
       <main class="steam-content" id="steamContent"></main>
     </div>
   </section>
@@ -160,6 +160,7 @@ document.getElementById("startSteam").addEventListener("click",openSteam);
 document.getElementById("closeSteam").addEventListener("click",closeSteam);
 document.getElementById("minimizeSteam").addEventListener("click",closeSteam);
 document.getElementById("maximizeSteam").addEventListener("click",()=>{maximized=!maximized;if(maximized){previousRect={left:steamWindow.style.left,top:steamWindow.style.top,width:steamWindow.style.width,height:steamWindow.style.height,transform:steamWindow.style.transform};Object.assign(steamWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{steamWindow.style.left=previousRect?.left||"50%";steamWindow.style.top=previousRect?.top||"48%";steamWindow.style.width=previousRect?.width||"min(930px,calc(100vw - 40px))";steamWindow.style.height=previousRect?.height||"min(620px,calc(100dvh - 105px))";steamWindow.style.transform=previousRect?.transform||"translate(-50%,-50%)"}});
+document.getElementById("geizhalsLink").addEventListener("click",()=>window.open("https://c42gfdjtdb-dev.github.io/Preisew-ch-ter/#","_blank","noopener"));
 document.getElementById("startButton").addEventListener("click",()=>startMenu.classList.toggle("open"));
 document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
 document.getElementById("trashDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
