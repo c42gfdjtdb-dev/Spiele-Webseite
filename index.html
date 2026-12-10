@@ -518,8 +518,9 @@ function updateMoneyDisplays(){
 function saveCookieState(){try{localStorage.setItem(cookieSaveKey,JSON.stringify(cookieState))}catch(error){}}
 function cookieCost(type){
  const level=type==="click"?cookieState.clickLevel:type==="bonus"?cookieState.bonusLevel:cookieState.autoLevel;
- const base=type==="click"?1:type==="bonus"?5:8;
- return Math.min(1e300,Math.ceil(base*Math.pow(1.7,level)));
+ const base=type==="click"?15:type==="bonus"?100:250;
+ const growth=type==="click"?2.2:type==="bonus"?2.8:2.5;
+ return Math.min(1e300,Math.ceil(base*Math.pow(growth,level)));
 }
 function renderCookieGame(){
  document.getElementById("cookieCoins").textContent=formatGameNumber(cookieState.coins);
@@ -533,7 +534,7 @@ function renderCookieGame(){
  document.getElementById("cookieBonusLevel").textContent="Stufe "+cookieState.bonusLevel;
  document.getElementById("cookieBonusDesc").textContent="Deine Münzen pro Auszahlung: "+formatGameNumber(cookieState.coinMultiplier)+".";
  document.getElementById("cookieAutoLevel").textContent="Stufe "+cookieState.autoLevel;
- document.getElementById("cookieAutoDesc").textContent="Verdient automatisch "+formatGameNumber(cookieState.autoLevel)+" Münzen alle 10 Sekunden.";
+ document.getElementById("cookieAutoDesc").textContent="Verdient automatisch "+formatGameNumber(cookieState.autoLevel)+" Münzen alle 30 Sekunden.";
  [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id),cost=cookieCost(type);b.textContent=formatGameNumber(cost)+" 🪙";b.disabled=cookieState.coins<cost});
  updateMoneyDisplays();
 }
@@ -546,12 +547,12 @@ document.getElementById("buyCookieClick").addEventListener("click",()=>{
  const cost=cookieCost("click");if(cookieState.coins<cost)return;
  cookieState.coins-=cost;cookieState.clickLevel++;
  if(cookieState.clicksPerCoin>1)cookieState.clicksPerCoin--;
- else cookieState.coinMultiplier*=2;
+ else cookieState.coinMultiplier=Math.max(1,Math.floor(cookieState.coinMultiplier*1.25));
  saveCookieState();renderCookieGame();
 });
-document.getElementById("buyCookieBonus").addEventListener("click",()=>{const cost=cookieCost("bonus");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.coinMultiplier*=2;cookieState.bonusLevel++;saveCookieState();renderCookieGame()});
+document.getElementById("buyCookieBonus").addEventListener("click",()=>{const cost=cookieCost("bonus");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.coinMultiplier=Math.max(cookieState.coinMultiplier+1,Math.floor(cookieState.coinMultiplier*1.5));cookieState.bonusLevel++;saveCookieState();renderCookieGame()});
 document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
-setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},10000);
+setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},30000);
 renderCookieGame();
 
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
