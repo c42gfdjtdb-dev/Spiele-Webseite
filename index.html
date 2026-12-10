@@ -158,13 +158,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .teams-rail{width:65px;flex-shrink:0;background:#f1f0f8;display:flex;flex-direction:column;align-items:center;padding:12px 5px;gap:15px;color:#6264a7}
 .teams-rail-logo{width:34px;height:34px;border-radius:9px;background:#6264a7;color:white;display:grid;place-items:center;font-weight:bold}
 .teams-rail-item{width:54px;padding:8px 2px;text-align:center;border-radius:5px;font-size:20px}.teams-rail-item small{display:block;font-size:9px;margin-top:3px}.teams-rail-item.selected{background:#e3e1f3}
+.teams-content{flex:1;min-width:0;display:flex}
+.teams-chat-list{width:190px;flex-shrink:0;background:#faf9fc;border-right:1px solid #e8e7ed;padding:15px 9px;overflow:auto}
+.teams-chat-list-title{display:flex;justify-content:space-between;align-items:center;padding:0 8px 12px;color:#44445b;font-size:13px;font-weight:700}
+.teams-chat-list-title span{font-size:18px;color:#6264a7}
+.teams-chat-choice{width:100%;display:flex;align-items:center;gap:9px;padding:9px 8px;border:0;border-radius:6px;background:transparent;color:#33364b;text-align:left;cursor:pointer}
+.teams-chat-choice:hover{background:#eeedf6}.teams-chat-choice.selected{background:#e5e3f2}
+.teams-chat-choice .self-avatar{width:32px;height:32px;flex-shrink:0}.teams-chat-choice b{display:block;font-size:12px}.teams-chat-choice small{display:block;color:#7a8292;font-size:10px;margin-top:3px}
+.jo-avatar{background:#438b78!important}
 .teams-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.teams-header{height:57px;border-bottom:1px solid #e5e7ed;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+.teams-header{height:57px;flex-shrink:0;border-bottom:1px solid #e5e7ed;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
 .teams-header b{font-size:16px}.teams-header small,.chat-person small{display:block;color:#758196;font-size:10px;margin-top:3px}
 .self-chip{border-radius:14px;background:#eeedf8;color:#6264a7;padding:5px 12px;font-size:11px}
-.chat-person{height:62px;border-bottom:1px solid #edf0f4;display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:12px}
+.chat-person{height:62px;flex-shrink:0;border-bottom:1px solid #edf0f4;display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:12px}
 .self-avatar{width:34px;height:34px;border-radius:50%;background:#7778bd;color:white;display:grid;place-items:center;font-weight:700}
-.chat-messages{flex:1;overflow:auto;padding:18px;background:#fff}
+.chat-messages{flex:1;min-height:0;overflow:auto;padding:18px;background:#fff}
 .chat-day{text-align:center;color:#8a93a3;font-size:10px;margin-bottom:20px}
 .message-row{display:flex;margin:12px 0}.message-row.mine{justify-content:flex-end}
 .message-bubble{max-width:min(75%,480px);background:#f0eff8;border-radius:10px;padding:10px 13px;font-size:12px;line-height:1.5;white-space:pre-wrap}
@@ -513,7 +521,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
   <section class="app-window teams-window" id="teamsWindow" aria-label="Teams">
     <div class="app-titlebar" id="teamsDrag"><div class="app-title"><span class="teams-mini">T</span> Microsoft Teams</div><div class="window-controls"><button id="teamsMin" aria-label="Minimieren">—</button><button id="teamsMax" aria-label="Maximieren">□</button><button id="teamsClose" aria-label="Schließen">×</button></div></div>
-    <div class="teams-layout"><aside class="teams-rail"><div class="teams-rail-logo">T</div><div class="teams-rail-item">◉<small>Aktivität</small></div><div class="teams-rail-item selected">▣<small>Chat</small></div><div class="teams-rail-item">▦<small>Teams</small></div><div class="teams-rail-item">▤<small>Kalender</small></div></aside><div class="teams-main"><header class="teams-header"><div><b>Chat</b><small>Dein persönlicher Chat</small></div><span class="self-chip">Du</span></header><div class="chat-person"><span class="self-avatar">G</span><div><b>Du (Du selbst)</b><small>Persönlicher Bereich</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-day">Heute</div><div class="message-row mine"><div class="message-bubble"><small>Du · gerade eben</small>Hallo! Das ist dein persönlicher Chat. Hier kannst du dir selbst Nachrichten schicken.</div></div></div><form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Eine Nachricht eingeben …" aria-label="Nachricht"><button type="submit">Senden</button></form></div></div>
+    <div class="teams-layout"><aside class="teams-rail"><div class="teams-rail-logo">T</div><div class="teams-rail-item">◉<small>Aktivität</small></div><div class="teams-rail-item selected">▣<small>Chat</small></div><div class="teams-rail-item">▦<small>Teams</small></div><div class="teams-rail-item">▤<small>Kalender</small></div></aside><div class="teams-content"><nav class="teams-chat-list"><div class="teams-chat-list-title">Chats <span>＋</span></div><button type="button" class="teams-chat-choice selected" data-chat="self"><span class="self-avatar">G</span><span><b>Du</b><small>Persönlicher Chat</small></span></button><button type="button" class="teams-chat-choice" data-chat="jo"><span class="self-avatar jo-avatar">J</span><span><b>Jo</b><small>Chat</small></span></button></nav><div class="teams-main"><header class="teams-header"><div><b id="teamsChatTitle">Du</b><small id="teamsChatSubtitle">Dein persönlicher Chat</small></div><span class="self-chip" id="teamsChatChip">Du</span></header><div class="chat-person"><span class="self-avatar" id="teamsPersonAvatar">G</span><div><b id="teamsPersonName">Du (Du selbst)</b><small id="teamsPersonStatus">Persönlicher Bereich</small></div></div><div class="chat-messages" id="chatMessages" aria-live="polite"></div><form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Eine Nachricht an dich selbst …" aria-label="Nachricht"><button type="submit">Senden</button></form></div></div></div>
   </section>
   <section class="app-window chrome-window" id="chromeWindow" aria-label="Chrome">
     <div class="app-titlebar chrome-titlebar" id="chromeDrag"><div class="app-title"><span class="chrome-mini">●</span> Google Chrome</div><div class="window-controls"><button id="chromeMin" aria-label="Minimieren">—</button><button id="chromeMax" aria-label="Maximieren">□</button><button id="chromeClose" aria-label="Schließen">×</button></div></div>
@@ -810,8 +818,49 @@ document.getElementById("wordStyle").addEventListener("change",e=>{wordPage.focu
 document.getElementById("wordSize").addEventListener("change",e=>{wordPage.focus();const sizes={"11":"3","12":"3","14":"4","16":"4","18":"5","24":"6","36":"7"};document.execCommand("fontSize",false,sizes[e.target.value])});
 document.getElementById("wordColor").addEventListener("input",e=>{wordPage.focus();document.execCommand("foreColor",false,e.target.value)});
 wordPage.addEventListener("input",()=>{const t=wordPage.innerText.trim();document.getElementById("wordCount").textContent=t?t.split(/\s+/).length:0});
-// Teams: persönliche Nachrichten lokal im offenen Fenster
-document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("chatInput"),value=input.value.trim();if(!value)return;const row=document.createElement("div");row.className="message-row mine";const bubble=document.createElement("div");bubble.className="message-bubble";const meta=document.createElement("small");meta.textContent="Du · gerade eben";bubble.append(meta,document.createTextNode(value));row.append(bubble);const messages=document.getElementById("chatMessages");messages.append(row);messages.scrollTop=messages.scrollHeight;input.value="";input.focus()});
+// Teams: mehrere lokale Chats (Selbst-Chat und Jo)
+const teamsChats={
+ self:[{from:"Du",text:"Hallo! Das ist dein persönlicher Chat. Hier kannst du dir selbst Nachrichten schicken."}],
+ jo:[]
+};
+let activeTeamsChat="self";
+try{
+ const savedTeamsChats=JSON.parse(localStorage.getItem("spieleTeamsChats")||"null");
+ if(savedTeamsChats&&typeof savedTeamsChats==="object"){
+  for(const key of ["self","jo"])if(Array.isArray(savedTeamsChats[key]))teamsChats[key]=savedTeamsChats[key].filter(m=>m&&typeof m.text==="string"&&(m.from==="Du"||m.from==="Jo"));
+ }
+}catch(error){}
+function saveTeamsChats(){try{localStorage.setItem("spieleTeamsChats",JSON.stringify(teamsChats))}catch(error){}}
+function renderTeamsChat(){
+ const isJo=activeTeamsChat==="jo",messages=document.getElementById("chatMessages");
+ document.getElementById("teamsChatTitle").textContent=isJo?"Jo":"Du";
+ document.getElementById("teamsChatSubtitle").textContent=isJo?"Direktnachricht":"Dein persönlicher Chat";
+ document.getElementById("teamsChatChip").textContent=isJo?"Jo":"Du";
+ document.getElementById("teamsPersonAvatar").textContent=isJo?"J":"G";
+ document.getElementById("teamsPersonAvatar").classList.toggle("jo-avatar",isJo);
+ document.getElementById("teamsPersonName").textContent=isJo?"Jo":"Du (Du selbst)";
+ document.getElementById("teamsPersonStatus").textContent=isJo?"Chat":"Persönlicher Bereich";
+ document.getElementById("chatInput").placeholder=isJo?"Eine Nachricht an Jo …":"Eine Nachricht an dich selbst …";
+ document.querySelectorAll(".teams-chat-choice").forEach(button=>button.classList.toggle("selected",button.dataset.chat===activeTeamsChat));
+ messages.innerHTML="";
+ const day=document.createElement("div");day.className="chat-day";day.textContent="Heute";messages.append(day);
+ if(!teamsChats[activeTeamsChat].length){
+  const empty=document.createElement("div");empty.style.cssText="text-align:center;color:#8a93a3;font-size:11px;padding:30px 8px";empty.textContent=isJo?"Noch keine Nachrichten. Schreib Jo eine Nachricht!":"Hier kannst du dir selbst Nachrichten schicken.";messages.append(empty);
+ }
+ teamsChats[activeTeamsChat].forEach(message=>{
+  const row=document.createElement("div");row.className="message-row"+(message.from==="Du"?" mine":"");
+  const bubble=document.createElement("div");bubble.className="message-bubble";
+  const meta=document.createElement("small");meta.textContent=message.from+" · lokal";
+  bubble.append(meta,document.createTextNode(message.text));row.append(bubble);messages.append(row);
+ });
+ messages.scrollTop=messages.scrollHeight;
+}
+document.querySelectorAll(".teams-chat-choice").forEach(button=>button.addEventListener("click",()=>{activeTeamsChat=button.dataset.chat;renderTeamsChat();document.getElementById("chatInput").focus()}));
+document.getElementById("chatForm").addEventListener("submit",e=>{
+ e.preventDefault();const input=document.getElementById("chatInput"),value=input.value.trim();if(!value)return;
+ teamsChats[activeTeamsChat].push({from:"Du",text:value});saveTeamsChats();renderTeamsChat();input.value="";input.focus();
+});
+renderTeamsChat();
 // Chrome: interne Browser-Tabs für Google-Suchen und Mathegym
 let activeChromePage="google",searchTabCount=0;
 function showBrowserPage(page){
