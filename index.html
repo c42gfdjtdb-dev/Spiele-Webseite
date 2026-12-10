@@ -306,7 +306,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hb-feedback{min-height:22px;margin-top:12px;color:#397eb5;font-size:13px;font-weight:700}
 @media(max-width:520px){.hb-panel{min-height:270px}.hb-mode{padding:9px 10px}}
 
-\n.class-reminder{position:absolute;z-index:100;top:18px;right:18px;width:min(390px,calc(100vw - 36px));display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(18,34,58,.94);color:#fff;box-shadow:0 12px 38px #00102c88;backdrop-filter:blur(18px);animation:reminderPop .28s ease-out}.class-reminder[hidden]{display:none}.class-reminder-icon{font-size:27px}.class-reminder-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.class-reminder-copy strong{font-size:11px;letter-spacing:1px;color:#8bd5ff}.class-reminder-copy span{font-size:14px;font-weight:800;line-height:1.35}.class-reminder.break-reminder{background:rgba(93,45,21,.96);border-color:#ffca8a}.class-reminder.break-reminder .class-reminder-copy strong{color:#ffd39e}.class-reminder button{align-self:flex-start;margin-left:auto;border:0;background:transparent;color:#fff9;font-size:23px;line-height:1;padding:0 2px}.class-reminder button:hover{color:white}@keyframes reminderPop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}\n</style>
+\n.class-reminder{position:fixed;z-index:9999;top:18px;right:18px;width:min(390px,calc(100vw - 36px));display:flex;align-items:center;gap:13px;padding:15px 16px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(18,34,58,.94);color:#fff;box-shadow:0 12px 38px #00102c88;backdrop-filter:blur(18px);animation:reminderPop .28s ease-out}.class-reminder[hidden]{display:none}.class-reminder-icon{font-size:27px}.class-reminder-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.class-reminder-copy strong{font-size:11px;letter-spacing:1px;color:#8bd5ff}.class-reminder-copy span{font-size:14px;font-weight:800;line-height:1.35}.class-reminder.break-reminder{background:rgba(93,45,21,.96);border-color:#ffca8a}.class-reminder.break-reminder .class-reminder-copy strong{color:#ffd39e}.class-reminder button{align-self:flex-start;margin-left:auto;border:0;background:transparent;color:#fff9;font-size:23px;line-height:1;padding:0 2px}.class-reminder button:hover{color:white}@keyframes reminderPop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}\n</style>
 </head>
 <body>
 <div class="desktop" id="desktop">
@@ -919,6 +919,20 @@ drag.addEventListener("pointermove",e=>{if(!dragState)return;steamWindow.style.l
 drag.addEventListener("pointerup",()=>dragState=null);drag.addEventListener("pointercancel",()=>dragState=null);
 function updateClock(){const d=new Date();document.getElementById("clockTime").textContent=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});document.getElementById("clockDate").textContent=d.toLocaleDateString("de-DE")}
 updateClock();setInterval(updateClock,15000);
-\n// Kleine Unterrichts-Erinnerungen: alle 5 Minuten, ab Minute 15 Pausenhinweis.\nconst classReminder=document.getElementById("classReminder");\nconst classReminderMessages=["BRO HÖR DEM UNTERRICHT ZU","PASS AUF, SONST CHECKST DU IM FACH NICHTS","KONZENTRIER DICH MAL KURZ!","AUGEN AUF UND MITDENKEN!","NICHT NUR RUMKLICKEN – AUFPASSEN!"];\nlet classReminderMinutes=0,classReminderHideTimer=null;\nfunction showClassReminder(message,isBreak=false){\n document.getElementById("classReminderTitle").textContent=isBreak?"ZEIT FÜR DICH":"KURZE ERINNERUNG";\n document.getElementById("classReminderText").textContent=message;\n document.getElementById("classReminderIcon").textContent=isBreak?"☕":"📢";\n classReminder.classList.toggle("break-reminder",isBreak);classReminder.hidden=false;\n clearTimeout(classReminderHideTimer);classReminderHideTimer=setTimeout(()=>{classReminder.hidden=true},8500);\n}\ndocument.getElementById("classReminderClose").addEventListener("click",()=>{classReminder.hidden=true;clearTimeout(classReminderHideTimer)});\nsetInterval(()=>{classReminderMinutes+=5;if(classReminderMinutes>=15){showClassReminder("MACH MAL NE AUSZEIT! ☕",true)}else{const message=classReminderMessages[Math.floor(Math.random()*classReminderMessages.length)];showClassReminder(message)}},5*60*1000);\n</script>
+
+// Kleine Unterrichts-Erinnerungen: alle 5 Minuten, ab Minute 15 Pausenhinweis.
+const classReminder=document.getElementById("classReminder");
+const classReminderMessages=["BRO HÖR DEM UNTERRICHT ZU","PASS AUF, SONST CHECKST DU IM FACH NICHTS","KONZENTRIER DICH MAL KURZ!","AUGEN AUF UND MITDENKEN!","NICHT NUR RUMKLICKEN – AUFPASSEN!"];
+let classReminderMinutes=0,classReminderHideTimer=null;
+function showClassReminder(message,isBreak=false){
+ document.getElementById("classReminderTitle").textContent=isBreak?"ZEIT FÜR DICH":"KURZE ERINNERUNG";
+ document.getElementById("classReminderText").textContent=message;
+ document.getElementById("classReminderIcon").textContent=isBreak?"☕":"📢";
+ classReminder.classList.toggle("break-reminder",isBreak);classReminder.hidden=false;
+ clearTimeout(classReminderHideTimer);classReminderHideTimer=setTimeout(()=>{classReminder.hidden=true},8500);
+}
+document.getElementById("classReminderClose").addEventListener("click",()=>{classReminder.hidden=true;clearTimeout(classReminderHideTimer)});
+setInterval(()=>{classReminderMinutes+=5;if(classReminderMinutes>=15){showClassReminder("MACH MAL NE AUSZEIT! ☕",true)}else{const message=classReminderMessages[Math.floor(Math.random()*classReminderMessages.length)];showClassReminder(message)}},5*60*1000);
+</script>
 </body>
 </html>
