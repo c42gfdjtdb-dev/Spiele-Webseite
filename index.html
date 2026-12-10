@@ -262,6 +262,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plant-art:focus-visible{outline:3px solid #6d9d65;outline-offset:4px;border-radius:12px}
 @media(max-width:600px){.plant-app{padding:14px}.plant-art{min-height:220px}.plant-heading p{max-width:290px;line-height:1.5}}
 
+
+/* Human Benchmark */
+.hb-window{background:#f7f9fc;color:#24364a}
+.hb-app{flex:1;min-height:0;overflow:auto;padding:clamp(16px,3vw,30px);background:linear-gradient(145deg,#f7fbff,#eaf1f8)}
+.hb-head{text-align:center;margin:0 auto 20px;max-width:650px}
+.hb-head .eyebrow{font-size:10px;letter-spacing:2px;color:#397eb5;font-weight:800}
+.hb-head h2{font-size:clamp(24px,4vw,34px);margin:7px 0;color:#20364d}
+.hb-head p{font-size:13px;color:#71849a;margin:0}
+.hb-modes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.hb-mode,.hb-action{border:1px solid #cbd9e7;border-radius:8px;background:#fff;color:#35516b;padding:10px 15px;font-size:12px;font-weight:700}
+.hb-mode.active,.hb-action.primary{background:#176fb1;color:#fff;border-color:#176fb1}
+.hb-panel{max-width:650px;min-height:300px;margin:auto;padding:clamp(16px,3vw,28px);border:1px solid #dce6ef;border-radius:14px;background:#fff;box-shadow:0 8px 25px #2949670c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hb-panel h3{margin:0 0 8px;font-size:21px;color:#2d4963}
+.hb-panel p{margin:4px 0 16px;color:#71849a;font-size:13px;line-height:1.5}
+.hb-action{min-width:120px;cursor:pointer}
+.hb-number{font-size:clamp(44px,9vw,76px);font-weight:800;letter-spacing:5px;color:#176fb1;margin:18px 0}
+.hb-input{width:min(270px,100%);height:44px;border:1px solid #cbd9e7;border-radius:8px;padding:0 12px;font-size:18px;text-align:center;color:#24364a}
+.hb-grid{display:grid;grid-template-columns:repeat(3, minmax(65px,90px));gap:10px;margin:18px auto}
+.hb-cell{aspect-ratio:1;border:1px solid #cbd9e7;border-radius:10px;background:#eaf1f8;cursor:pointer;transition:background .12s}
+.hb-cell.lit{background:#f6c94b;border-color:#e4ad20;box-shadow:0 0 22px #f6c94b88}
+.hb-reaction{width:min(100%,440px);min-height:180px;border:0;border-radius:14px;background:#176fb1;color:white;font-size:22px;font-weight:800;cursor:pointer;padding:24px}
+.hb-reaction.wait{background:#d94b4b}.hb-reaction.ready{background:#23945e}
+.hb-stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px;color:#70849a;font-size:12px}
+.hb-stats strong{color:#294967}
+.hb-feedback{min-height:22px;margin-top:12px;color:#397eb5;font-size:13px;font-weight:700}
+@media(max-width:520px){.hb-panel{min-height:270px}.hb-mode{padding:9px 10px}}
+
 </style>
 </head>
 <body>
@@ -280,6 +307,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span class="icon-art"><svg viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="29" rx="3" fill="#dceeff"/><rect x="7" y="9" width="34" height="23" rx="1" fill="#1688d4"/><path d="M19 36h10l2 5H17z" fill="#c6d9e8"/><path d="M14 42h20" stroke="#e8f4ff" stroke-width="2" stroke-linecap="round"/></svg></span>
       <span>Dieser PC</span>
     </button>
+    <button class="desktop-icon" id="HumanBenchmarkDesktop" aria-label="Human Benchmark öffnen"><span class="icon-art"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="10" fill="#176fb1"/><path d="M13 14v20m22-20v20M13 24h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#f6c94b"/></svg></span><span>Human Benchmark</span></button>
     <button class="desktop-icon" id="trashDesktop">
       <span class="icon-art"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#7b9ab6" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#eaf4fc" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8ca9c3" stroke-width="2"/></svg></span>
       <span>Papierkorb</span>
@@ -443,6 +471,20 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <section class="app-window hb-window" id="HumanBenchmarkWindow" aria-label="Human Benchmark">
+    <div class="app-titlebar" id="HumanBenchmarkDrag"><div class="app-title"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#176fb1;color:#fff">H</span> Human Benchmark</div><div class="window-controls"><button id="HumanBenchmarkMin" aria-label="Minimieren">—</button><button id="HumanBenchmarkMax" aria-label="Maximieren">□</button><button id="HumanBenchmarkClose" aria-label="Schließen">×</button></div></div>
+    <div class="hb-app">
+      <header class="hb-head"><div class="eyebrow">GEHIRNTRAINING</div><h2>Human Benchmark</h2><p>Teste dein Gedächtnis und deine Reaktionsgeschwindigkeit.</p></header>
+      <nav class="hb-modes"><button class="hb-mode active" data-hb-mode="numbers">🔢 Zahlen merken</button><button class="hb-mode" data-hb-mode="lights">💡 Lichter merken</button><button class="hb-mode" data-hb-mode="reaction">⚡ Reaktionszeit</button></nav>
+      <main class="hb-panel">
+        <div id="hbNumbers"><h3>Zahlen-Gedächtnis</h3><p>Merke dir die Zahl und gib sie danach richtig ein. Jede Runde wird länger.</p><div class="hb-number" id="hbNumber">Bereit?</div><button class="hb-action primary" id="hbNumberStart">Starten</button><div id="hbNumberAnswer" hidden><input class="hb-input" id="hbNumberInput" inputmode="numeric" autocomplete="off" placeholder="Zahl eingeben"><div style="margin-top:12px"><button class="hb-action primary" id="hbNumberCheck">Prüfen</button></div></div></div>
+        <div id="hbLights" hidden><h3>Lichter-Reihenfolge</h3><p>Merke dir die Reihenfolge der aufleuchtenden Felder und klicke sie anschließend nach.</p><div class="hb-grid" id="hbGrid"><button class="hb-cell" data-cell="0" aria-label="Feld 1"></button><button class="hb-cell" data-cell="1" aria-label="Feld 2"></button><button class="hb-cell" data-cell="2" aria-label="Feld 3"></button><button class="hb-cell" data-cell="3" aria-label="Feld 4"></button><button class="hb-cell" data-cell="4" aria-label="Feld 5"></button><button class="hb-cell" data-cell="5" aria-label="Feld 6"></button><button class="hb-cell" data-cell="6" aria-label="Feld 7"></button><button class="hb-cell" data-cell="7" aria-label="Feld 8"></button><button class="hb-cell" data-cell="8" aria-label="Feld 9"></button></div><button class="hb-action primary" id="hbLightsStart">Runde starten</button></div>
+        <div id="hbReaction" hidden><h3>Reaktionszeit-Test</h3><p>Klicke auf „Start“ und warte, bis das Feld grün wird. Klicke dann so schnell du kannst.</p><button class="hb-reaction" id="hbReactionButton">Start</button></div>
+        <div class="hb-feedback" id="hbFeedback" aria-live="polite">Wähle einen Test und leg los!</div>
+        <div class="hb-stats"><span>Runde: <strong id="hbLevel">0</strong></span><span>Bestwert: <strong id="hbBest">–</strong></span></div>
+      </main>
+    </div>
+  </section>
   <section class="app-window word-window" id="wordWindow" aria-label="Word">
     <div class="app-titlebar" id="wordDrag"><div class="app-title"><span class="word-mini">W</span> Dokument1 – Word</div><div class="window-controls"><button id="wordMin" aria-label="Minimieren">—</button><button id="wordMax" aria-label="Maximieren">□</button><button id="wordClose" aria-label="Schließen">×</button></div></div>
     <div class="word-ribbon"><div class="word-tabs"><b>Datei</b><b class="active">Start</b><b>Einfügen</b><b>Layout</b><b>Überprüfen</b><b>Ansicht</b></div><div class="word-tools"><select id="wordStyle" aria-label="Schriftart"><option>Arial</option><option>Calibri</option><option>Georgia</option><option>Times New Roman</option></select><select id="wordSize" aria-label="Schriftgröße"><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>36</option></select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><input id="wordColor" type="color" value="#222222" title="Schriftfarbe"><span class="tool-divider"></span><button data-cmd="insertUnorderedList">• Liste</button><button data-cmd="justifyLeft">≡</button><button data-cmd="justifyCenter">☰</button><button data-cmd="justifyRight">≡</button></div></div>
@@ -469,7 +511,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
-      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button><button class="task-button" id="taskPlant" aria-label="Geld in Sand setzen">🌿</button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskHumanBenchmark" aria-label="Human Benchmark">🧠</button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button><button class="task-button" id="taskPlant" aria-label="Geld in Sand setzen">🌿</button>
     </div>
     <div class="tray"><span class="tray-money" id="trayEuro">0,00 €</span><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -623,9 +665,59 @@ document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cos
 setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},30000);
 renderCookieGame();
 
+setupAppWindow("HumanBenchmarkWindow","taskHumanBenchmark","HumanBenchmarkDrag","HumanBenchmarkMin","HumanBenchmarkMax","HumanBenchmarkClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("chromeWindow","taskChrome","chromeDrag","chromeMin","chromeMax","chromeClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
+
+
+/* Human Benchmark: Zahlen-, Licht- und Reaktionstest */
+let hbMode="numbers",hbLevel=0,hbSequence=[],hbInputIndex=0,hbReactionTimer=null,hbReactionStart=0,hbReactionState="idle",hbNumberValue="",hbBest=0;
+const hbEl=id=>document.getElementById(id);
+function hbFeedback(message){hbEl("hbFeedback").textContent=message}
+function hbUpdateStats(){hbEl("hbLevel").textContent=hbLevel;hbEl("hbBest").textContent=hbBest?hbBest+(hbMode==="reaction"?" ms":""): "–"}
+function hbSetBest(value){hbBest=value;try{localStorage.setItem("humanBenchmarkBest_"+hbMode,String(value))}catch(e){}hbUpdateStats()}
+function hbLoadBest(){try{const n=Number(localStorage.getItem("humanBenchmarkBest_"+hbMode));hbBest=Number.isFinite(n)&&n>0?n:0}catch(e){hbBest=0}hbUpdateStats()}
+function hbSwitchMode(mode){
+ hbMode=mode;document.querySelectorAll(".hb-mode").forEach(b=>b.classList.toggle("active",b.dataset.hbMode===mode));
+ ["numbers","lights","reaction"].forEach(m=>hbEl("hb"+m[0].toUpperCase()+m.slice(1)).hidden=m!==mode);
+ hbLevel=0;hbLoadBest();hbFeedback("Bereit? Starte deinen Test.");
+ if(hbReactionTimer){clearTimeout(hbReactionTimer);hbReactionTimer=null}
+ hbReactionState="idle";hbEl("hbReactionButton").className="hb-reaction";hbEl("hbReactionButton").textContent="Start";
+}
+document.querySelectorAll(".hb-mode").forEach(b=>b.addEventListener("click",()=>hbSwitchMode(b.dataset.hbMode)));
+function hbStartNumber(){
+ hbLevel++;hbNumberValue=Array.from({length:Math.min(3+hbLevel,12)},()=>Math.floor(Math.random()*10)).join("");
+ hbEl("hbNumber").textContent=hbNumberValue;hbEl("hbNumberStart").hidden=true;hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumberInput").value="";hbFeedback("Gut merken …");hbUpdateStats();
+ setTimeout(()=>{if(hbMode!=="numbers")return;hbEl("hbNumber").textContent="••••••";hbEl("hbNumberAnswer").hidden=false;hbEl("hbNumberInput").focus();hbFeedback("Welche Zahl hast du gesehen?")},Math.max(1100,2100-hbLevel*80));
+}
+hbEl("hbNumberStart").addEventListener("click",hbStartNumber);
+hbEl("hbNumberCheck").addEventListener("click",()=>{
+ if(hbEl("hbNumberInput").value.trim()===hbNumberValue){if(hbLevel>hbBest)hbSetBest(hbLevel);hbFeedback("Richtig! Sehr gut – nächste Runde.");hbEl("hbNumberStart").hidden=false;hbEl("hbNumberStart").textContent="Nächste Runde";hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumber").textContent="✓"}
+ else{hbFeedback("Leider falsch. Die richtige Zahl war "+hbNumberValue+".");hbEl("hbNumberStart").hidden=false;hbEl("hbNumberStart").textContent="Erneut versuchen";hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumber").textContent="✕";hbLevel=Math.max(0,hbLevel-1);hbUpdateStats()}
+});
+hbEl("hbNumberInput").addEventListener("keydown",e=>{if(e.key==="Enter")hbEl("hbNumberCheck").click()});
+const hbCells=[...document.querySelectorAll(".hb-cell")];
+function hbLight(index,on){hbCells[index].classList.toggle("lit",on)}
+function hbPlaySequence(){
+ hbLevel++;hbSequence=Array.from({length:Math.min(2+hbLevel,9)},()=>Math.floor(Math.random()*9));hbInputIndex=0;hbCells.forEach((_,i)=>hbLight(i,false));hbEl("hbLightsStart").disabled=true;hbFeedback("Schau genau hin …");hbUpdateStats();
+ hbSequence.forEach((cell,i)=>setTimeout(()=>{if(hbMode!=="lights")return;hbLight(cell,true);setTimeout(()=>hbLight(cell,false),360)},650+i*650));
+ setTimeout(()=>{if(hbMode!=="lights")return;hbEl("hbLightsStart").disabled=false;hbEl("hbLightsStart").textContent="Neue Runde";hbFeedback("Jetzt die Reihenfolge wiederholen!")},650+hbSequence.length*650);
+}
+hbEl("hbLightsStart").addEventListener("click",hbPlaySequence);
+hbCells.forEach((cell,i)=>cell.addEventListener("click",()=>{
+ if(hbMode!=="lights"||!hbSequence.length||hbEl("hbLightsStart").disabled)return;
+ hbLight(i,true);setTimeout(()=>hbLight(i,false),180);
+ if(i!==hbSequence[hbInputIndex]){hbFeedback("Nicht ganz! Richtig waren "+hbSequence.length+" Felder. Versuch es erneut.");hbSequence=[];hbLevel=Math.max(0,hbLevel-1);hbUpdateStats();return}
+ hbInputIndex++;if(hbInputIndex===hbSequence.length){if(hbLevel>hbBest)hbSetBest(hbLevel);hbFeedback("Perfekt! Du hast die Reihenfolge geschafft.");hbSequence=[]}
+}));
+hbEl("hbReactionButton").addEventListener("click",()=>{
+ const b=hbEl("hbReactionButton");
+ if(hbReactionState==="idle"){hbReactionState="waiting";b.className="hb-reaction wait";b.textContent="Warte auf Grün …";hbFeedback("Nicht zu früh klicken!");hbReactionTimer=setTimeout(()=>{if(hbMode!=="reaction")return;hbReactionState="ready";hbReactionStart=performance.now();b.className="hb-reaction ready";b.textContent="JETZT KLICKEN!"},1000+Math.random()*3500)}
+ else if(hbReactionState==="waiting"){clearTimeout(hbReactionTimer);hbReactionTimer=null;hbReactionState="idle";b.className="hb-reaction";b.textContent="Zu früh! Nochmal";hbFeedback("Zu früh geklickt – starte erneut.")}
+ else if(hbReactionState==="ready"){const ms=Math.round(performance.now()-hbReactionStart);hbReactionState="idle";hbLevel++;if(!hbBest||ms<hbBest)hbSetBest(ms);b.className="hb-reaction";b.textContent=ms+" ms – Nochmal";hbFeedback("Deine Reaktionszeit: "+ms+" Millisekunden.");hbUpdateStats()}
+});
+hbLoadBest();
 
 // Blackjack: nutzt exakt denselben Münzestand wie der Cookie Clicker
 let bjDeck=[],bjPlayer=[],bjDealer=[],bjBetCoins=0,bjActive=false;
