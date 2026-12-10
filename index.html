@@ -295,7 +295,7 @@ settingsDrag.addEventListener("pointermove",e=>{if(!settingsDragState)return;set
 settingsDrag.addEventListener("pointerup",()=>settingsDragState=null);settingsDrag.addEventListener("pointercancel",()=>settingsDragState=null);
 document.querySelectorAll(".wallpaper-choice").forEach(button=>button.addEventListener("click",()=>{document.getElementById("desktop").dataset.wallpaper=button.dataset.wallpaper;document.querySelectorAll(".wallpaper-choice").forEach(b=>b.classList.toggle("selected",b===button))}));
 const darknessSlider=document.getElementById("darknessSlider");
-darknessSlider.addEventListener("input",()=>{const v=Number(darknessSlider.value);document.getElementById("desktop").style.setProperty("--darkness",(v/100).toFixed(2));document.getElementById("darknessValue").textContent=v+"%"}));
+darknessSlider.addEventListener("input",()=>{const v=Number(darknessSlider.value);document.getElementById("desktop").style.setProperty("--darkness",(v/100).toFixed(2));document.getElementById("darknessValue").textContent=v+"%"});
 document.querySelectorAll(".steam-tab").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;renderSteam()}));
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;activeTab="library";renderSteam()}));
 document.addEventListener("click",e=>{if(!startMenu.contains(e.target)&&!document.getElementById("startButton").contains(e.target)&&!document.getElementById("startSteam").contains(e.target))startMenu.classList.remove("open")});
