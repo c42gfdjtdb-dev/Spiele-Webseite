@@ -618,253 +618,30 @@ startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add(
 startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
 document.getElementById("shutdownButton").addEventListener("click",()=>{
  const screen=document.getElementById("shutdownScreen");
- // Den Shutdown-Layer direkt an den body hängen, damit er garantiert über allen Fenstern liegt.
- if(screen.parentElement!==document.body)document.body.appendChild(screen);
- document.documentElement.style.background="#000";
- document.body.style.background="#000";
+ const desktop=document.getElementById("desktop");
+ const message=document.getElementById("shutdownMessage");
+ // Den schwarzen Bildschirm aus dem Desktop-Container herausnehmen.
+ document.body.appendChild(screen);
+ // Inline-Stile umgehen mögliche Konflikte mit vorhandenen Desktop-/Fenster-Regeln.
  screen.hidden=false;
+ screen.style.setProperty("position","fixed","important");
+ screen.style.setProperty("inset","0","important");
+ screen.style.setProperty("z-index","2147483647","important");
+ screen.style.setProperty("background","#000","important");
+ screen.style.setProperty("color","#fff","important");
+ screen.style.setProperty("display","flex","important");
+ screen.style.setProperty("align-items","center","important");
+ screen.style.setProperty("justify-content","center","important");
+ screen.style.setProperty("width","100vw","important");
+ screen.style.setProperty("height","100vh","important");
+ document.documentElement.style.setProperty("background","#000","important");
+ document.body.style.setProperty("background","#000","important");
+ document.body.style.setProperty("margin","0","important");
  document.getElementById("startMenu").classList.remove("open");
  document.body.style.overflow="hidden";
- setTimeout(()=>{const message=document.getElementById("shutdownMessage");if(message)message.remove()},4000);
+ if(desktop)desktop.style.setProperty("display","none","important");
+ if(message)setTimeout(()=>{message.remove()},4000);
 });
-document.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible");startAllAppsPanel.hidden=true}});
-
-document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
-const trashWindow=document.getElementById("trashWindow");
-let trashMaximized=false,trashPreviousRect=null;
-function openTrash(){trashWindow.classList.add("open");startMenu.classList.remove("open");document.getElementById("taskTrash").classList.add("active")}
-function closeTrash(){trashWindow.classList.remove("open");document.getElementById("taskTrash").classList.remove("active")}
-document.getElementById("trashDesktop").addEventListener("click",openTrash);
-document.getElementById("taskTrash").addEventListener("click",()=>trashWindow.classList.contains("open")?closeTrash():openTrash());
-document.getElementById("closeTrash").addEventListener("click",closeTrash);
-document.getElementById("minimizeTrash").addEventListener("click",closeTrash);
-document.getElementById("maximizeTrash").addEventListener("click",()=>{trashMaximized=!trashMaximized;if(trashMaximized){trashPreviousRect={left:trashWindow.style.left,top:trashWindow.style.top,width:trashWindow.style.width,height:trashWindow.style.height,transform:trashWindow.style.transform};Object.assign(trashWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{trashWindow.style.left=trashPreviousRect?.left||"50%";trashWindow.style.top=trashPreviousRect?.top||"48%";trashWindow.style.width=trashPreviousRect?.width||"min(620px,calc(100vw - 40px))";trashWindow.style.height=trashPreviousRect?.height||"min(500px,calc(100dvh - 105px))";trashWindow.style.transform=trashPreviousRect?.transform||"translate(-50%,-50%)"}});
-const trashDrag=document.getElementById("trashWindowDrag");let trashDragState=null;
-trashDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||trashMaximized)return;const r=trashWindow.getBoundingClientRect();trashDragState={x:e.clientX-r.left,y:e.clientY-r.top};trashDrag.setPointerCapture(e.pointerId)});
-trashDrag.addEventListener("pointermove",e=>{if(!trashDragState)return;trashWindow.style.left=Math.max(0,Math.min(innerWidth-trashWindow.offsetWidth,e.clientX-trashDragState.x))+"px";trashWindow.style.top=Math.max(0,Math.min(innerHeight-trashWindow.offsetHeight-54,e.clientY-trashDragState.y))+"px";trashWindow.style.transform="none"});
-trashDrag.addEventListener("pointerup",()=>trashDragState=null);trashDrag.addEventListener("pointercancel",()=>trashDragState=null);
-const settingsWindow=document.getElementById("settingsWindow");
-let settingsMaximized=false,settingsPreviousRect=null;
-function openSettings(){settingsWindow.classList.add("open");startMenu.classList.remove("open");document.getElementById("taskSettings").classList.add("active")}
-function closeSettings(){settingsWindow.classList.remove("open");document.getElementById("taskSettings").classList.remove("active")}
-document.getElementById("settingsDesktop").addEventListener("click",openSettings);
-document.getElementById("taskSettings").addEventListener("click",()=>settingsWindow.classList.contains("open")?closeSettings():openSettings());
-document.getElementById("closeSettings").addEventListener("click",closeSettings);
-document.getElementById("minimizeSettings").addEventListener("click",closeSettings);
-document.getElementById("maximizeSettings").addEventListener("click",()=>{settingsMaximized=!settingsMaximized;if(settingsMaximized){settingsPreviousRect={left:settingsWindow.style.left,top:settingsWindow.style.top,width:settingsWindow.style.width,height:settingsWindow.style.height,transform:settingsWindow.style.transform};Object.assign(settingsWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{settingsWindow.style.left=settingsPreviousRect?.left||"50%";settingsWindow.style.top=settingsPreviousRect?.top||"48%";settingsWindow.style.width=settingsPreviousRect?.width||"min(820px,calc(100vw - 32px))";settingsWindow.style.height=settingsPreviousRect?.height||"min(590px,calc(100dvh - 100px))";settingsWindow.style.transform=settingsPreviousRect?.transform||"translate(-50%,-50%)"}});
-const settingsDrag=document.getElementById("settingsWindowDrag");let settingsDragState=null;
-settingsDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||settingsMaximized)return;const r=settingsWindow.getBoundingClientRect();settingsDragState={x:e.clientX-r.left,y:e.clientY-r.top};settingsDrag.setPointerCapture(e.pointerId)});
-settingsDrag.addEventListener("pointermove",e=>{if(!settingsDragState)return;settingsWindow.style.left=Math.max(0,Math.min(innerWidth-settingsWindow.offsetWidth,e.clientX-settingsDragState.x))+"px";settingsWindow.style.top=Math.max(0,Math.min(innerHeight-settingsWindow.offsetHeight-54,e.clientY-settingsDragState.y))+"px";settingsWindow.style.transform="none"});
-settingsDrag.addEventListener("pointerup",()=>settingsDragState=null);settingsDrag.addEventListener("pointercancel",()=>settingsDragState=null);
-// Word, Teams und Chrome: Fenstersteuerung
-function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaultHeight){
- const win=document.getElementById(id),task=document.getElementById(taskId),bar=document.getElementById(dragId);
- let maximized=false,previous=null,dragState=null;
- const open=()=>{win.classList.add("open");startMenu.classList.remove("open");task.classList.add("active")};
- const close=()=>{win.classList.remove("open");task.classList.remove("active")};
- document.getElementById(id.replace("Window","Desktop")).addEventListener("click",open);
- task.addEventListener("click",()=>win.classList.contains("open")?close():open());
- document.getElementById(closeId).addEventListener("click",close);
- document.getElementById(minId).addEventListener("click",close);
- document.getElementById(maxId).addEventListener("click",()=>{maximized=!maximized;if(maximized){previous={left:win.style.left,top:win.style.top,width:win.style.width,height:win.style.height,transform:win.style.transform};Object.assign(win.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{win.style.left=previous?.left||"50%";win.style.top=previous?.top||"47%";win.style.width=previous?.width||defaultWidth;win.style.height=previous?.height||defaultHeight;win.style.transform=previous?.transform||"translate(-50%,-50%)"}});
- bar.addEventListener("pointerdown",e=>{if(e.target.closest("button")||maximized)return;const rect=win.getBoundingClientRect();dragState={x:e.clientX-rect.left,y:e.clientY-rect.top};bar.setPointerCapture(e.pointerId)});
- bar.addEventListener("pointermove",e=>{if(!dragState)return;win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragState.x))+"px";win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight-54,e.clientY-dragState.y))+"px";win.style.transform="none"});
- bar.addEventListener("pointerup",()=>dragState=null);bar.addEventListener("pointercancel",()=>dragState=null);
-}
-// Fenster-Handler für beide Spiele aktivieren (Desktop-Symbol und Taskleiste)
-setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
-setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin","blackjackMax","blackjackClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
- setupAppWindow("plantWindow","taskPlant","plantDrag","plantMin","plantMax","plantClose","min(900px,calc(100vw - 28px))","min(700px,calc(100dvh - 82px))");
-// Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
-const cookieSaveKey="spieleDesktopCookieClickerV2"; // Reset: neuer Spielstand mit 0 Münzen und ohne Upgrades
-let cookieState={coins:0,clicks:0,clicksPerCoin:10,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
-// Bei jedem vollständigen Neuladen beginnt der Desktop mit einem leeren Geldbeutel.
-try{localStorage.removeItem(cookieSaveKey)}catch(error){}
-function formatGameNumber(n){if(!Number.isFinite(n))return "∞";if(n>=1e9)return n.toExponential(2).replace(".",",");return Math.floor(n).toLocaleString("de-DE")}
-function euroText(coins){return (coins/10).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
-function updateMoneyDisplays(){
- const coins=cookieState.coins,euros=euroText(coins);
- ["desktopEuro","cookieEuro","bjEuro","trayEuro"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=euros});
- ["desktopCoinBalance","bjCoins"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=formatGameNumber(coins)+" Münzen"});
-}
-function saveCookieState(){try{localStorage.setItem(cookieSaveKey,JSON.stringify(cookieState))}catch(error){}}
-function cookieCost(type){
- const level=type==="click"?cookieState.clickLevel:type==="bonus"?cookieState.bonusLevel:cookieState.autoLevel;
- const base=type==="click"?15:type==="bonus"?100:250;
- const growth=type==="click"?2.2:type==="bonus"?2.8:2.5;
- return Math.min(1e300,Math.ceil(base*Math.pow(growth,level)));
-}
-function renderCookieGame(){
- document.getElementById("cookieCoins").textContent=formatGameNumber(cookieState.coins);
- document.getElementById("cookieClicks").textContent=cookieState.clicks+"/"+cookieState.clicksPerCoin;
- document.getElementById("cookieBaked").textContent=formatGameNumber(cookieState.baked);
- document.getElementById("cookieHint").textContent=cookieState.clicksPerCoin>1?"Noch "+(cookieState.clicksPerCoin-cookieState.clicks)+" Klicks bis zur nächsten Münze!":"Jeder Klick bringt Münzen!";
- document.getElementById("cookieProgress").style.width=(cookieState.clicks/cookieState.clicksPerCoin*100)+"%";
- document.getElementById("cookieRate").textContent=formatGameNumber(cookieState.coinMultiplier)+" Münze"+(cookieState.coinMultiplier===1?"":"n")+" pro Auszahlung";
- document.getElementById("cookieClickLevel").textContent="Stufe "+cookieState.clickLevel;
- document.getElementById("cookieClickDesc").textContent=cookieState.clicksPerCoin>1?"Noch "+(cookieState.clicksPerCoin-1)+" Klick(s) bis zur Münze.":"Maximale Klickgeschwindigkeit erreicht: jede weitere Stufe verdoppelt deine Münzen pro Klick.";
- document.getElementById("cookieBonusLevel").textContent="Stufe "+cookieState.bonusLevel;
- document.getElementById("cookieBonusDesc").textContent="Deine Münzen pro Auszahlung: "+formatGameNumber(cookieState.coinMultiplier)+".";
- document.getElementById("cookieAutoLevel").textContent="Stufe "+cookieState.autoLevel;
- document.getElementById("cookieAutoDesc").textContent="Verdient automatisch "+formatGameNumber(cookieState.autoLevel)+" Münzen alle 30 Sekunden.";
- [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id),cost=cookieCost(type);b.textContent=formatGameNumber(cost)+" 🪙";b.disabled=cookieState.coins<cost});
- updateMoneyDisplays();
-}
-function resetAllMoney(){
- cookieState={coins:0,clicks:0,clicksPerCoin:10,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
- saveCookieState();
- renderCookieGame();
- const note=document.getElementById("plantResetNote");
- if(note)note.textContent="Alles zurückgesetzt – dein Guthaben steht wieder auf 0 Münzen.";
-}
-document.getElementById("plantResetButton").addEventListener("click",resetAllMoney);
-const plantResetTarget=document.getElementById("plantResetPlant");
-plantResetTarget.addEventListener("click",resetAllMoney);
-plantResetTarget.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();resetAllMoney()}});
-document.getElementById("bigCookie").addEventListener("click",()=>{
- cookieState.clicks++;cookieState.baked++;
- if(cookieState.clicks>=cookieState.clicksPerCoin){cookieState.clicks=0;cookieState.coins+=cookieState.coinMultiplier}
- saveCookieState();renderCookieGame();
-});
-document.getElementById("buyCookieClick").addEventListener("click",()=>{
- const cost=cookieCost("click");if(cookieState.coins<cost)return;
- cookieState.coins-=cost;cookieState.clickLevel++;
- if(cookieState.clicksPerCoin>1)cookieState.clicksPerCoin--;
- else cookieState.coinMultiplier=Math.max(1,Math.floor(cookieState.coinMultiplier*1.25));
- saveCookieState();renderCookieGame();
-});
-document.getElementById("buyCookieBonus").addEventListener("click",()=>{const cost=cookieCost("bonus");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.coinMultiplier=Math.max(cookieState.coinMultiplier+1,Math.floor(cookieState.coinMultiplier*1.5));cookieState.bonusLevel++;saveCookieState();renderCookieGame()});
-document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
-setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},30000);
-renderCookieGame();
-
-setupAppWindow("HumanBenchmarkWindow","taskHumanBenchmark","HumanBenchmarkDrag","HumanBenchmarkMin","HumanBenchmarkMax","HumanBenchmarkClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
-setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
-setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
-setupAppWindow("chromeWindow","taskChrome","chromeDrag","chromeMin","chromeMax","chromeClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
-
-
-/* Human Benchmark: Zahlen-, Licht- und Reaktionstest */
-let hbMode="numbers",hbLevel=0,hbSequence=[],hbInputIndex=0,hbReactionTimer=null,hbReactionStart=0,hbReactionState="idle",hbNumberValue="",hbBest=0;
-const hbEl=id=>document.getElementById(id);
-function hbFeedback(message){hbEl("hbFeedback").textContent=message}
-function hbUpdateStats(){hbEl("hbLevel").textContent=hbLevel;hbEl("hbBest").textContent=hbBest?hbBest+(hbMode==="reaction"?" ms":""): "–"}
-function hbSetBest(value){hbBest=value;try{localStorage.setItem("humanBenchmarkBest_"+hbMode,String(value))}catch(e){}hbUpdateStats()}
-function hbLoadBest(){try{const n=Number(localStorage.getItem("humanBenchmarkBest_"+hbMode));hbBest=Number.isFinite(n)&&n>0?n:0}catch(e){hbBest=0}hbUpdateStats()}
-function hbSwitchMode(mode){
- hbMode=mode;document.querySelectorAll(".hb-mode").forEach(b=>b.classList.toggle("active",b.dataset.hbMode===mode));
- ["numbers","lights","reaction"].forEach(m=>hbEl("hb"+m[0].toUpperCase()+m.slice(1)).hidden=m!==mode);
- hbLevel=0;hbLoadBest();hbFeedback("Bereit? Starte deinen Test.");
- if(hbReactionTimer){clearTimeout(hbReactionTimer);hbReactionTimer=null}
- hbReactionState="idle";hbEl("hbReactionButton").className="hb-reaction";hbEl("hbReactionButton").textContent="Start";
-}
-document.querySelectorAll(".hb-mode").forEach(b=>b.addEventListener("click",()=>hbSwitchMode(b.dataset.hbMode)));
-function hbStartNumber(){
- hbLevel++;hbNumberValue=Array.from({length:Math.min(3+hbLevel,12)},()=>Math.floor(Math.random()*10)).join("");
- hbEl("hbNumber").textContent=hbNumberValue;hbEl("hbNumberStart").hidden=true;hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumberInput").value="";hbFeedback("Gut merken …");hbUpdateStats();
- setTimeout(()=>{if(hbMode!=="numbers")return;hbEl("hbNumber").textContent="••••••";hbEl("hbNumberAnswer").hidden=false;hbEl("hbNumberInput").focus();hbFeedback("Welche Zahl hast du gesehen?")},Math.max(1100,2100-hbLevel*80));
-}
-hbEl("hbNumberStart").addEventListener("click",hbStartNumber);
-hbEl("hbNumberCheck").addEventListener("click",()=>{
- if(hbEl("hbNumberInput").value.trim()===hbNumberValue){if(hbLevel>hbBest)hbSetBest(hbLevel);hbFeedback("Richtig! Sehr gut – nächste Runde.");hbEl("hbNumberStart").hidden=false;hbEl("hbNumberStart").textContent="Nächste Runde";hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumber").textContent="✓"}
- else{hbFeedback("Leider falsch. Die richtige Zahl war "+hbNumberValue+".");hbEl("hbNumberStart").hidden=false;hbEl("hbNumberStart").textContent="Erneut versuchen";hbEl("hbNumberAnswer").hidden=true;hbEl("hbNumber").textContent="✕";hbLevel=Math.max(0,hbLevel-1);hbUpdateStats()}
-});
-hbEl("hbNumberInput").addEventListener("keydown",e=>{if(e.key==="Enter")hbEl("hbNumberCheck").click()});
-const hbCells=[...document.querySelectorAll(".hb-cell")];
-function hbLight(index,on){hbCells[index].classList.toggle("lit",on)}
-function hbPlaySequence(){
- hbLevel++;hbSequence=Array.from({length:Math.min(2+hbLevel,9)},()=>Math.floor(Math.random()*9));hbInputIndex=0;hbCells.forEach((_,i)=>hbLight(i,false));hbEl("hbLightsStart").disabled=true;hbFeedback("Schau genau hin …");hbUpdateStats();
- hbSequence.forEach((cell,i)=>setTimeout(()=>{if(hbMode!=="lights")return;hbLight(cell,true);setTimeout(()=>hbLight(cell,false),360)},650+i*650));
- setTimeout(()=>{if(hbMode!=="lights")return;hbEl("hbLightsStart").disabled=false;hbEl("hbLightsStart").textContent="Neue Runde";hbFeedback("Jetzt die Reihenfolge wiederholen!")},650+hbSequence.length*650);
-}
-hbEl("hbLightsStart").addEventListener("click",hbPlaySequence);
-hbCells.forEach((cell,i)=>cell.addEventListener("click",()=>{
- if(hbMode!=="lights"||!hbSequence.length||hbEl("hbLightsStart").disabled)return;
- hbLight(i,true);setTimeout(()=>hbLight(i,false),180);
- if(i!==hbSequence[hbInputIndex]){hbFeedback("Nicht ganz! Richtig waren "+hbSequence.length+" Felder. Versuch es erneut.");hbSequence=[];hbLevel=Math.max(0,hbLevel-1);hbUpdateStats();return}
- hbInputIndex++;if(hbInputIndex===hbSequence.length){if(hbLevel>hbBest)hbSetBest(hbLevel);hbFeedback("Perfekt! Du hast die Reihenfolge geschafft.");hbSequence=[]}
-}));
-hbEl("hbReactionButton").addEventListener("click",()=>{
- const b=hbEl("hbReactionButton");
- if(hbReactionState==="idle"){hbReactionState="waiting";b.className="hb-reaction wait";b.textContent="Warte auf Grün …";hbFeedback("Nicht zu früh klicken!");hbReactionTimer=setTimeout(()=>{if(hbMode!=="reaction")return;hbReactionState="ready";hbReactionStart=performance.now();b.className="hb-reaction ready";b.textContent="JETZT KLICKEN!"},1000+Math.random()*3500)}
- else if(hbReactionState==="waiting"){clearTimeout(hbReactionTimer);hbReactionTimer=null;hbReactionState="idle";b.className="hb-reaction";b.textContent="Zu früh! Nochmal";hbFeedback("Zu früh geklickt – starte erneut.")}
- else if(hbReactionState==="ready"){const ms=Math.round(performance.now()-hbReactionStart);hbReactionState="idle";hbLevel++;if(!hbBest||ms<hbBest)hbSetBest(ms);b.className="hb-reaction";b.textContent=ms+" ms – Nochmal";hbFeedback("Deine Reaktionszeit: "+ms+" Millisekunden.");hbUpdateStats()}
-});
-hbLoadBest();
-
-// Blackjack: nutzt exakt denselben Münzestand wie der Cookie Clicker
-let bjDeck=[],bjPlayer=[],bjDealer=[],bjBetCoins=0,bjActive=false;
-const bjSuits=["♠","♥","♦","♣"],bjRanks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-function bjShuffle(){bjDeck=[];for(const suit of bjSuits)for(const rank of bjRanks)bjDeck.push({suit,rank});for(let i=bjDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bjDeck[i],bjDeck[j]]=[bjDeck[j],bjDeck[i]]}}
-function bjValue(hand){let total=0,aces=0;for(const c of hand){if(c.rank==="A"){total+=11;aces++}else total+=["J","Q","K"].includes(c.rank)?10:Number(c.rank)}while(total>21&&aces){total-=10;aces--}return total}
-function bjRenderHand(id,hand,hideSecond=false){const el=document.getElementById(id);el.innerHTML="";hand.forEach((c,i)=>{const card=document.createElement("div");card.className="bj-card"+(["♥","♦"].includes(c.suit)?" red":"");if(hideSecond&&i===1){card.style.background="linear-gradient(135deg,#315b8b,#172e4b)";card.style.color="#fff";card.innerHTML="<span>★</span><span class='suit'>🂠</span><span>★</span>"}else{card.innerHTML="<span>"+c.rank+"</span><span class='suit'>"+c.suit+"</span><span style='text-align:right'>"+c.rank+"</span>"}el.append(card)})}
-function bjRender(hideDealer=false){bjRenderHand("playerCards",bjPlayer);bjRenderHand("dealerCards",bjDealer,hideDealer);document.getElementById("playerTotal").textContent="Punkte: "+bjValue(bjPlayer);document.getElementById("dealerTotal").textContent="Punkte: "+(hideDealer?"?":bjValue(bjDealer));updateMoneyDisplays()}
-function bjMessage(t){document.getElementById("bjMessage").textContent=t}
-function bjEnd(result,multiplier,message){bjActive=false;if(multiplier)cookieState.coins+=bjBetCoins*multiplier;saveCookieState();renderCookieGame();bjRender(false);bjMessage(message);document.getElementById("bjHit").disabled=true;document.getElementById("bjStand").disabled=true;document.getElementById("bjDeal").disabled=false}
-function bjStand(){if(!bjActive)return;while(bjValue(bjDealer)<17)bjDealer.push(bjDeck.pop());const p=bjValue(bjPlayer),d=bjValue(bjDealer);if(d>21||p>d)bjEnd("win",2,"Du gewinnst! Dein Einsatz wurde verdoppelt zurückgebucht.");else if(p===d)bjEnd("push",1,"Unentschieden – dein Einsatz kommt zurück.");else bjEnd("lose",0,"Der Dealer gewinnt. Dein Einsatz ist verloren.");}
-document.getElementById("bjDeal").addEventListener("click",()=>{
- if(bjActive)return;const euros=Number(document.getElementById("bjBet").value),stake=Math.round(euros*10);
- if(!Number.isFinite(euros)||stake<1||stake>cookieState.coins){bjMessage("Bitte einen gültigen Einsatz wählen, den du dir leisten kannst.");return}
- bjBetCoins=stake;cookieState.coins-=stake;saveCookieState();bjShuffle();bjPlayer=[bjDeck.pop(),bjDeck.pop()];bjDealer=[bjDeck.pop(),bjDeck.pop()];bjActive=true;
- document.getElementById("bjHit").disabled=false;document.getElementById("bjStand").disabled=false;document.getElementById("bjDeal").disabled=true;
- const playerBJ=bjValue(bjPlayer)===21,dealerBJ=bjValue(bjDealer)===21;
- if(playerBJ&&dealerBJ)bjEnd("push",1,"Beide haben Blackjack – Einsatz zurück!");
- else if(playerBJ)bjEnd("blackjack",2.5,"Blackjack! Du erhältst das 2,5-Fache deines Einsatzes.");
- else if(dealerBJ)bjEnd("lose",0,"Der Dealer hat Blackjack. Runde verloren.");
- else{bjRender(true);bjMessage("Du bist dran. Karte ziehen oder halten.")}
-});
-document.getElementById("bjHit").addEventListener("click",()=>{if(!bjActive)return;bjPlayer.push(bjDeck.pop());if(bjValue(bjPlayer)>21)bjEnd("bust",0,"Überkauft! Du hast mehr als 21 Punkte.");else if(bjValue(bjPlayer)===21)bjStand();else bjRender(true)});
-document.getElementById("bjStand").addEventListener("click",bjStand);
-
-// Word-Werkzeuge
-const wordPage=document.getElementById("wordPage");
-document.querySelectorAll(".word-tools [data-cmd]").forEach(b=>b.addEventListener("click",()=>{wordPage.focus();document.execCommand(b.dataset.cmd,false,null)}));
-document.getElementById("wordStyle").addEventListener("change",e=>{wordPage.focus();document.execCommand("fontName",false,e.target.value)});
-document.getElementById("wordSize").addEventListener("change",e=>{wordPage.focus();const sizes={"11":"3","12":"3","14":"4","16":"4","18":"5","24":"6","36":"7"};document.execCommand("fontSize",false,sizes[e.target.value])});
-document.getElementById("wordColor").addEventListener("input",e=>{wordPage.focus();document.execCommand("foreColor",false,e.target.value)});
-wordPage.addEventListener("input",()=>{const t=wordPage.innerText.trim();document.getElementById("wordCount").textContent=t?t.split(/\s+/).length:0});
-// Teams: persönliche Nachrichten lokal im offenen Fenster
-document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("chatInput"),value=input.value.trim();if(!value)return;const row=document.createElement("div");row.className="message-row mine";const bubble=document.createElement("div");bubble.className="message-bubble";const meta=document.createElement("small");meta.textContent="Du · gerade eben";bubble.append(meta,document.createTextNode(value));row.append(bubble);const messages=document.getElementById("chatMessages");messages.append(row);messages.scrollTop=messages.scrollHeight;input.value="";input.focus()});
-// Chrome: interne Browser-Tabs für Google-Suchen und Mathegym
-let activeChromePage="google",searchTabCount=0;
-function showBrowserPage(page){
- activeChromePage=page;
- document.querySelectorAll(".chrome-tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- document.getElementById("googlePage").hidden=page!=="google";
- document.getElementById("mathPage").hidden=page!=="math";
- document.querySelectorAll(".search-page-wrap").forEach(el=>el.hidden=el.dataset.searchPage!==page);
- const tab=document.querySelector('.chrome-tab[data-page="'+page+'"]');
- document.getElementById("chromeAddress").value=page==="math"?"https://www.mathegym.de/":page==="google"?"https://www.google.com":(tab?.dataset.url||"");
-}
-document.getElementById("chromeTabs").addEventListener("click",e=>{
- const close=e.target.closest(".chrome-tab-close");
- if(close){e.stopPropagation();closeBrowserTab(close.closest(".chrome-tab").dataset.page);return}
- const b=e.target.closest(".chrome-tab");if(b)showBrowserPage(b.dataset.page);
-});
-function addBrowserTabCloseButton(tab){
- const close=document.createElement("span");close.className="chrome-tab-close";close.textContent="×";close.title="Tab schließen";close.setAttribute("role","button");close.setAttribute("aria-label","Tab schließen");close.tabIndex=0;
- close.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();closeBrowserTab(tab.dataset.page)}});
- tab.append(close);
-}
-function closeBrowserTab(page){
- if(page==="google"||page==="math")return;
- const tab=document.querySelector('.chrome-tab[data-page="'+page+'"]');
- const wrap=document.querySelector('.search-page-wrap[data-search-page="'+page+'"]');
- if(!tab)return;
- const wasActive=activeChromePage===page;
- const previous=tab.previousElementSibling?.dataset.page||tab.nextElementSibling?.dataset.page||"google";
- tab.remove();wrap?.remove();
- if(wasActive)showBrowserPage(previous);
-}
-let googleCseScriptPromise=null;
-function loadGoogleCse(){
- if(window.google?.search?.cse?.element)return Promise.resolve();
- if(!googleCseScriptPromise){
-  googleCseScriptPromise=new Promise((resolve,reject)=>{
-   const script=document.createElement("script");script.async=true;script.src="https://cse.google.com/cse.js?cx=22c288a3a18f2412f";
-   script.onload=resolve;script.onerror=()=>reject(new Error("Google-Suche konnte nicht geladen werden."));
-   document.head.appendChild(script);
-  });
  }
  return googleCseScriptPromise;
 }
