@@ -616,7 +616,14 @@ function renderStartSearch(){
 document.getElementById("startAllAppsToggle").addEventListener("click",()=>{const show=startAllAppsPanel.hidden;startAllAppsPanel.hidden=!show;if(show)showAllStartApps();startSearchResults.classList.remove("visible")});
 startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
 startSearchInput.addEventListener("input",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
-\ndocument.getElementById("shutdownButton").addEventListener("click",()=>{\n const screen=document.getElementById("shutdownScreen");\n screen.hidden=false;\n document.getElementById("startMenu").classList.remove("open");\n document.body.style.overflow="hidden";\n setTimeout(()=>{const message=document.getElementById("shutdownMessage");if(message)message.remove()},4000);\n});\ndocument.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible");startAllAppsPanel.hidden=true}});
+document.getElementById("shutdownButton").addEventListener("click",()=>{
+ const screen=document.getElementById("shutdownScreen");
+ screen.hidden=false;
+ document.getElementById("startMenu").classList.remove("open");
+ document.body.style.overflow="hidden";
+ setTimeout(()=>{const message=document.getElementById("shutdownMessage");if(message)message.remove()},4000);
+});
+document.getElementById("startButton").addEventListener("click",()=>{startMenu.classList.toggle("open");if(startMenu.classList.contains("open")){startSearchInput.value="";startSearchResults.classList.remove("visible");startAllAppsPanel.hidden=true}});
 
 document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
 const trashWindow=document.getElementById("trashWindow");
