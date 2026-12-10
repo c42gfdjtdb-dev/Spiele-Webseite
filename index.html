@@ -257,6 +257,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plant-heading p{margin:0;color:#71836d;font-size:12px}
 .plant-art{width:min(100%,720px);height:auto;max-height:calc(100% - 115px);min-height:260px;filter:drop-shadow(0 20px 24px #425a3520)}
 .plant-caption{margin-top:-2px;padding:9px 18px;border:1px solid #d6e2cb;border-radius:30px;background:#ffffffa8;color:#55734e;font-family:Georgia,serif;font-size:15px;letter-spacing:.5px}
+ .plant-reset-button{margin-top:14px;border:0;border-radius:22px;padding:11px 20px;background:#477b50;color:white;font-size:12px;font-weight:700;box-shadow:0 4px 12px #385d3428}
+.plant-reset-button:hover{background:#35683f}.plant-reset-note{margin-top:8px;color:#71836d;font-size:10px;text-align:center}
+.plant-art:focus-visible{outline:3px solid #6d9d65;outline-offset:4px;border-radius:12px}
 @media(max-width:600px){.plant-app{padding:14px}.plant-art{min-height:220px}.plant-heading p{max-width:290px;line-height:1.5}}
 
 </style>
@@ -387,7 +390,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="app-titlebar" id="plantDrag"><div class="app-title"><span>🌿</span> Geld in Sand setzen</div><div class="window-controls"><button id="plantMin" aria-label="Minimieren">—</button><button id="plantMax" aria-label="Maximieren">□</button><button id="plantClose" aria-label="Schließen">×</button></div></div>
     <div class="plant-app">
       <header class="plant-heading"><div class="plant-kicker">DEIN KLEINER GRÜNER ORT</div><h2>Geld in Sand setzen</h2><p>Manchmal wächst aus einer kleinen Idee etwas ziemlich Großes.</p></header>
-      <svg class="plant-art" viewBox="0 0 720 520" role="img" aria-label="Große grüne Rankenpflanze mit vielen Blättern in einem großen Blumentopf">
+      <svg class="plant-art" id="plantResetPlant" viewBox="0 0 720 520" role="button" tabindex="0" aria-label="Pflanze anklicken, um Guthaben und Cookie Clicker zurückzusetzen" style="cursor:pointer">
         <defs>
           <linearGradient id="potBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d99a70"/><stop offset=".48" stop-color="#b96f50"/><stop offset="1" stop-color="#8f503d"/></linearGradient>
           <linearGradient id="potRim" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#edbd91"/><stop offset="1" stop-color="#b66d4e"/></linearGradient>
@@ -422,6 +425,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         <path d="M286 365Q360 385 434 365" fill="none" stroke="#f4d0a6" stroke-width="2" opacity=".7"/>
       </svg>
       <div class="plant-caption">Geld in Sand setzen</div>
+      <button class="plant-reset-button" id="plantResetButton" type="button">Guthaben &amp; Cookie Clicker zurücksetzen</button>
+      <div class="plant-reset-note" id="plantResetNote" aria-live="polite">Klicke auf die Pflanze oder den Button, um wieder bei null anzufangen.</div>
     </div>
   </section>
   <section class="app-window blackjack-window" id="blackjackWindow" aria-label="Blackjack">
@@ -558,12 +563,8 @@ setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin",
 // Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
 const cookieSaveKey="spieleDesktopCookieClickerV2"; // Reset: neuer Spielstand mit 0 Münzen und ohne Upgrades
 let cookieState={coins:0,clicks:0,clicksPerCoin:10,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
-try{const saved=JSON.parse(localStorage.getItem(cookieSaveKey)||"null");if(saved&&typeof saved==="object")cookieState={...cookieState,...saved}}catch(error){}
-cookieState.coins=Math.max(0,Number(cookieState.coins)||0);
-cookieState.clicks=Math.max(0,Number(cookieState.clicks)||0);
-cookieState.clicksPerCoin=Math.max(1,Math.floor(Number(cookieState.clicksPerCoin)||10));
-if(cookieState.clickLevel===0)cookieState.clicksPerCoin=10;
-cookieState.coinMultiplier=Math.max(1,Number(cookieState.coinMultiplier)||1);
+// Bei jedem vollständigen Neuladen beginnt der Desktop mit einem leeren Geldbeutel.
+try{localStorage.removeItem(cookieSaveKey)}catch(error){}
 function formatGameNumber(n){if(!Number.isFinite(n))return "∞";if(n>=1e9)return n.toExponential(2).replace(".",",");return Math.floor(n).toLocaleString("de-DE")}
 function euroText(coins){return (coins/10).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
 function updateMoneyDisplays(){
@@ -594,6 +595,17 @@ function renderCookieGame(){
  [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id),cost=cookieCost(type);b.textContent=formatGameNumber(cost)+" 🪙";b.disabled=cookieState.coins<cost});
  updateMoneyDisplays();
 }
+function resetAllMoney(){
+ cookieState={coins:0,clicks:0,clicksPerCoin:10,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
+ saveCookieState();
+ renderCookieGame();
+ const note=document.getElementById("plantResetNote");
+ if(note)note.textContent="Alles zurückgesetzt – dein Guthaben steht wieder auf 0 Münzen.";
+}
+document.getElementById("plantResetButton").addEventListener("click",resetAllMoney);
+const plantResetTarget=document.getElementById("plantResetPlant");
+plantResetTarget.addEventListener("click",resetAllMoney);
+plantResetTarget.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();resetAllMoney()}});
 document.getElementById("bigCookie").addEventListener("click",()=>{
  cookieState.clicks++;cookieState.baked++;
  if(cookieState.clicks>=cookieState.clicksPerCoin){cookieState.clicks=0;cookieState.coins+=cookieState.coinMultiplier}
