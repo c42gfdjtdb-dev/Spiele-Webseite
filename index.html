@@ -311,6 +311,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="desktop-icon" id="teamsDesktop" aria-label="Teams öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="36" cy="13" r="7" fill="#7b83eb"/><path d="M27 21h16v20H27z" fill="#505ac9"/><rect x="4" y="12" width="30" height="29" rx="5" fill="#6264a7"/><path d="M11 19h16v4h-6v13h-5V23h-5z" fill="#fff"/></svg></span><span>Teams</span></button>
     <button class="desktop-icon" id="cookieDesktop" aria-label="Cookie Clicker öffnen"><span class="icon-art" style="font-size:36px">🍪</span><span>Cookie Clicker</span></button>
     <button class="desktop-icon" id="blackjackDesktop" aria-label="Blackjack öffnen"><span class="icon-art" style="font-size:36px">🃏</span><span>Blackjack</span></button>
+    <button class="desktop-icon" id="roomDesktop" aria-label="Mein Zimmer öffnen"><span class="icon-art" style="font-size:36px">🎮</span><span>Mein Zimmer</span></button>
     <button class="desktop-icon" id="chromeDesktop" aria-label="Chrome öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbbc05"/><path d="M24 24 13 44A22 22 0 0 1 4.5 13h22z" fill="#34a853"/><path d="M24 24h23A22 22 0 0 1 13 44z" fill="#ea4335"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg></span><span>Chrome</span></button>
   </div>
 
@@ -404,6 +405,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
 
 
+  <section class="app-window room-window" id="roomWindow" aria-label="Mein Gaming-Zimmer">
+    <div class="app-titlebar" id="roomDrag"><div class="app-title"><span>🎮</span> Mein Gaming-Zimmer</div><div class="window-controls"><button id="roomMin" aria-label="Minimieren">—</button><button id="roomMax" aria-label="Maximieren">□</button><button id="roomClose" aria-label="Schließen">×</button></div></div>
+    <div class="room-app">
+      <header class="room-heading"><div><h2>Dein eigenes Gaming-Zimmer</h2><p>Kaufe Möbel und Deko mit deinen gesammelten Cookie-Münzen.</p></div><div class="room-balance">🪙 <span id="roomCoins">0</span></div></header>
+      <div class="room-layout">
+        <section class="room-scene" aria-label="Vorschau deines Gaming-Zimmers">
+          <div class="room-wall"></div><div class="room-window-view"></div><div class="room-poster">⚡</div>
+          <div class="room-neon room-object" data-room-object="neon">🌈</div><div class="room-led room-object" data-room-object="led">💡</div><div class="room-shelf room-object" data-room-object="shelf">📚</div><div class="room-sofa room-object" data-room-object="sofa">🛋️</div><div class="room-plant room-object" data-room-object="plant">🪴</div><div class="room-aquarium room-object" data-room-object="aquarium">🐠</div>
+          <div class="room-rug"></div><div class="room-desk"></div><div class="room-monitor"></div><div class="room-keyboard"></div><div class="room-chair">🪑</div>
+        </section>
+        <aside class="room-shop"><h3>🛍️ Zimmer-Shop</h3><p>Deine Käufe bleiben gespeichert.</p><div id="roomItems"></div><div class="room-foot">Du startest mit Schreibtisch, Monitor und Stuhl. Alle weiteren Gegenstände werden dauerhaft freigeschaltet.</div></aside>
+      </div>
+    </div>
+  </section>
   <section class="app-window blackjack-window" id="blackjackWindow" aria-label="Blackjack">
     <div class="app-titlebar" id="blackjackDrag"><div class="app-title"><span>🃏</span> Blackjack</div><div class="window-controls"><button id="blackjackMin" aria-label="Minimieren">—</button><button id="blackjackMax" aria-label="Maximieren">□</button><button id="blackjackClose" aria-label="Schließen">×</button></div></div>
     <div class="blackjack-game">
@@ -534,6 +549,7 @@ function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaul
 // Fenster-Handler für beide Spiele aktivieren (Desktop-Symbol und Taskleiste)
 setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin","blackjackMax","blackjackClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
+ setupAppWindow("roomWindow","taskRoom","roomDrag","roomMin","roomMax","roomClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
 // Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
 const cookieSaveKey="spieleDesktopCookieClickerV1";
 let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
