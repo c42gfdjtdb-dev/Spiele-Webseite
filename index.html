@@ -248,38 +248,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:600px){.bj-table{grid-template-columns:1fr}.desktop-money{top:12px;right:10px;padding:7px 9px}.desktop-money strong{font-size:16px}}
 
 
-/* Mein Gaming-Zimmer */
-.room-window{background:#edf2f7}
-.room-app{flex:1;min-height:0;overflow:auto;padding:20px;background:linear-gradient(145deg,#eef4fb,#dce7f2)}
-.room-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.room-heading h2{margin:0;color:#263b53;font-size:23px}.room-heading p{margin:4px 0 0;color:#71849a;font-size:12px}
-.room-balance{background:#fff;border:1px solid #d8e2ec;border-radius:10px;padding:9px 13px;color:#8a641e;font-weight:800;white-space:nowrap}
-.room-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.8fr);gap:15px;align-items:start}
-.room-scene{position:relative;min-height:390px;overflow:hidden;border:8px solid #d4b99a;border-bottom-width:15px;border-radius:12px;background:linear-gradient(180deg,#9ac7df 0 55%,#d9c4a8 55% 100%);box-shadow:inset 0 0 0 2px #fff8}
-.room-wall{position:absolute;inset:0 0 42%;background:linear-gradient(145deg,#dce7f0,#b9ccdc)}
-.room-window-view{position:absolute;top:24px;right:24px;width:28%;height:34%;border:7px solid #f5f0e8;border-radius:4px;background:linear-gradient(#79b8e4 0 55%,#6e9a6c 56%);box-shadow:0 4px 10px #31465b30}
-.room-window-view:before,.room-window-view:after{content:"";position:absolute;background:#f5f0e8}.room-window-view:before{width:5px;top:0;bottom:0;left:50%}.room-window-view:after{height:5px;left:0;right:0;top:50%}
-.room-poster{position:absolute;top:28px;left:9%;width:17%;height:23%;border:6px solid #f5f0e8;background:linear-gradient(145deg,#1d3154,#8a54a5);display:grid;place-items:center;font-size:clamp(20px,4vw,40px);box-shadow:0 4px 8px #31465b30}
-.room-floor{position:absolute;left:0;right:0;bottom:0;height:43%;background:repeating-linear-gradient(90deg,#bd9875 0 54px,#c9a783 55px 58px)}
-.room-rug{position:absolute;left:13%;right:13%;bottom:10%;height:22%;border-radius:50%;background:#687c9a;opacity:.8}
-.room-desk{position:absolute;left:23%;bottom:27%;width:53%;height:9%;border-radius:5px;background:#654a3b;box-shadow:0 7px 0 -2px #49372e}
-.room-desk:before,.room-desk:after{content:"";position:absolute;top:95%;height:85px;width:9px;background:#49372e}.room-desk:before{left:10%}.room-desk:after{right:10%}
-.room-monitor{position:absolute;left:40%;bottom:39%;width:23%;height:24%;border:7px solid #273447;border-bottom-width:10px;border-radius:6px;background:radial-gradient(circle at 50% 45%,#27d6dc,#334a9a 55%,#151f3d);box-shadow:0 0 18px #42c8e988}
-.room-monitor:after{content:"";position:absolute;width:18px;height:20px;left:calc(50% - 9px);top:100%;background:#344356}
-.room-keyboard{position:absolute;left:42%;bottom:34%;width:19%;height:3%;border-radius:4px;background:#d9e3ed}
-.room-chair{position:absolute;left:45%;bottom:5%;font-size:clamp(38px,6vw,64px);filter:drop-shadow(0 5px 3px #3445)}
-.room-object{position:absolute;z-index:2;display:none;font-size:clamp(26px,4vw,46px);filter:drop-shadow(0 4px 3px #26364b55)}
-.room-object.owned{display:block}
-.room-led{left:2%;top:58%}.room-plant{right:5%;bottom:14%}.room-sofa{left:4%;bottom:13%}.room-shelf{right:4%;top:50%}.room-neon{left:39%;top:9%}.room-aquarium{right:30%;bottom:15%}
-.room-shop{background:#fff;border:1px solid #dce5ee;border-radius:12px;padding:14px}
-.room-shop h3{margin:0;color:#344a60;font-size:15px}.room-shop>p{margin:4px 0 10px;color:#8190a0;font-size:11px}
-.room-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #edf0f4}
-.room-item-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;background:#f0f5fa;border-radius:8px;font-size:22px}
-.room-item-info{flex:1;min-width:0}.room-item-info b{font-size:11px;color:#344a60}.room-item-info small{display:block;margin-top:3px;color:#8291a1;font-size:10px}
-.room-buy{border:0;border-radius:7px;background:#2879b8;color:white;padding:8px 9px;font-size:10px;font-weight:700;white-space:nowrap}.room-buy:disabled{background:#cbd4df;color:#758292;cursor:not-allowed}
-.room-owned{background:#e5f5ec!important;color:#24784b!important}
-.room-foot{margin-top:8px;color:#91a0ae;font-size:10px;line-height:1.45}
-@media(max-width:680px){.room-layout{grid-template-columns:1fr}.room-scene{min-height:320px}.room-app{padding:12px}.room-heading h2{font-size:19px}}
+/* Pflanzen-App */
+.plant-window{background:#f3f5ec;color:#26382d}
+.plant-app{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(16px,3vw,34px);background:radial-gradient(ellipse at 50% 34%,#f8f6df 0,#e9f0df 55%,#dce8d6 100%)}
+.plant-heading{text-align:center;z-index:1}
+.plant-kicker{font-size:10px;font-weight:800;letter-spacing:3px;color:#77906a}
+.plant-heading h2{margin:8px 0 5px;font-family:Georgia,serif;font-size:clamp(25px,4vw,38px);font-weight:500;letter-spacing:.2px;color:#304c37}
+.plant-heading p{margin:0;color:#71836d;font-size:12px}
+.plant-art{width:min(100%,720px);height:auto;max-height:calc(100% - 115px);min-height:260px;filter:drop-shadow(0 20px 24px #425a3520)}
+.plant-caption{margin-top:-2px;padding:9px 18px;border:1px solid #d6e2cb;border-radius:30px;background:#ffffffa8;color:#55734e;font-family:Georgia,serif;font-size:15px;letter-spacing:.5px}
+@media(max-width:600px){.plant-app{padding:14px}.plant-art{min-height:220px}.plant-heading p{max-width:290px;line-height:1.5}}
 
 </style>
 </head>
@@ -311,7 +289,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="desktop-icon" id="teamsDesktop" aria-label="Teams öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="36" cy="13" r="7" fill="#7b83eb"/><path d="M27 21h16v20H27z" fill="#505ac9"/><rect x="4" y="12" width="30" height="29" rx="5" fill="#6264a7"/><path d="M11 19h16v4h-6v13h-5V23h-5z" fill="#fff"/></svg></span><span>Teams</span></button>
     <button class="desktop-icon" id="cookieDesktop" aria-label="Cookie Clicker öffnen"><span class="icon-art" style="font-size:36px">🍪</span><span>Cookie Clicker</span></button>
     <button class="desktop-icon" id="blackjackDesktop" aria-label="Blackjack öffnen"><span class="icon-art" style="font-size:36px">🃏</span><span>Blackjack</span></button>
-    <button class="desktop-icon" id="roomDesktop" aria-label="Mein Zimmer öffnen"><span class="icon-art" style="font-size:36px">🎮</span><span>Mein Zimmer</span></button>
+    <button class="desktop-icon" id="plantDesktop" aria-label="Geld in Sand setzen öffnen"><span class="icon-art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 25C12 18 13 9 17 7c5-2 8 4 7 11 2-10 10-13 13-8 3 6-4 12-13 16" fill="#63a66b"/><path d="M23 27c-8-7-15-5-15 0 0 5 8 7 15 3m2-4c7-8 16-6 16 0 0 5-9 7-16 3" fill="#80bd79"/><path d="M17 28h14l-2 15H19z" fill="#bd7651"/><path d="M16 27h16v4H16z" fill="#d99a68"/><path d="M24 27V14" stroke="#477e4c" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Geld in Sand setzen</span></button>
     <button class="desktop-icon" id="chromeDesktop" aria-label="Chrome öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbbc05"/><path d="M24 24 13 44A22 22 0 0 1 4.5 13h22z" fill="#34a853"/><path d="M24 24h23A22 22 0 0 1 13 44z" fill="#ea4335"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg></span><span>Chrome</span></button>
   </div>
 
@@ -388,14 +366,14 @@ button{font:inherit;color:inherit;cursor:pointer}
       <header class="cookie-header"><div><div class="cookie-eyebrow">DEINE KLEINE KLICKER-FABRIK</div><h2>Cookie Clicker</h2><p>Klicke, sammle Münzen und baue deine Keks-Fabrik aus.</p></div><div class="cookie-wallet">🪙 <strong id="cookieCoins">0</strong><small>Münzen</small><span class="cookie-wallet-euro" id="cookieEuro">0,00 €</span></div></header>
       <div class="cookie-layout">
         <section class="cookie-play">
-          <div class="cookie-stats"><span>👆 Klicks: <b id="cookieClicks">0/3</b></span><span>🍪 Gesamt: <b id="cookieBaked">0</b></span></div>
+          <div class="cookie-stats"><span>👆 Klicks: <b id="cookieClicks">0/10</b></span><span>🍪 Gesamt: <b id="cookieBaked">0</b></span></div>
           <button class="big-cookie" id="bigCookie" aria-label="Cookie anklicken">🍪</button>
-          <div class="cookie-hint" id="cookieHint">Noch 3 Klicks bis zur nächsten Münze!</div>
+          <div class="cookie-hint" id="cookieHint">Noch 10 Klicks bis zur nächsten Münze!</div>
           <div class="cookie-progress"><span id="cookieProgress"></span></div>
-          <div class="cookie-rate" id="cookieRate">1 Münze pro 3 Klicks</div>
+          <div class="cookie-rate" id="cookieRate">1 Münze pro 10 Klicks</div>
         </section>
         <aside class="cookie-shop"><h3>🛒 Verbesserungen</h3><p class="cookie-shop-intro">Gib deine Münzen aus, um schneller zu verdienen.</p>
-          <article class="cookie-upgrade"><div class="cookie-upgrade-icon">⚡</div><div class="cookie-upgrade-info"><b id="cookieClickTitle">Flinke Finger</b><p id="cookieClickDesc">Du brauchst nur noch 2 Klicks pro Münze.</p><small id="cookieClickLevel">Stufe 0</small></div><button id="buyCookieClick" class="cookie-buy">10 🪙</button></article>
+          <article class="cookie-upgrade"><div class="cookie-upgrade-icon">⚡</div><div class="cookie-upgrade-info"><b id="cookieClickTitle">Flinke Finger</b><p id="cookieClickDesc">Du brauchst mit jeder Stufe einen Klick weniger pro Münze.</p><small id="cookieClickLevel">Stufe 0</small></div><button id="buyCookieClick" class="cookie-buy">10 🪙</button></article>
           <article class="cookie-upgrade"><div class="cookie-upgrade-icon">✨</div><div class="cookie-upgrade-info"><b id="cookieBonusTitle">Goldener Cookie</b><p id="cookieBonusDesc">Jede verdiente Münze zählt doppelt.</p><small id="cookieBonusLevel">Stufe 0</small></div><button id="buyCookieBonus" class="cookie-buy">25 🪙</button></article>
           <article class="cookie-upgrade"><div class="cookie-upgrade-icon">🏭</div><div class="cookie-upgrade-info"><b id="cookieAutoTitle">Keks-Automat</b><p id="cookieAutoDesc">Verdient automatisch 1 Münze alle 10 Sekunden.</p><small id="cookieAutoLevel">Stufe 0</small></div><button id="buyCookieAuto" class="cookie-buy">40 🪙</button></article>
           <div class="cookie-shop-foot">Dein Fortschritt wird automatisch gespeichert.</div>
@@ -405,18 +383,45 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
 
 
-  <section class="app-window room-window" id="roomWindow" aria-label="Mein Gaming-Zimmer">
-    <div class="app-titlebar" id="roomDrag"><div class="app-title"><span>🎮</span> Mein Gaming-Zimmer</div><div class="window-controls"><button id="roomMin" aria-label="Minimieren">—</button><button id="roomMax" aria-label="Maximieren">□</button><button id="roomClose" aria-label="Schließen">×</button></div></div>
-    <div class="room-app">
-      <header class="room-heading"><div><h2>Dein eigenes Gaming-Zimmer</h2><p>Kaufe Möbel und Deko mit deinen gesammelten Cookie-Münzen.</p></div><div class="room-balance">🪙 <span id="roomCoins">0</span></div></header>
-      <div class="room-layout">
-        <section class="room-scene" aria-label="Vorschau deines Gaming-Zimmers">
-          <div class="room-wall"></div><div class="room-window-view"></div><div class="room-poster">⚡</div>
-          <div class="room-neon room-object" data-room-object="neon">🌈</div><div class="room-led room-object" data-room-object="led">💡</div><div class="room-shelf room-object" data-room-object="shelf">📚</div><div class="room-sofa room-object" data-room-object="sofa">🛋️</div><div class="room-plant room-object" data-room-object="plant">🪴</div><div class="room-aquarium room-object" data-room-object="aquarium">🐠</div>
-          <div class="room-rug"></div><div class="room-desk"></div><div class="room-monitor"></div><div class="room-keyboard"></div><div class="room-chair">🪑</div>
-        </section>
-        <aside class="room-shop"><h3>🛍️ Zimmer-Shop</h3><p>Deine Käufe bleiben gespeichert.</p><div id="roomItems"></div><div class="room-foot">Du startest mit Schreibtisch, Monitor und Stuhl. Alle weiteren Gegenstände werden dauerhaft freigeschaltet.</div></aside>
-      </div>
+  <section class="app-window plant-window" id="plantWindow" aria-label="Geld in Sand setzen">
+    <div class="app-titlebar" id="plantDrag"><div class="app-title"><span>🌿</span> Geld in Sand setzen</div><div class="window-controls"><button id="plantMin" aria-label="Minimieren">—</button><button id="plantMax" aria-label="Maximieren">□</button><button id="plantClose" aria-label="Schließen">×</button></div></div>
+    <div class="plant-app">
+      <header class="plant-heading"><div class="plant-kicker">DEIN KLEINER GRÜNER ORT</div><h2>Geld in Sand setzen</h2><p>Manchmal wächst aus einer kleinen Idee etwas ziemlich Großes.</p></header>
+      <svg class="plant-art" viewBox="0 0 720 520" role="img" aria-label="Große grüne Rankenpflanze mit vielen Blättern in einem großen Blumentopf">
+        <defs>
+          <linearGradient id="potBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d99a70"/><stop offset=".48" stop-color="#b96f50"/><stop offset="1" stop-color="#8f503d"/></linearGradient>
+          <linearGradient id="potRim" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#edbd91"/><stop offset="1" stop-color="#b66d4e"/></linearGradient>
+          <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a8d58a"/><stop offset=".45" stop-color="#5eaa68"/><stop offset="1" stop-color="#286b4b"/></linearGradient>
+          <linearGradient id="leafLight" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c5e89b"/><stop offset="1" stop-color="#5eaa68"/></linearGradient>
+          <radialGradient id="soil"><stop stop-color="#9d7950"/><stop offset="1" stop-color="#604b36"/></radialGradient>
+        </defs>
+        <ellipse cx="360" cy="468" rx="190" ry="25" fill="#6c805d" opacity=".16"/>
+        <path d="M355 390C295 320 315 245 270 194S205 120 236 61M359 395C414 315 389 254 446 201s75-93 47-143M359 400C330 331 365 290 342 220s-7-112 25-160M356 391C255 355 218 293 174 253s-63-76-41-112" fill="none" stroke="#397b4e" stroke-width="11" stroke-linecap="round"/>
+        <path d="M356 391C420 343 490 313 522 259s39-97 15-133M359 390C300 360 281 324 279 280s-18-75-59-99" fill="none" stroke="#4b9157" stroke-width="7" stroke-linecap="round"/>
+        <g fill="url(#leaf)" stroke="#397d4d" stroke-width="2">
+          <path d="M236 65C178 9 113 31 130 91c15 48 70 48 106-26Z"/><path d="M238 65c-37-15-76-20-108-8" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M275 193C222 126 158 145 179 207c17 48 69 44 96-14Z"/><path d="M275 193c-35-16-67-22-96-20" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M447 201C454 122 516 103 540 156c19 43-22 78-93 45Z"/><path d="M447 201c33-26 60-40 91-46" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M522 259C552 187 621 188 623 247c2 48-49 67-101 12Z"/><path d="M522 259c38-19 69-26 99-24" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M342 220C294 153 319 95 366 113c44 17 37 69-24 107Z"/><path d="M342 220c-7-39-5-71 12-105" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M174 253C103 236 75 284 112 317c35 31 75 4 62-64Z"/><path d="M174 253c-28 15-49 32-64 61" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M279 280C213 240 167 274 194 323c22 40 68 31 85-43Z"/><path d="M279 280c-36-2-65 5-91 29" fill="none" stroke="#d4edb4" stroke-width="2"/>
+          <path d="M390 291C407 221 472 211 488 265c13 45-34 70-98 26Z"/><path d="M390 291c31-23 59-34 89-36" fill="none" stroke="#d4edb4" stroke-width="2"/>
+        </g>
+        <g fill="url(#leafLight)" stroke="#4c9258" stroke-width="2">
+          <path d="M270 120C228 66 177 80 190 128c11 38 54 39 80-8Z"/><path d="M270 120c-27-13-52-18-78-14" fill="none" stroke="#e0f2c5" stroke-width="2"/>
+          <path d="M484 113C485 52 536 31 555 73c16 34-18 61-71 40Z"/><path d="M484 113c27-20 47-31 70-35" fill="none" stroke="#e0f2c5" stroke-width="2"/>
+          <path d="M143 177C91 132 48 156 67 200c15 34 56 29 76-23Z"/><path d="M143 177c-29-8-51-9-76 2" fill="none" stroke="#e0f2c5" stroke-width="2"/>
+          <path d="M547 326C570 267 628 269 637 315c7 38-35 57-90 11Z"/><path d="M547 326c30-18 55-25 82-25" fill="none" stroke="#e0f2c5" stroke-width="2"/>
+        </g>
+        <path d="M255 368Q360 341 465 368L437 464Q360 493 283 464Z" fill="url(#potBody)" stroke="#965b43" stroke-width="3"/>
+        <ellipse cx="360" cy="368" rx="107" ry="25" fill="url(#potRim)" stroke="#965b43" stroke-width="3"/>
+        <ellipse cx="360" cy="367" rx="87" ry="16" fill="url(#soil)"/>
+        <path d="M279 389Q360 409 441 389" fill="none" stroke="#e7b28a" stroke-width="4" opacity=".5"/>
+        <path d="M300 432Q360 448 420 432" fill="none" stroke="#e7b28a" stroke-width="3" opacity=".28"/>
+        <path d="M286 365Q360 385 434 365" fill="none" stroke="#f4d0a6" stroke-width="2" opacity=".7"/>
+      </svg>
+      <div class="plant-caption">Geld in Sand setzen</div>
     </div>
   </section>
   <section class="app-window blackjack-window" id="blackjackWindow" aria-label="Blackjack">
@@ -459,7 +464,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
-      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button><button class="task-button" id="taskRoom" aria-label="Mein Zimmer">🎮</button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button><button class="task-button" id="taskPlant" aria-label="Geld in Sand setzen">🌿</button>
     </div>
     <div class="tray"><span class="tray-money" id="trayEuro">0,00 €</span><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -549,14 +554,15 @@ function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaul
 // Fenster-Handler für beide Spiele aktivieren (Desktop-Symbol und Taskleiste)
 setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin","blackjackMax","blackjackClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
- setupAppWindow("roomWindow","taskRoom","roomDrag","roomMin","roomMax","roomClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
+ setupAppWindow("plantWindow","taskPlant","plantDrag","plantMin","plantMax","plantClose","min(900px,calc(100vw - 28px))","min(700px,calc(100dvh - 82px))");
 // Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
 const cookieSaveKey="spieleDesktopCookieClickerV2"; // Reset: neuer Spielstand mit 0 Münzen und ohne Upgrades
-let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
+let cookieState={coins:0,clicks:0,clicksPerCoin:10,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
 try{const saved=JSON.parse(localStorage.getItem(cookieSaveKey)||"null");if(saved&&typeof saved==="object")cookieState={...cookieState,...saved}}catch(error){}
 cookieState.coins=Math.max(0,Number(cookieState.coins)||0);
 cookieState.clicks=Math.max(0,Number(cookieState.clicks)||0);
-cookieState.clicksPerCoin=Math.max(1,Math.floor(Number(cookieState.clicksPerCoin)||3));
+cookieState.clicksPerCoin=Math.max(1,Math.floor(Number(cookieState.clicksPerCoin)||10));
+if(cookieState.clickLevel===0)cookieState.clicksPerCoin=10;
 cookieState.coinMultiplier=Math.max(1,Number(cookieState.coinMultiplier)||1);
 function formatGameNumber(n){if(!Number.isFinite(n))return "∞";if(n>=1e9)return n.toExponential(2).replace(".",",");return Math.floor(n).toLocaleString("de-DE")}
 function euroText(coins){return (coins/10).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
@@ -604,38 +610,6 @@ document.getElementById("buyCookieBonus").addEventListener("click",()=>{const co
 document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
 setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},30000);
 renderCookieGame();
-
- // Mein Gaming-Zimmer: Einkäufe kosten Cookie-Münzen und werden lokal gespeichert.
- const roomSaveKey="spieleDesktopGamingRoomV1";
- const roomCatalog=[
-  {id:"led",name:"LED-Lichterkette",icon:"💡",cost:150,desc:"Stimmungsvolles Licht"},
-  {id:"plant",name:"Gaming-Pflanze",icon:"🪴",cost:300,desc:"Ein bisschen Grün"},
-  {id:"shelf",name:"Spiele-Regal",icon:"📚",cost:500,desc:"Platz für deine Sammlung"},
-  {id:"sofa",name:"Gemütliches Sofa",icon:"🛋️",cost:800,desc:"Chill-Ecke neben dem Setup"},
-  {id:"neon",name:"RGB-Neonschild",icon:"🌈",cost:1200,desc:"Richtiges Gaming-Feeling"},
-  {id:"aquarium",name:"Mini-Aquarium",icon:"🐠",cost:1800,desc:"Ein kleines Highlight"}
- ];
- let roomOwned=[];
- try{const savedRoom=JSON.parse(localStorage.getItem(roomSaveKey)||"[]");if(Array.isArray(savedRoom))roomOwned=savedRoom.filter(id=>roomCatalog.some(item=>item.id===id))}catch(error){}
- function saveRoom(){try{localStorage.setItem(roomSaveKey,JSON.stringify(roomOwned))}catch(error){}}
- function renderRoom(){
-  document.getElementById("roomCoins").textContent=formatGameNumber(cookieState.coins);
-  document.querySelectorAll(".room-object").forEach(el=>el.classList.toggle("owned",roomOwned.includes(el.dataset.roomObject)));
-  document.getElementById("roomItems").innerHTML=roomCatalog.map(item=>{
-   const owned=roomOwned.includes(item.id);
-   return '<div class="room-item"><div class="room-item-icon">'+item.icon+'</div><div class="room-item-info"><b>'+item.name+'</b><small>'+item.desc+'</small></div><button class="room-buy'+(owned?' room-owned':'')+'" data-room-buy="'+item.id+'" '+(owned||cookieState.coins<item.cost?'disabled':'')+'>'+(owned?'✓ Gekauft':formatGameNumber(item.cost)+' 🪙')+'</button></div>';
-  }).join("");
- }
- document.getElementById("roomItems").addEventListener("click",e=>{
-  const button=e.target.closest("[data-room-buy]");if(!button)return;
-  const item=roomCatalog.find(x=>x.id===button.dataset.roomBuy);
-  if(!item||roomOwned.includes(item.id)||cookieState.coins<item.cost)return;
-  cookieState.coins-=item.cost;roomOwned.push(item.id);saveCookieState();saveRoom();renderCookieGame();renderRoom();
- });
-
-const renderCookieGameBase=renderCookieGame;
- renderCookieGame=function(){renderCookieGameBase();renderRoom()};
- renderRoom();
 
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
