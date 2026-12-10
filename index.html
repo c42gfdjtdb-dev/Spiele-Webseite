@@ -37,6 +37,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .start-user{display:flex;align-items:center;gap:9px}.avatar{width:30px;height:30px;border-radius:50%;background:#6689b8;display:grid;place-items:center;color:white}
 .steam-window{position:absolute;z-index:10;width:min(930px,calc(100vw - 40px));height:min(620px,calc(100dvh - 105px));left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.34);border-radius:9px;overflow:hidden;background:#171d29;box-shadow:0 24px 80px rgba(0,0,0,.52);display:none;min-height:390px}
 .steam-window.open{display:flex;flex-direction:column}
+.trash-window{position:absolute;z-index:11;width:min(620px,calc(100vw - 40px));height:min(500px,calc(100dvh - 105px));left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.34);border-radius:9px;overflow:hidden;background:#f1f6fc;box-shadow:0 24px 80px rgba(0,0,0,.45);display:none;min-height:330px;color:#24364a}
+.trash-window.open{display:flex;flex-direction:column}
+.trash-window .window-titlebar{background:#e5edf5;border-bottom:1px solid #ccd8e4}
+.trash-window .window-brand{color:#25384d}
+.trash-window .window-controls button{color:#25384d}
+.trash-window .window-controls button:hover{background:#d1dce8}
+.trash-window .window-controls button:last-child:hover{background:#d94848;color:white}
+.trash-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:linear-gradient(145deg,#f8fbff,#e7f0f8)}
+.trash-content svg{width:min(190px,42%);max-height:230px;filter:drop-shadow(0 12px 12px rgba(32,66,100,.16))}
+.trash-content h2{font-size:23px;font-weight:500;margin:14px 0 5px}
+.trash-content p{color:#71849a;font-size:13px;margin:0}
 .window-titlebar{height:38px;flex-shrink:0;background:#111720;display:flex;align-items:center;justify-content:space-between;padding-left:13px;user-select:none;cursor:grab}
 .window-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1}.window-brand svg{width:20px;height:20px}
 .window-controls{height:100%;display:flex}.window-controls button{width:46px;border:0;background:transparent;color:#cbd5e1;font-size:15px}.window-controls button:hover{background:#344256}.window-controls button:last-child:hover{background:#d94848;color:white}
@@ -115,6 +126,25 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <section class="trash-window" id="trashWindow" aria-label="Papierkorb">
+    <div class="window-titlebar" id="trashWindowDrag">
+      <div class="window-brand"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#7b9ab6" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#eaf4fc" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8ca9c3" stroke-width="2"/></svg> Papierkorb</div>
+      <div class="window-controls"><button id="minimizeTrash" aria-label="Minimieren">—</button><button id="maximizeTrash" aria-label="Maximieren">□</button><button id="closeTrash" aria-label="Schließen">×</button></div>
+    </div>
+    <div class="trash-content">
+      <svg viewBox="0 0 240 280" role="img" aria-label="Grauer Papierkorb">
+        <defs><linearGradient id="binBody" x1="0" x2="1"><stop stop-color="#aab9c8"/><stop offset=".48" stop-color="#eef4f8"/><stop offset="1" stop-color="#91a5b8"/></linearGradient><linearGradient id="binLid" x1="0" x2="0" y2="1"><stop stop-color="#f8fbfd"/><stop offset="1" stop-color="#9fb2c4"/></linearGradient></defs>
+        <ellipse cx="120" cy="251" rx="76" ry="13" fill="#9db0c3" opacity=".35"/>
+        <path d="M66 79h108l-10 151a12 12 0 0 1-12 11H88a12 12 0 0 1-12-11z" fill="url(#binBody)" stroke="#8198ad" stroke-width="3"/>
+        <path d="M91 96v124M120 96v124M149 96v124" stroke="#8198ad" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+        <path d="M52 65h136l-7 19H59z" fill="url(#binLid)" stroke="#8198ad" stroke-width="3"/>
+        <path d="M101 52h38a8 8 0 0 0 8-8v-5H93v5a8 8 0 0 0 8 8z" fill="#b5c5d3" stroke="#8198ad" stroke-width="3"/>
+        <path d="M43 65h154" stroke="#71899f" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h2>Papierkorb</h2><p>Der Papierkorb ist leer.</p>
+    </div>
+  </section>
+
   <div class="taskbar">
     <div class="task-center">
       <button class="task-button" id="startButton" aria-label="Startmenü"><svg viewBox="0 0 24 24"><path fill="#087bd1" d="M2 3.2L10.7 2v9H2zm10.2-1.4L22 0v11H12.2zM2 12.8h8.7v9L2 20.6zm10.2 0H22v11l-9.8-1.8z"/></svg></button>
@@ -122,6 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" aria-label="Taskansicht"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="15" rx="2" fill="none" stroke="#25364b" stroke-width="1.8"/><rect x="8" y="7" width="14" height="14" rx="2" fill="#dce9f5" stroke="#25364b" stroke-width="1.8"/></svg></button>
       <span class="task-separator"></span>
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
+      <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
     </div>
     <div class="tray"><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -167,7 +198,19 @@ document.getElementById("minimizeSteam").addEventListener("click",closeSteam);
 document.getElementById("maximizeSteam").addEventListener("click",()=>{maximized=!maximized;if(maximized){previousRect={left:steamWindow.style.left,top:steamWindow.style.top,width:steamWindow.style.width,height:steamWindow.style.height,transform:steamWindow.style.transform};Object.assign(steamWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{steamWindow.style.left=previousRect?.left||"50%";steamWindow.style.top=previousRect?.top||"48%";steamWindow.style.width=previousRect?.width||"min(930px,calc(100vw - 40px))";steamWindow.style.height=previousRect?.height||"min(620px,calc(100dvh - 105px))";steamWindow.style.transform=previousRect?.transform||"translate(-50%,-50%)"}});
 document.getElementById("startButton").addEventListener("click",()=>startMenu.classList.toggle("open"));
 document.getElementById("computerDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");openSteam()});
-document.getElementById("trashDesktop").addEventListener("click",()=>{startMenu.classList.remove("open");window.open("./muelleimer.html","_blank","noopener")});
+const trashWindow=document.getElementById("trashWindow");
+let trashMaximized=false,trashPreviousRect=null;
+function openTrash(){trashWindow.classList.add("open");startMenu.classList.remove("open");document.getElementById("taskTrash").classList.add("active")}
+function closeTrash(){trashWindow.classList.remove("open");document.getElementById("taskTrash").classList.remove("active")}
+document.getElementById("trashDesktop").addEventListener("click",openTrash);
+document.getElementById("taskTrash").addEventListener("click",()=>trashWindow.classList.contains("open")?closeTrash():openTrash());
+document.getElementById("closeTrash").addEventListener("click",closeTrash);
+document.getElementById("minimizeTrash").addEventListener("click",closeTrash);
+document.getElementById("maximizeTrash").addEventListener("click",()=>{trashMaximized=!trashMaximized;if(trashMaximized){trashPreviousRect={left:trashWindow.style.left,top:trashWindow.style.top,width:trashWindow.style.width,height:trashWindow.style.height,transform:trashWindow.style.transform};Object.assign(trashWindow.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{trashWindow.style.left=trashPreviousRect?.left||"50%";trashWindow.style.top=trashPreviousRect?.top||"48%";trashWindow.style.width=trashPreviousRect?.width||"min(620px,calc(100vw - 40px))";trashWindow.style.height=trashPreviousRect?.height||"min(500px,calc(100dvh - 105px))";trashWindow.style.transform=trashPreviousRect?.transform||"translate(-50%,-50%)"}});
+const trashDrag=document.getElementById("trashWindowDrag");let trashDragState=null;
+trashDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||trashMaximized)return;const r=trashWindow.getBoundingClientRect();trashDragState={x:e.clientX-r.left,y:e.clientY-r.top};trashDrag.setPointerCapture(e.pointerId)});
+trashDrag.addEventListener("pointermove",e=>{if(!trashDragState)return;trashWindow.style.left=Math.max(0,Math.min(innerWidth-trashWindow.offsetWidth,e.clientX-trashDragState.x))+"px";trashWindow.style.top=Math.max(0,Math.min(innerHeight-trashWindow.offsetHeight-54,e.clientY-trashDragState.y))+"px";trashWindow.style.transform="none"});
+trashDrag.addEventListener("pointerup",()=>trashDragState=null);trashDrag.addEventListener("pointercancel",()=>trashDragState=null);
 document.querySelectorAll(".steam-tab").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;renderSteam()}));
 document.querySelectorAll(".side-link").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;activeTab="library";renderSteam()}));
 document.addEventListener("click",e=>{if(!startMenu.contains(e.target)&&!document.getElementById("startButton").contains(e.target)&&!document.getElementById("startSteam").contains(e.target))startMenu.classList.remove("open")});
