@@ -87,6 +87,78 @@ button{font:inherit;color:inherit;cursor:pointer}
 .setting-row output{font-size:13px;font-weight:600;color:#1679c2}
 .darkness-slider{width:100%;margin:20px 0 6px;accent-color:#1684d4}
 .slider-labels{display:flex;justify-content:space-between;color:#8092a5;font-size:11px}
+.desktop-icons{gap:5px}
+.desktop-icon{min-height:66px}
+.icon-art{width:38px;height:38px}
+.app-window{position:absolute;z-index:13;left:50%;top:47%;transform:translate(-50%,-50%);width:min(900px,calc(100vw - 28px));height:min(650px,calc(100dvh - 90px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:9px;box-shadow:0 24px 80px rgba(0,0,0,.48);background:#f4f6f9;color:#25364b;min-height:360px}
+.app-window.open{display:flex}
+.app-titlebar{height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding-left:12px;background:#e8edf3;border-bottom:1px solid #d5dde7;touch-action:none;user-select:none}
+.app-title{display:flex;align-items:center;gap:8px;font-size:12px;color:#34465a}
+.app-titlebar .window-controls{display:flex;height:100%}
+.app-titlebar .window-controls button{width:44px;border:0;background:transparent;color:#26384b;font-size:17px}
+.app-titlebar .window-controls button:hover{background:#d9e1eb}
+.app-titlebar .window-controls button:last-child:hover{background:#e34b4b;color:white}
+.word-mini,.teams-mini,.chrome-mini{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-weight:700;font-size:14px}
+.word-mini{background:#185abd;color:white}.teams-mini{background:#6264a7;color:white}.chrome-mini{background:conic-gradient(#ea4335 0 33%,#fbbc05 33% 66%,#34a853 66%);color:#4285f4;border:3px solid #e8f0fe;border-radius:50%}
+.word-ribbon{background:#f7f9fc;border-bottom:1px solid #dbe2eb;flex-shrink:0}
+.word-tabs{height:35px;display:flex;align-items:center;gap:24px;padding:0 18px;font-size:12px;color:#526174}
+.word-tabs b{font-weight:500}.word-tabs b.active{color:#185abd;border-bottom:2px solid #185abd;height:35px;display:flex;align-items:center}
+.word-tools{min-height:49px;display:flex;align-items:center;gap:6px;padding:7px 14px;flex-wrap:wrap}
+.word-tools button,.word-tools select,.word-tools input{height:29px;border:1px solid #d6dee8;border-radius:4px;background:white;color:#33465a;padding:3px 8px;font-size:12px}
+.word-tools button:hover{background:#e9f2fb}.word-tools input[type=color]{width:34px;padding:2px}
+.tool-divider{height:25px;border-left:1px solid #d5dee8;margin:0 3px}
+.word-workspace{flex:1;overflow:auto;background:#e9edf2;padding:25px;display:flex;justify-content:center;align-items:flex-start}
+.word-page{width:min(100%,620px);min-height:520px;background:#fff;box-shadow:0 2px 9px #0002;padding:55px 58px;outline:none;color:#222;font:11pt Arial,sans-serif;line-height:1.55}
+.word-page p{margin:0 0 10px}.word-status{height:25px;flex-shrink:0;background:#185abd;color:white;display:flex;justify-content:space-between;padding:4px 13px;font-size:10px}
+.teams-layout{display:flex;flex:1;min-height:0;background:#fff}
+.teams-rail{width:65px;flex-shrink:0;background:#f1f0f8;display:flex;flex-direction:column;align-items:center;padding:12px 5px;gap:15px;color:#6264a7}
+.teams-rail-logo{width:34px;height:34px;border-radius:9px;background:#6264a7;color:white;display:grid;place-items:center;font-weight:bold}
+.teams-rail-item{width:54px;padding:8px 2px;text-align:center;border-radius:5px;font-size:20px}.teams-rail-item small{display:block;font-size:9px;margin-top:3px}.teams-rail-item.selected{background:#e3e1f3}
+.teams-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.teams-header{height:57px;border-bottom:1px solid #e5e7ed;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+.teams-header b{font-size:16px}.teams-header small,.chat-person small{display:block;color:#758196;font-size:10px;margin-top:3px}
+.self-chip{border-radius:14px;background:#eeedf8;color:#6264a7;padding:5px 12px;font-size:11px}
+.chat-person{height:62px;border-bottom:1px solid #edf0f4;display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:12px}
+.self-avatar{width:34px;height:34px;border-radius:50%;background:#7778bd;color:white;display:grid;place-items:center;font-weight:700}
+.chat-messages{flex:1;overflow:auto;padding:18px;background:#fff}
+.chat-day{text-align:center;color:#8a93a3;font-size:10px;margin-bottom:20px}
+.message-row{display:flex;margin:12px 0}.message-row.mine{justify-content:flex-end}
+.message-bubble{max-width:min(75%,480px);background:#f0eff8;border-radius:10px;padding:10px 13px;font-size:12px;line-height:1.5;white-space:pre-wrap}
+.message-row.mine .message-bubble{background:#e8e7f7}.message-bubble small{display:block;color:#7778a0;font-size:9px;margin-bottom:4px}
+.chat-compose{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e8ef}
+.chat-compose input{flex:1;min-width:0;border:1px solid #cbd3df;border-radius:6px;padding:10px;font-size:12px}
+.chat-compose button{border:0;border-radius:6px;background:#6264a7;color:#fff;padding:0 17px}
+.chrome-window{background:#fff}
+.chrome-titlebar{background:#f1f3f4}
+.chrome-tabs{height:37px;display:flex;align-items:end;gap:4px;padding:0 10px;background:#f1f3f4}
+.chrome-tab{border:0;border-radius:8px 8px 0 0;padding:8px 18px;background:#e2e5e9;color:#48515b;font-size:11px}
+.chrome-tab.active{background:#fff;color:#202124}
+.chrome-toolbar{height:43px;display:flex;align-items:center;gap:7px;padding:5px 12px;background:#fff;border-bottom:1px solid #e6e8eb}
+.chrome-toolbar>button{width:29px;height:29px;border:0;border-radius:50%;background:transparent;color:#53606d;font-size:19px}
+.chrome-toolbar>button:hover{background:#eef1f4}
+.address-bar{height:30px;flex:1;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:18px;background:#f1f3f4;color:#66717d;font-size:11px}
+.address-bar input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:11px;color:#3c4652}
+.browser-page{flex:1;overflow:auto;background:#fff}
+.google-home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px}
+.google-logo{font-size:48px;letter-spacing:-3px;font-weight:600;margin-bottom:25px}
+.google-logo span:nth-child(1),.google-logo span:nth-child(4){color:#4285f4}.google-logo span:nth-child(2),.google-logo span:nth-child(6){color:#ea4335}.google-logo span:nth-child(3){color:#fbbc05}.google-logo span:nth-child(5){color:#34a853}
+.google-search{width:min(560px,100%);height:44px;border:1px solid #dfe1e5;border-radius:24px;display:flex;align-items:center;padding:0 12px;gap:10px}
+.google-search:hover{box-shadow:0 1px 6px #0002}.google-search input{flex:1;min-width:0;border:0;outline:0;font-size:13px}.google-search button{border:0;background:#f8f9fa;padding:7px 12px;border-radius:5px;font-size:11px}
+.google-home p{font-size:11px;color:#7b8490;margin-top:22px}
+.math-page{background:linear-gradient(135deg,#f3f8ff,#eaf5ff);align-items:center;justify-content:center;padding:24px}
+.math-card{width:min(540px,100%);background:#fff;border:1px solid #dbe8f5;border-radius:15px;padding:clamp(20px,4vw,36px);box-shadow:0 12px 35px #174b7612;text-align:center}
+.math-brand{font-size:27px;font-weight:800;color:#2266a3;letter-spacing:-1px}.math-brand span{display:block;font-size:10px;font-weight:500;color:#8196aa;letter-spacing:0;margin-top:3px}
+.math-level{font-size:9px;letter-spacing:1.5px;color:#7391aa;margin-top:25px}
+.math-card h2{font-size:18px;color:#344d63;font-weight:600;margin:12px 0}
+.math-question{font-size:42px;font-weight:700;color:#1b5b91;margin:22px 0}
+.math-answer{display:flex;gap:9px;justify-content:center}
+.math-answer input{width:160px;border:1px solid #cbd9e7;border-radius:7px;padding:11px;font-size:16px;text-align:center}
+.math-answer button,.math-next{border:0;border-radius:7px;background:#2677b8;color:#fff;padding:0 17px;font-size:12px}
+.math-feedback{min-height:25px;margin:15px 0 7px;font-size:12px;color:#68849b}
+.math-next{padding:10px 17px;background:#eaf3fb;color:#24699f}
+.math-progress{display:flex;justify-content:space-between;margin-top:23px;border-top:1px solid #eaf0f6;padding-top:13px;color:#8a9cad;font-size:10px}
+@media(max-width:620px){.app-window{height:calc(100dvh - 72px);top:46%;min-height:300px}.word-workspace{padding:12px}.word-page{padding:28px 22px;min-height:440px}.word-tabs{gap:12px;padding:0 10px;font-size:10px}.word-tools{gap:4px;padding:6px}.teams-rail{width:48px}.teams-rail-item{width:42px}.chrome-tab{padding:8px 10px}.math-question{font-size:34px}}
+
 @media(max-width:600px){.settings-nav{display:none}.settings-main{padding:20px 14px}.wallpaper-options{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-window{height:calc(100dvh - 78px);top:46%}}
 .window-titlebar{height:38px;flex-shrink:0;background:#111720;display:flex;align-items:center;justify-content:space-between;padding-left:13px;user-select:none;cursor:grab}
 .window-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1}.window-brand svg{width:20px;height:20px}
@@ -144,6 +216,9 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span class="icon-art"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#d9e7f4" stroke="#7994ad" stroke-width="1.5" d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#6584a2" stroke="#f4f8fc" stroke-width="3"/></svg></span>
       <span>Einstellungen</span>
     </button>
+    <button class="desktop-icon" id="wordDesktop" aria-label="Word öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#185abd" d="M25 4h19v40H25z"/><path fill="#2b7cd3" d="M4 10h26v28H4z"/><path fill="#103f91" d="M4 10h9v28H4z"/><path d="m9 17 3 14 4-9 4 9 3-14h-4l-1 8-3-8h-3l-2 8-1-8z" fill="#fff"/></svg></span><span>Word</span></button>
+    <button class="desktop-icon" id="teamsDesktop" aria-label="Teams öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="36" cy="13" r="7" fill="#7b83eb"/><path d="M27 21h16v20H27z" fill="#505ac9"/><rect x="4" y="12" width="30" height="29" rx="5" fill="#6264a7"/><path d="M11 19h16v4h-6v13h-5V23h-5z" fill="#fff"/></svg></span><span>Teams</span></button>
+    <button class="desktop-icon" id="chromeDesktop" aria-label="Chrome öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbbc05"/><path d="M24 24 13 44A22 22 0 0 1 4.5 13h22z" fill="#34a853"/><path d="M24 24h23A22 22 0 0 1 13 44z" fill="#ea4335"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg></span><span>Chrome</span></button>
   </div>
 
   <div class="start-menu" id="startMenu">
@@ -213,6 +288,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <section class="app-window word-window" id="wordWindow" aria-label="Word">
+    <div class="app-titlebar" id="wordDrag"><div class="app-title"><span class="word-mini">W</span> Dokument1 – Word</div><div class="window-controls"><button id="wordMin" aria-label="Minimieren">—</button><button id="wordMax" aria-label="Maximieren">□</button><button id="wordClose" aria-label="Schließen">×</button></div></div>
+    <div class="word-ribbon"><div class="word-tabs"><b>Datei</b><b class="active">Start</b><b>Einfügen</b><b>Layout</b><b>Überprüfen</b><b>Ansicht</b></div><div class="word-tools"><select id="wordStyle" aria-label="Schriftart"><option>Arial</option><option>Calibri</option><option>Georgia</option><option>Times New Roman</option></select><select id="wordSize" aria-label="Schriftgröße"><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>36</option></select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><input id="wordColor" type="color" value="#222222" title="Schriftfarbe"><span class="tool-divider"></span><button data-cmd="insertUnorderedList">• Liste</button><button data-cmd="justifyLeft">≡</button><button data-cmd="justifyCenter">☰</button><button data-cmd="justifyRight">≡</button></div></div>
+    <div class="word-workspace"><div class="word-page" id="wordPage" contenteditable="true" spellcheck="true"><p></p></div></div><div class="word-status"><span>Seite 1 von 1</span><span>Wörter: <b id="wordCount">0</b>　　100 %</span></div>
+  </section>
+  <section class="app-window teams-window" id="teamsWindow" aria-label="Teams">
+    <div class="app-titlebar" id="teamsDrag"><div class="app-title"><span class="teams-mini">T</span> Microsoft Teams</div><div class="window-controls"><button id="teamsMin" aria-label="Minimieren">—</button><button id="teamsMax" aria-label="Maximieren">□</button><button id="teamsClose" aria-label="Schließen">×</button></div></div>
+    <div class="teams-layout"><aside class="teams-rail"><div class="teams-rail-logo">T</div><div class="teams-rail-item">◉<small>Aktivität</small></div><div class="teams-rail-item selected">▣<small>Chat</small></div><div class="teams-rail-item">▦<small>Teams</small></div><div class="teams-rail-item">▤<small>Kalender</small></div></aside><div class="teams-main"><header class="teams-header"><div><b>Chat</b><small>Dein persönlicher Chat</small></div><span class="self-chip">Du</span></header><div class="chat-person"><span class="self-avatar">G</span><div><b>Du (Du selbst)</b><small>Persönlicher Bereich</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-day">Heute</div><div class="message-row mine"><div class="message-bubble"><small>Du · gerade eben</small>Hallo! Das ist dein persönlicher Chat. Hier kannst du dir selbst Nachrichten schicken.</div></div></div><form class="chat-compose" id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Eine Nachricht eingeben …" aria-label="Nachricht"><button type="submit">Senden</button></form></div></div>
+  </section>
+  <section class="app-window chrome-window" id="chromeWindow" aria-label="Chrome">
+    <div class="app-titlebar chrome-titlebar" id="chromeDrag"><div class="app-title"><span class="chrome-mini">●</span> Google Chrome</div><div class="window-controls"><button id="chromeMin" aria-label="Minimieren">—</button><button id="chromeMax" aria-label="Maximieren">□</button><button id="chromeClose" aria-label="Schließen">×</button></div></div>
+    <div class="chrome-tabs"><button class="chrome-tab active" data-page="google">🌐 Google</button><button class="chrome-tab" data-page="math">📘 Mathegym</button></div>
+    <div class="chrome-toolbar"><button id="chromeBack" title="Zurück">‹</button><button id="chromeForward" title="Vor">›</button><button id="chromeReload" title="Neu laden">↻</button><div class="address-bar">🔒 <input id="chromeAddress" value="https://www.google.com" aria-label="Adresse"></div><button id="chromeGo">➜</button></div>
+    <div class="browser-page" id="googlePage"><div class="google-home"><div class="google-logo"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div><form id="googleSearch" class="google-search"><span>⌕</span><input id="googleQuery" placeholder="Google Suche" aria-label="Google Suche"><button type="submit">Suchen</button></form><p>Google-Suche · Mathegym ist als zweiter Tab geöffnet.</p></div></div>
+    <div class="browser-page math-page" id="mathPage" hidden><div class="math-card"><div class="math-brand">mathegym <span>Üben macht den Meister!</span></div><div class="math-level">MATHE-TRAINING · GRUNDRECHENARTEN</div><h2> löse die Aufgabe</h2><p id="mathQuestion" class="math-question">7 + 5 = ?</p><form id="mathForm" class="math-answer"><input id="mathAnswer" type="number" placeholder="Deine Antwort" required><button type="submit">Prüfen</button></form><div id="mathFeedback" class="math-feedback" aria-live="polite">Gib deine Lösung ein und prüfe sie.</div><button id="nextMath" class="math-next">Nächste Aufgabe →</button><div class="math-progress"><span id="mathScore">0 richtig gelöst</span><span>Übungsmodus</span></div></div></div>
+  </section>
+
   <div class="taskbar">
     <div class="task-center">
       <button class="task-button" id="startButton" aria-label="Startmenü"><svg viewBox="0 0 24 24"><path fill="#087bd1" d="M2 3.2L10.7 2v9H2zm10.2-1.4L22 0v11H12.2zM2 12.8h8.7v9L2 20.6zm10.2 0H22v11l-9.8-1.8z"/></svg></button>
@@ -222,6 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button>
     </div>
     <div class="tray"><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -293,6 +386,47 @@ const settingsDrag=document.getElementById("settingsWindowDrag");let settingsDra
 settingsDrag.addEventListener("pointerdown",e=>{if(e.target.closest("button")||settingsMaximized)return;const r=settingsWindow.getBoundingClientRect();settingsDragState={x:e.clientX-r.left,y:e.clientY-r.top};settingsDrag.setPointerCapture(e.pointerId)});
 settingsDrag.addEventListener("pointermove",e=>{if(!settingsDragState)return;settingsWindow.style.left=Math.max(0,Math.min(innerWidth-settingsWindow.offsetWidth,e.clientX-settingsDragState.x))+"px";settingsWindow.style.top=Math.max(0,Math.min(innerHeight-settingsWindow.offsetHeight-54,e.clientY-settingsDragState.y))+"px";settingsWindow.style.transform="none"});
 settingsDrag.addEventListener("pointerup",()=>settingsDragState=null);settingsDrag.addEventListener("pointercancel",()=>settingsDragState=null);
+// Word, Teams und Chrome: Fenstersteuerung
+function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaultHeight){
+ const win=document.getElementById(id),task=document.getElementById(taskId),bar=document.getElementById(dragId);
+ let maximized=false,previous=null,dragState=null;
+ const open=()=>{win.classList.add("open");startMenu.classList.remove("open");task.classList.add("active")};
+ const close=()=>{win.classList.remove("open");task.classList.remove("active")};
+ document.getElementById(id.replace("Window","Desktop")).addEventListener("click",open);
+ task.addEventListener("click",()=>win.classList.contains("open")?close():open());
+ document.getElementById(closeId).addEventListener("click",close);
+ document.getElementById(minId).addEventListener("click",close);
+ document.getElementById(maxId).addEventListener("click",()=>{maximized=!maximized;if(maximized){previous={left:win.style.left,top:win.style.top,width:win.style.width,height:win.style.height,transform:win.style.transform};Object.assign(win.style,{left:"8px",top:"8px",width:"calc(100% - 16px)",height:"calc(100% - 70px)",transform:"none"})}else{win.style.left=previous?.left||"50%";win.style.top=previous?.top||"47%";win.style.width=previous?.width||defaultWidth;win.style.height=previous?.height||defaultHeight;win.style.transform=previous?.transform||"translate(-50%,-50%)"}});
+ bar.addEventListener("pointerdown",e=>{if(e.target.closest("button")||maximized)return;const rect=win.getBoundingClientRect();dragState={x:e.clientX-rect.left,y:e.clientY-rect.top};bar.setPointerCapture(e.pointerId)});
+ bar.addEventListener("pointermove",e=>{if(!dragState)return;win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragState.x))+"px";win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight-54,e.clientY-dragState.y))+"px";win.style.transform="none"});
+ bar.addEventListener("pointerup",()=>dragState=null);bar.addEventListener("pointercancel",()=>dragState=null);
+}
+setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
+setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
+setupAppWindow("chromeWindow","taskChrome","chromeDrag","chromeMin","chromeMax","chromeClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
+// Word-Werkzeuge
+const wordPage=document.getElementById("wordPage");
+document.querySelectorAll(".word-tools [data-cmd]").forEach(b=>b.addEventListener("click",()=>{wordPage.focus();document.execCommand(b.dataset.cmd,false,null)}));
+document.getElementById("wordStyle").addEventListener("change",e=>{wordPage.focus();document.execCommand("fontName",false,e.target.value)});
+document.getElementById("wordSize").addEventListener("change",e=>{wordPage.focus();const sizes={"11":"3","12":"3","14":"4","16":"4","18":"5","24":"6","36":"7"};document.execCommand("fontSize",false,sizes[e.target.value])});
+document.getElementById("wordColor").addEventListener("input",e=>{wordPage.focus();document.execCommand("foreColor",false,e.target.value)});
+wordPage.addEventListener("input",()=>{const t=wordPage.innerText.trim();document.getElementById("wordCount").textContent=t?t.split(/\s+/).length:0});
+// Teams: persönliche Nachrichten lokal im offenen Fenster
+document.getElementById("chatForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("chatInput"),value=input.value.trim();if(!value)return;const row=document.createElement("div");row.className="message-row mine";const bubble=document.createElement("div");bubble.className="message-bubble";const meta=document.createElement("small");meta.textContent="Du · gerade eben";bubble.append(meta,document.createTextNode(value));row.append(bubble);const messages=document.getElementById("chatMessages");messages.append(row);messages.scrollTop=messages.scrollHeight;input.value="";input.focus()});
+// Chrome: Google-Suche und eingebauter Mathegym-Übungsbereich
+function showBrowserPage(page){document.querySelectorAll(".chrome-tab").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("googlePage").hidden=page!=="google";document.getElementById("mathPage").hidden=page!=="math";document.getElementById("chromeAddress").value=page==="math"?"https://www.mathegym.de/":"https://www.google.com"}
+document.querySelectorAll(".chrome-tab").forEach(b=>b.addEventListener("click",()=>showBrowserPage(b.dataset.page)));
+document.getElementById("googleSearch").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("googleQuery").value.trim();if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener")});
+document.getElementById("chromeGo").addEventListener("click",()=>{const v=document.getElementById("chromeAddress").value.trim();if(v)window.open(/^https?:\/\//i.test(v)?v:"https://"+v,"_blank","noopener")});
+document.getElementById("googleQuery").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("googleSearch").requestSubmit()});
+let mathA=7,mathB=5,mathOp="+",mathScore=0,mathChecked=false;
+function newMathTask(){const ops=["+","−","×"];mathOp=ops[Math.floor(Math.random()*ops.length)];mathA=mathOp==="×"?1+Math.floor(Math.random()*10):1+Math.floor(Math.random()*30);mathB=mathOp==="×"?1+Math.floor(Math.random()*10):1+Math.floor(Math.random()*30);if(mathOp==="−"&&mathB>mathA)[mathA,mathB]=[mathB,mathA];document.getElementById("mathQuestion").textContent=mathA+" "+mathOp+" "+mathB+" = ?";document.getElementById("mathAnswer").value="";document.getElementById("mathFeedback").textContent="Gib deine Lösung ein und prüfe sie.";mathChecked=false}
+document.getElementById("mathForm").addEventListener("submit",e=>{e.preventDefault();if(mathChecked)return;const answer=Number(document.getElementById("mathAnswer").value),correct=mathOp==="+"?mathA+mathB:mathOp==="−"?mathA-mathB:mathA*mathB;const feedback=document.getElementById("mathFeedback");if(answer===correct){feedback.textContent="Richtig! Sehr gut! 🎉";feedback.style.color="#16834a";mathScore++;document.getElementById("mathScore").textContent=mathScore+" richtig gelöst";mathChecked=true}else{feedback.textContent="Noch nicht ganz. Versuche es noch einmal!";feedback.style.color="#bd653d"}});
+document.getElementById("nextMath").addEventListener("click",newMathTask);
+document.getElementById("chromeReload").addEventListener("click",()=>{if(!document.getElementById("mathPage").hidden)newMathTask();else document.getElementById("googleQuery").value=""});
+document.getElementById("chromeBack").addEventListener("click",()=>showBrowserPage("google"));
+document.getElementById("chromeForward").addEventListener("click",()=>showBrowserPage("math"));
+newMathTask();
 document.querySelectorAll(".wallpaper-choice").forEach(button=>button.addEventListener("click",()=>{document.getElementById("desktop").dataset.wallpaper=button.dataset.wallpaper;document.querySelectorAll(".wallpaper-choice").forEach(b=>b.classList.toggle("selected",b===button))}));
 const darknessSlider=document.getElementById("darknessSlider");
 darknessSlider.addEventListener("input",()=>{const v=Number(darknessSlider.value);document.getElementById("desktop").style.setProperty("--darkness",(v/100).toFixed(2));document.getElementById("darknessValue").textContent=v+"%"});
