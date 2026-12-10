@@ -100,6 +100,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app-titlebar .window-controls button:last-child:hover{background:#e34b4b;color:white}
 .word-mini,.teams-mini,.chrome-mini{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;font-weight:700;font-size:14px}
 .word-mini{background:#185abd;color:white}.teams-mini{background:#6264a7;color:white}.chrome-mini{background:conic-gradient(#ea4335 0 33%,#fbbc05 33% 66%,#34a853 66%);color:#4285f4;border:3px solid #e8f0fe;border-radius:50%}
+.cookie-window{background:#f5f8fc;color:#24364a}
+.cookie-game{flex:1;min-height:0;overflow:auto;background:linear-gradient(145deg,#fff8eb,#f0f5fc);padding:clamp(14px,3vw,28px)}
+.cookie-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.cookie-eyebrow{font-size:9px;letter-spacing:1.6px;color:#b17a35;font-weight:800}
+.cookie-header h2{margin:5px 0;font-size:25px;color:#5a3822}
+.cookie-header p{margin:0;color:#8b796b;font-size:12px}
+.cookie-wallet{min-width:94px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #f0dfc8;text-align:center;color:#a86a1d;font-size:19px}
+.cookie-wallet strong{font-size:22px;color:#62401e}.cookie-wallet small{display:block;font-size:10px;color:#8b796b}
+.cookie-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:18px;align-items:stretch}
+.cookie-play{min-height:390px;border-radius:16px;background:radial-gradient(circle at 50% 45%,#fff5d8,#f5dfb9 70%);border:1px solid #ead4ae;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.cookie-stats{width:100%;display:flex;justify-content:space-between;color:#8b6a45;font-size:11px}
+.big-cookie{border:0;background:transparent;font-size:clamp(100px,17vw,160px);line-height:1.2;filter:drop-shadow(0 10px 6px #86532235);transition:transform .08s;touch-action:manipulation}
+.big-cookie:active{transform:scale(.92)}
+.cookie-hint{font-size:13px;font-weight:700;color:#79512c;margin:5px 0 12px;text-align:center}
+.cookie-progress{height:9px;width:min(260px,90%);border-radius:20px;background:#e6cda8;overflow:hidden}
+.cookie-progress span{display:block;width:0;height:100%;background:#d18b36;transition:width .15s}
+.cookie-rate{margin-top:12px;color:#9b7a56;font-size:11px}
+.cookie-shop{background:#fff;border:1px solid #e2e8ef;border-radius:14px;padding:16px;min-width:0}
+.cookie-shop h3{margin:0;color:#344a60;font-size:16px}
+.cookie-shop-intro{font-size:11px;color:#8190a0;margin:5px 0 13px}
+.cookie-upgrade{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #edf0f4}
+.cookie-upgrade-icon{width:34px;height:34px;flex-shrink:0;border-radius:9px;background:#fff3df;display:grid;place-items:center;font-size:19px}
+.cookie-upgrade-info{flex:1;min-width:0}.cookie-upgrade-info b{font-size:12px;color:#344a60}.cookie-upgrade-info p{margin:3px 0;color:#7c8998;font-size:10px;line-height:1.35}.cookie-upgrade-info small{color:#9aa5b1;font-size:9px}
+.cookie-buy{border:0;border-radius:7px;background:#2879b8;color:#fff;padding:8px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.cookie-buy:disabled{background:#cbd4df;color:#758292;cursor:not-allowed}
+.cookie-shop-foot{border-top:1px solid #edf0f4;padding-top:10px;margin-top:3px;color:#9aa5b1;font-size:9px}
+@media(max-width:650px){.cookie-layout{grid-template-columns:1fr}.cookie-play{min-height:300px}.cookie-shop{padding:13px}.cookie-header h2{font-size:21px}}
 .word-ribbon{background:#f7f9fc;border-bottom:1px solid #dbe2eb;flex-shrink:0}
 .word-tabs{height:35px;display:flex;align-items:center;gap:24px;padding:0 18px;font-size:12px;color:#526174}
 .word-tabs b{font-weight:500}.word-tabs b.active{color:#185abd;border-bottom:2px solid #185abd;height:35px;display:flex;align-items:center}
@@ -225,6 +252,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </button>
     <button class="desktop-icon" id="wordDesktop" aria-label="Word öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><path fill="#185abd" d="M25 4h19v40H25z"/><path fill="#2b7cd3" d="M4 10h26v28H4z"/><path fill="#103f91" d="M4 10h9v28H4z"/><path d="m9 17 3 14 4-9 4 9 3-14h-4l-1 8-3-8h-3l-2 8-1-8z" fill="#fff"/></svg></span><span>Word</span></button>
     <button class="desktop-icon" id="teamsDesktop" aria-label="Teams öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="36" cy="13" r="7" fill="#7b83eb"/><path d="M27 21h16v20H27z" fill="#505ac9"/><rect x="4" y="12" width="30" height="29" rx="5" fill="#6264a7"/><path d="M11 19h16v4h-6v13h-5V23h-5z" fill="#fff"/></svg></span><span>Teams</span></button>
+    <button class="desktop-icon" id="cookieDesktop" aria-label="Cookie Clicker öffnen"><span class="icon-art" style="font-size:36px">🍪</span><span>Cookie Clicker</span></button>
     <button class="desktop-icon" id="chromeDesktop" aria-label="Chrome öffnen"><span class="icon-art"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbbc05"/><path d="M24 24 13 44A22 22 0 0 1 4.5 13h22z" fill="#34a853"/><path d="M24 24h23A22 22 0 0 1 13 44z" fill="#ea4335"/><circle cx="24" cy="24" r="10.5" fill="#fff"/><circle cx="24" cy="24" r="8" fill="#4285f4"/></svg></span><span>Chrome</span></button>
   </div>
 
@@ -295,6 +323,28 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </section>
 
+  <section class="app-window cookie-window" id="cookieWindow" aria-label="Cookie Clicker">
+    <div class="app-titlebar" id="cookieDrag"><div class="app-title"><span>🍪</span> Cookie Clicker</div><div class="window-controls"><button id="cookieMin" aria-label="Minimieren">—</button><button id="cookieMax" aria-label="Maximieren">□</button><button id="cookieClose" aria-label="Schließen">×</button></div></div>
+    <div class="cookie-game">
+      <header class="cookie-header"><div><div class="cookie-eyebrow">DEINE KLEINE KLICKER-FABRIK</div><h2>Cookie Clicker</h2><p>Klicke, sammle Münzen und baue deine Keks-Fabrik aus.</p></div><div class="cookie-wallet">🪙 <strong id="cookieCoins">0</strong><small>Münzen</small></div></header>
+      <div class="cookie-layout">
+        <section class="cookie-play">
+          <div class="cookie-stats"><span>👆 Klicks: <b id="cookieClicks">0/3</b></span><span>🍪 Gesamt: <b id="cookieBaked">0</b></span></div>
+          <button class="big-cookie" id="bigCookie" aria-label="Cookie anklicken">🍪</button>
+          <div class="cookie-hint" id="cookieHint">Noch 3 Klicks bis zur nächsten Münze!</div>
+          <div class="cookie-progress"><span id="cookieProgress"></span></div>
+          <div class="cookie-rate" id="cookieRate">1 Münze pro 3 Klicks</div>
+        </section>
+        <aside class="cookie-shop"><h3>🛒 Verbesserungen</h3><p class="cookie-shop-intro">Gib deine Münzen aus, um schneller zu verdienen.</p>
+          <article class="cookie-upgrade"><div class="cookie-upgrade-icon">⚡</div><div class="cookie-upgrade-info"><b id="cookieClickTitle">Flinke Finger</b><p id="cookieClickDesc">Du brauchst nur noch 2 Klicks pro Münze.</p><small id="cookieClickLevel">Stufe 0</small></div><button id="buyCookieClick" class="cookie-buy">10 🪙</button></article>
+          <article class="cookie-upgrade"><div class="cookie-upgrade-icon">✨</div><div class="cookie-upgrade-info"><b id="cookieBonusTitle">Goldener Cookie</b><p id="cookieBonusDesc">Jede verdiente Münze zählt doppelt.</p><small id="cookieBonusLevel">Stufe 0</small></div><button id="buyCookieBonus" class="cookie-buy">25 🪙</button></article>
+          <article class="cookie-upgrade"><div class="cookie-upgrade-icon">🏭</div><div class="cookie-upgrade-info"><b id="cookieAutoTitle">Keks-Automat</b><p id="cookieAutoDesc">Verdient automatisch 1 Münze alle 10 Sekunden.</p><small id="cookieAutoLevel">Stufe 0</small></div><button id="buyCookieAuto" class="cookie-buy">40 🪙</button></article>
+          <div class="cookie-shop-foot">Dein Fortschritt wird automatisch gespeichert.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section class="app-window word-window" id="wordWindow" aria-label="Word">
     <div class="app-titlebar" id="wordDrag"><div class="app-title"><span class="word-mini">W</span> Dokument1 – Word</div><div class="window-controls"><button id="wordMin" aria-label="Minimieren">—</button><button id="wordMax" aria-label="Maximieren">□</button><button id="wordClose" aria-label="Schließen">×</button></div></div>
     <div class="word-ribbon"><div class="word-tabs"><b>Datei</b><b class="active">Start</b><b>Einfügen</b><b>Layout</b><b>Überprüfen</b><b>Ansicht</b></div><div class="word-tools"><select id="wordStyle" aria-label="Schriftart"><option>Arial</option><option>Calibri</option><option>Georgia</option><option>Times New Roman</option></select><select id="wordSize" aria-label="Schriftgröße"><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>24</option><option>36</option></select><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><input id="wordColor" type="color" value="#222222" title="Schriftfarbe"><span class="tool-divider"></span><button data-cmd="insertUnorderedList">• Liste</button><button data-cmd="justifyLeft">≡</button><button data-cmd="justifyCenter">☰</button><button data-cmd="justifyRight">≡</button></div></div>
@@ -321,7 +371,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
-      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button>
     </div>
     <div class="tray"><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -408,6 +458,38 @@ function setupAppWindow(id,taskId,dragId,minId,maxId,closeId,defaultWidth,defaul
  bar.addEventListener("pointermove",e=>{if(!dragState)return;win.style.left=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-dragState.x))+"px";win.style.top=Math.max(0,Math.min(innerHeight-win.offsetHeight-54,e.clientY-dragState.y))+"px";win.style.transform="none"});
  bar.addEventListener("pointerup",()=>dragState=null);bar.addEventListener("pointercancel",()=>dragState=null);
 }
+// Cookie Clicker: lokaler Spielstand und Upgrades
+const cookieSaveKey="spieleDesktopCookieClickerV1";
+let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
+try{const saved=JSON.parse(localStorage.getItem(cookieSaveKey)||"null");if(saved&&typeof saved==="object")cookieState={...cookieState,...saved}}catch(error){}
+function saveCookieState(){try{localStorage.setItem(cookieSaveKey,JSON.stringify(cookieState))}catch(error){}}
+function cookieCost(type){return type==="click"?10*Math.pow(2,cookieState.clickLevel):type==="bonus"?25*Math.pow(2,cookieState.bonusLevel):40*Math.pow(2,cookieState.autoLevel)}
+function renderCookieGame(){
+ document.getElementById("cookieCoins").textContent=Math.floor(cookieState.coins);
+ document.getElementById("cookieClicks").textContent=cookieState.clicks+"/"+cookieState.clicksPerCoin;
+ document.getElementById("cookieBaked").textContent=cookieState.baked;
+ document.getElementById("cookieHint").textContent="Noch "+(cookieState.clicksPerCoin-cookieState.clicks)+" Klicks bis zur nächsten Münze!";
+ document.getElementById("cookieProgress").style.width=(cookieState.clicks/cookieState.clicksPerCoin*100)+"%";
+ document.getElementById("cookieRate").textContent=cookieState.coinMultiplier+" Münze"+(cookieState.coinMultiplier===1?"":"n")+" pro "+cookieState.clicksPerCoin+" Klick"+(cookieState.clicksPerCoin===1?"":"s");
+ document.getElementById("cookieClickLevel").textContent="Stufe "+cookieState.clickLevel;
+ document.getElementById("cookieClickDesc").textContent=cookieState.clicksPerCoin>1?"Du brauchst nur noch "+(cookieState.clicksPerCoin-1)+" Klick"+(cookieState.clicksPerCoin-1===1?"":"s")+" pro Münze.":"Du verdienst schon mit jedem Klick Münzen.";
+ document.getElementById("cookieBonusLevel").textContent="Stufe "+cookieState.bonusLevel;
+ document.getElementById("cookieBonusDesc").textContent="Deine Münzen pro Auszahlung: "+cookieState.coinMultiplier+".";
+ document.getElementById("cookieAutoLevel").textContent="Stufe "+cookieState.autoLevel;
+ document.getElementById("cookieAutoDesc").textContent=cookieState.autoLevel?"Automatisch "+cookieState.autoLevel+" Münzen alle 10 Sekunden.":"Verdient automatisch 1 Münze alle 10 Sekunden.";
+ [["buyCookieClick","click"],["buyCookieBonus","bonus"],["buyCookieAuto","auto"]].forEach(([id,type])=>{const b=document.getElementById(id);b.textContent=cookieCost(type)+" 🪙";b.disabled=cookieState.coins<cookieCost(type)||(type==="click"&&cookieState.clicksPerCoin===1)});
+}
+document.getElementById("bigCookie").addEventListener("click",()=>{
+ cookieState.clicks++;cookieState.baked++;
+ if(cookieState.clicks>=cookieState.clicksPerCoin){cookieState.clicks=0;cookieState.coins+=cookieState.coinMultiplier}
+ saveCookieState();renderCookieGame();
+});
+document.getElementById("buyCookieClick").addEventListener("click",()=>{const cost=cookieCost("click");if(cookieState.coins<cost||cookieState.clicksPerCoin===1)return;cookieState.coins-=cost;cookieState.clicksPerCoin--;cookieState.clickLevel++;saveCookieState();renderCookieGame()});
+document.getElementById("buyCookieBonus").addEventListener("click",()=>{const cost=cookieCost("bonus");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.coinMultiplier*=2;cookieState.bonusLevel++;saveCookieState();renderCookieGame()});
+document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
+setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},10000);
+renderCookieGame();
+setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax","cookieClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("chromeWindow","taskChrome","chromeDrag","chromeMin","chromeMax","chromeClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
