@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papierkorb</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(145deg,#dceeff,#f5f8fc);font-family:"Segoe UI",Arial,sans-serif;color:#23364b}.wrap{text-align:center;padding:32px}.bin{width:min(48vw,280px);height:auto;filter:drop-shadow(0 18px 18px rgba(32,66,100,.18))}.title{font-size:clamp(24px,4vw,36px);font-weight:600;margin:24px 0 8px}.sub{color:#60758b;font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<svg class="bin" viewBox="0 0 240 280" role="img" aria-label="Illustration eines grauen Papierkorbs">
+<defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#aab9c8"/><stop offset=".48" stop-color="#eef4f8"/><stop offset="1" stop-color="#91a5b8"/></linearGradient><linearGradient id="lid" x1="0" x2="0" y2="1"><stop stop-color="#f8fbfd"/><stop offset="1" stop-color="#9fb2c4"/></linearGradient></defs>
+<ellipse cx="120" cy="251" rx="76" ry="13" fill="#9db0c3" opacity=".35"/>
+<path d="M66 79h108l-10 151a12 12 0 0 1-12 11H88a12 12 0 0 1-12-11z" fill="url(#body)" stroke="#8198ad" stroke-width="3"/>
+<path d="M91 96v124M120 96v124M149 96v124" stroke="#8198ad" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+<path d="M52 65h136l-7 19H59z" fill="url(#lid)" stroke="#8198ad" stroke-width="3"/>
+<path d="M101 52h38a8 8 0 0 0 8-8v-5H93v5a8 8 0 0 0 8 8z" fill="#b5c5d3" stroke="#8198ad" stroke-width="3"/>
+<path d="M43 65h154" stroke="#71899f" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="title">Papierkorb</div>
+<div class="sub">Hier ist dein Papierkorb.</div>
+</main>
+</body>
+</html>
