@@ -602,17 +602,13 @@ function showAllStartApps(){
  startAllAppsPanel.innerHTML="";
  const appTitle=document.createElement("div");appTitle.className="start-recent-title";appTitle.textContent="Programme";startAllAppsPanel.appendChild(appTitle);
  desktopPrograms.forEach(program=>startAllAppsPanel.appendChild(makeStartResult(program.title,"App öffnen",()=>launchDesktopProgram(program))));
- const gameTitle=document.createElement("div");gameTitle.className="start-recent-title";gameTitle.style.marginTop="10px";gameTitle.textContent="Alle Games";startAllAppsPanel.appendChild(gameTitle);
- allGames.forEach(game=>startAllAppsPanel.appendChild(makeStartResult(game.title,"Von "+game.owner,()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()})));
 }
 function renderStartSearch(){
  const query=startSearchInput.value.trim().toLocaleLowerCase("de");
  const apps=desktopPrograms.filter(a=>a.title.toLocaleLowerCase("de").includes(query));
- const games=allGames.filter(g=>(g.title+" "+g.owner).toLocaleLowerCase("de").includes(query));
  startSearchResults.innerHTML="";
- if(!apps.length&&!games.length){const empty=document.createElement("div");empty.className="start-game-result";empty.textContent="Keine passenden Apps oder Spiele gefunden.";startSearchResults.appendChild(empty)}
+ if(!apps.length){const empty=document.createElement("div");empty.className="start-game-result";empty.textContent="Keine passenden Programme gefunden.";startSearchResults.appendChild(empty)}
  apps.forEach(app=>startSearchResults.appendChild(makeStartResult(app.title,"Programm",()=>launchDesktopProgram(app))));
- games.forEach(game=>startSearchResults.appendChild(makeStartResult(game.title,"Spiel · "+game.owner,()=>{startMenu.classList.remove("open");activeFilter="all";activeTab="library";openSteam()})));
 }
 document.getElementById("startAllAppsToggle").addEventListener("click",()=>{const show=startAllAppsPanel.hidden;startAllAppsPanel.hidden=!show;if(show)showAllStartApps();startSearchResults.classList.remove("visible")});
 startSearchInput.addEventListener("focus",()=>{startSearchResults.classList.add("visible");startAllAppsPanel.hidden=true;renderStartSearch()});
