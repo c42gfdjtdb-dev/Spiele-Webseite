@@ -247,6 +247,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bj-rules{font-size:10px;color:#c5d8cc;line-height:1.5;margin-top:10px}
 @media(max-width:600px){.bj-table{grid-template-columns:1fr}.desktop-money{top:12px;right:10px;padding:7px 9px}.desktop-money strong{font-size:16px}}
 
+
+/* Mein Gaming-Zimmer */
+.room-window{background:#edf2f7}
+.room-app{flex:1;min-height:0;overflow:auto;padding:20px;background:linear-gradient(145deg,#eef4fb,#dce7f2)}
+.room-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.room-heading h2{margin:0;color:#263b53;font-size:23px}.room-heading p{margin:4px 0 0;color:#71849a;font-size:12px}
+.room-balance{background:#fff;border:1px solid #d8e2ec;border-radius:10px;padding:9px 13px;color:#8a641e;font-weight:800;white-space:nowrap}
+.room-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.8fr);gap:15px;align-items:start}
+.room-scene{position:relative;min-height:390px;overflow:hidden;border:8px solid #d4b99a;border-bottom-width:15px;border-radius:12px;background:linear-gradient(180deg,#9ac7df 0 55%,#d9c4a8 55% 100%);box-shadow:inset 0 0 0 2px #fff8}
+.room-wall{position:absolute;inset:0 0 42%;background:linear-gradient(145deg,#dce7f0,#b9ccdc)}
+.room-window-view{position:absolute;top:24px;right:24px;width:28%;height:34%;border:7px solid #f5f0e8;border-radius:4px;background:linear-gradient(#79b8e4 0 55%,#6e9a6c 56%);box-shadow:0 4px 10px #31465b30}
+.room-window-view:before,.room-window-view:after{content:"";position:absolute;background:#f5f0e8}.room-window-view:before{width:5px;top:0;bottom:0;left:50%}.room-window-view:after{height:5px;left:0;right:0;top:50%}
+.room-poster{position:absolute;top:28px;left:9%;width:17%;height:23%;border:6px solid #f5f0e8;background:linear-gradient(145deg,#1d3154,#8a54a5);display:grid;place-items:center;font-size:clamp(20px,4vw,40px);box-shadow:0 4px 8px #31465b30}
+.room-floor{position:absolute;left:0;right:0;bottom:0;height:43%;background:repeating-linear-gradient(90deg,#bd9875 0 54px,#c9a783 55px 58px)}
+.room-rug{position:absolute;left:13%;right:13%;bottom:10%;height:22%;border-radius:50%;background:#687c9a;opacity:.8}
+.room-desk{position:absolute;left:23%;bottom:27%;width:53%;height:9%;border-radius:5px;background:#654a3b;box-shadow:0 7px 0 -2px #49372e}
+.room-desk:before,.room-desk:after{content:"";position:absolute;top:95%;height:85px;width:9px;background:#49372e}.room-desk:before{left:10%}.room-desk:after{right:10%}
+.room-monitor{position:absolute;left:40%;bottom:39%;width:23%;height:24%;border:7px solid #273447;border-bottom-width:10px;border-radius:6px;background:radial-gradient(circle at 50% 45%,#27d6dc,#334a9a 55%,#151f3d);box-shadow:0 0 18px #42c8e988}
+.room-monitor:after{content:"";position:absolute;width:18px;height:20px;left:calc(50% - 9px);top:100%;background:#344356}
+.room-keyboard{position:absolute;left:42%;bottom:34%;width:19%;height:3%;border-radius:4px;background:#d9e3ed}
+.room-chair{position:absolute;left:45%;bottom:5%;font-size:clamp(38px,6vw,64px);filter:drop-shadow(0 5px 3px #3445)}
+.room-object{position:absolute;z-index:2;display:none;font-size:clamp(26px,4vw,46px);filter:drop-shadow(0 4px 3px #26364b55)}
+.room-object.owned{display:block}
+.room-led{left:2%;top:58%}.room-plant{right:5%;bottom:14%}.room-sofa{left:4%;bottom:13%}.room-shelf{right:4%;top:50%}.room-neon{left:39%;top:9%}.room-aquarium{right:30%;bottom:15%}
+.room-shop{background:#fff;border:1px solid #dce5ee;border-radius:12px;padding:14px}
+.room-shop h3{margin:0;color:#344a60;font-size:15px}.room-shop>p{margin:4px 0 10px;color:#8190a0;font-size:11px}
+.room-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #edf0f4}
+.room-item-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;background:#f0f5fa;border-radius:8px;font-size:22px}
+.room-item-info{flex:1;min-width:0}.room-item-info b{font-size:11px;color:#344a60}.room-item-info small{display:block;margin-top:3px;color:#8291a1;font-size:10px}
+.room-buy{border:0;border-radius:7px;background:#2879b8;color:white;padding:8px 9px;font-size:10px;font-weight:700;white-space:nowrap}.room-buy:disabled{background:#cbd4df;color:#758292;cursor:not-allowed}
+.room-owned{background:#e5f5ec!important;color:#24784b!important}
+.room-foot{margin-top:8px;color:#91a0ae;font-size:10px;line-height:1.45}
+@media(max-width:680px){.room-layout{grid-template-columns:1fr}.room-scene{min-height:320px}.room-app{padding:12px}.room-heading h2{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -410,7 +444,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <button class="task-button" id="taskSteam" aria-label="Steam"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#171d25"/><circle cx="31.5" cy="16.5" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="31.5" cy="16.5" r="3.4" fill="#fff"/><path d="M7 25l12 5.2a8 8 0 0 0 15-1.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="19.5" cy="31" r="5.2" fill="none" stroke="#fff" stroke-width="3.5"/></svg></button>
       <button class="task-button" id="taskTrash" aria-label="Papierkorb"><svg viewBox="0 0 48 48"><path d="M13 14h22l-2 28H15z" fill="#dce8f4" stroke="#536f89" stroke-width="1.5"/><path d="M10 11h28M19 8h10" stroke="#536f89" stroke-width="3" stroke-linecap="round"/><path d="M20 19v17m8-17v17" stroke="#8198ad" stroke-width="2"/></svg></button>
       <button class="task-button" id="taskSettings" aria-label="Einstellungen"><svg viewBox="0 0 48 48"><path d="M20 3h8l1.2 5.2a16 16 0 0 1 3.8 1.6l4.7-2.5 5.7 5.7-2.5 4.7a16 16 0 0 1 1.6 3.8L47 23v8l-5.2 1.2a16 16 0 0 1-1.6 3.8l2.5 4.7-5.7 5.7-4.7-2.5a16 16 0 0 1-3.8 1.6L28 51h-8l-1.2-5.2a16 16 0 0 1-3.8-1.6l-4.7 2.5-5.7-5.7 2.5-4.7a16 16 0 0 1-1.6-3.8L0 31v-8l5.2-1.2a16 16 0 0 1 1.6-3.8l-2.5-4.7L10 7.6l4.7 2.5a16 16 0 0 1 3.8-1.6z" fill="#6d8ba8" transform="translate(2 0) scale(.92)"/><circle cx="24" cy="24" r="8" fill="#fff"/></svg></button>
-      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button>
+      <button class="task-button" id="taskWord" aria-label="Word"><span class="word-mini">W</span></button><button class="task-button" id="taskTeams" aria-label="Teams"><span class="teams-mini">T</span></button><button class="task-button" id="taskChrome" aria-label="Chrome"><span class="chrome-mini">●</span></button><button class="task-button" id="taskCookie" aria-label="Cookie Clicker">🍪</button><button class="task-button" id="taskBlackjack" aria-label="Blackjack">🃏</button><button class="task-button" id="taskRoom" aria-label="Mein Zimmer">🎮</button>
     </div>
     <div class="tray"><span class="tray-money" id="trayEuro">0,00 €</span><div class="tray-icons"><span>⌃</span><span>◖</span><span>◉</span><span>🔊</span></div><div class="clock"><div id="clockTime">16:30</div><div id="clockDate">10.12.2026</div></div></div>
   </div>
@@ -554,6 +588,36 @@ document.getElementById("buyCookieBonus").addEventListener("click",()=>{const co
 document.getElementById("buyCookieAuto").addEventListener("click",()=>{const cost=cookieCost("auto");if(cookieState.coins<cost)return;cookieState.coins-=cost;cookieState.autoLevel++;saveCookieState();renderCookieGame()});
 setInterval(()=>{if(cookieState.autoLevel>0){cookieState.coins+=cookieState.autoLevel;saveCookieState();renderCookieGame()}},30000);
 renderCookieGame();
+
+ // Mein Gaming-Zimmer: Einkäufe kosten Cookie-Münzen und werden lokal gespeichert.
+ const roomSaveKey="spieleDesktopGamingRoomV1";
+ const roomCatalog=[
+  {id:"led",name:"LED-Lichterkette",icon:"💡",cost:150,desc:"Stimmungsvolles Licht"},
+  {id:"plant",name:"Gaming-Pflanze",icon:"🪴",cost:300,desc:"Ein bisschen Grün"},
+  {id:"shelf",name:"Spiele-Regal",icon:"📚",cost:500,desc:"Platz für deine Sammlung"},
+  {id:"sofa",name:"Gemütliches Sofa",icon:"🛋️",cost:800,desc:"Chill-Ecke neben dem Setup"},
+  {id:"neon",name:"RGB-Neonschild",icon:"🌈",cost:1200,desc:"Richtiges Gaming-Feeling"},
+  {id:"aquarium",name:"Mini-Aquarium",icon:"🐠",cost:1800,desc:"Ein kleines Highlight"}
+ ];
+ let roomOwned=[];
+ try{const savedRoom=JSON.parse(localStorage.getItem(roomSaveKey)||"[]");if(Array.isArray(savedRoom))roomOwned=savedRoom.filter(id=>roomCatalog.some(item=>item.id===id))}catch(error){}
+ function saveRoom(){try{localStorage.setItem(roomSaveKey,JSON.stringify(roomOwned))}catch(error){}}
+ function renderRoom(){
+  document.getElementById("roomCoins").textContent=formatGameNumber(cookieState.coins);
+  document.querySelectorAll(".room-object").forEach(el=>el.classList.toggle("owned",roomOwned.includes(el.dataset.roomObject)));
+  document.getElementById("roomItems").innerHTML=roomCatalog.map(item=>{
+   const owned=roomOwned.includes(item.id);
+   return '<div class="room-item"><div class="room-item-icon">'+item.icon+'</div><div class="room-item-info"><b>'+item.name+'</b><small>'+item.desc+'</small></div><button class="room-buy'+(owned?' room-owned':'')+'" data-room-buy="'+item.id+'" '+(owned||cookieState.coins<item.cost?'disabled':'')+'>'+(owned?'✓ Gekauft':formatGameNumber(item.cost)+' 🪙')+'</button></div>';
+  }).join("");
+ }
+ document.getElementById("roomItems").addEventListener("click",e=>{
+  const button=e.target.closest("[data-room-buy]");if(!button)return;
+  const item=roomCatalog.find(x=>x.id===button.dataset.roomBuy);
+  if(!item||roomOwned.includes(item.id)||cookieState.coins<item.cost)return;
+  cookieState.coins-=item.cost;roomOwned.push(item.id);saveCookieState();saveRoom();renderCookieGame();renderRoom();
+ });
+
+renderRoom();
 
 setupAppWindow("wordWindow","taskWord","wordDrag","wordMin","wordMax","wordClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
 setupAppWindow("teamsWindow","taskTeams","teamsDrag","teamsMin","teamsMax","teamsClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
