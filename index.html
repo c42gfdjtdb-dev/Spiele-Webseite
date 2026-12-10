@@ -551,7 +551,7 @@ setupAppWindow("cookieWindow","taskCookie","cookieDrag","cookieMin","cookieMax",
 setupAppWindow("blackjackWindow","taskBlackjack","blackjackDrag","blackjackMin","blackjackMax","blackjackClose","min(900px,calc(100vw - 28px))","min(650px,calc(100dvh - 90px))");
  setupAppWindow("roomWindow","taskRoom","roomDrag","roomMin","roomMax","roomClose","min(1000px,calc(100vw - 24px))","min(700px,calc(100dvh - 82px))");
 // Cookie Clicker: gemeinsamer Geldbeutel, speicherbare Upgrades und exponentieller Fortschritt
-const cookieSaveKey="spieleDesktopCookieClickerV1";
+const cookieSaveKey="spieleDesktopCookieClickerV2"; // Reset: neuer Spielstand mit 0 Münzen und ohne Upgrades
 let cookieState={coins:0,clicks:0,clicksPerCoin:3,clickLevel:0,coinMultiplier:1,bonusLevel:0,autoLevel:0,baked:0};
 try{const saved=JSON.parse(localStorage.getItem(cookieSaveKey)||"null");if(saved&&typeof saved==="object")cookieState={...cookieState,...saved}}catch(error){}
 cookieState.coins=Math.max(0,Number(cookieState.coins)||0);
