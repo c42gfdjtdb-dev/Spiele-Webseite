@@ -480,7 +480,7 @@ async function renderGoogleCse(elementId,q){
 }
 function openGoogleSearchTab(q){
  const id="search"+(++searchTabCount),url="https://www.google.com/search?q="+encodeURIComponent(q);
- const tab=document.createElement("button");tab.className="chrome-tab";tab.dataset.page=id;tab.dataset.url=url;tab.textContent="🔎 "+q;tab.title=q;addBrowserTabCloseButton(tab);document.getElementById("chromeTabs").append(tab);
+ const tab=document.createElement("button");tab.className="chrome-tab";tab.dataset.page=id;tab.dataset.url=url;tab.dataset.query=q;tab.dataset.kind="google-search";tab.textContent="🔎 "+q;tab.title=q;addBrowserTabCloseButton(tab);document.getElementById("chromeTabs").append(tab);
  const wrap=document.createElement("div");wrap.className="search-page-wrap";wrap.dataset.searchPage=id;wrap.hidden=true;
  const results=document.createElement("div");results.className="google-cse-results";results.id="googleCse"+searchTabCount;
  wrap.append(results);document.getElementById("searchPages").append(wrap);showBrowserPage(id);
@@ -493,7 +493,25 @@ let mathA=7,mathB=5,mathOp="+",mathScore=0,mathChecked=false;
 function newMathTask(){const ops=["+","−","×"];mathOp=ops[Math.floor(Math.random()*ops.length)];mathA=mathOp==="×"?1+Math.floor(Math.random()*10):1+Math.floor(Math.random()*30);mathB=mathOp==="×"?1+Math.floor(Math.random()*10):1+Math.floor(Math.random()*30);if(mathOp==="−"&&mathB>mathA)[mathA,mathB]=[mathB,mathA];document.getElementById("mathQuestion").textContent=mathA+" "+mathOp+" "+mathB+" = ?";document.getElementById("mathAnswer").value="";document.getElementById("mathFeedback").textContent="Gib deine Lösung ein und prüfe sie.";mathChecked=false}
 document.getElementById("mathForm").addEventListener("submit",e=>{e.preventDefault();if(mathChecked)return;const answer=Number(document.getElementById("mathAnswer").value),correct=mathOp==="+"?mathA+mathB:mathOp==="−"?mathA-mathB:mathA*mathB;const feedback=document.getElementById("mathFeedback");if(answer===correct){feedback.textContent="Richtig! Sehr gut! 🎉";feedback.style.color="#16834a";mathScore++;document.getElementById("mathScore").textContent=mathScore+" richtig gelöst";mathChecked=true}else{feedback.textContent="Noch nicht ganz. Versuche es noch einmal!";feedback.style.color="#bd653d"}});
 document.getElementById("nextMath").addEventListener("click",newMathTask);
-document.getElementById("chromeReload").addEventListener("click",()=>{if(!document.getElementById("mathPage").hidden)newMathTask();else document.getElementById("googleQuery").value=""});
+document.getElementById("chromeReload").addEventListener("click",()=>{
+ const page=activeChromePage;
+ if(page==="math"){newMathTask();return}
+ if(page==="google"){document.getElementById("googleQuery").value="";document.getElementById("googleQuery").focus();return}
+ const tab=document.querySelector('.chrome-tab[data-page="'+page+'"]');
+ const wrap=document.querySelector('.search-page-wrap[data-search-page="'+page+'"]');
+ if(!tab||!wrap)return;
+ if(tab.dataset.kind==="google-search"){
+  const target=wrap.querySelector(".google-cse-results");
+  const element=target&&google?.search?.cse?.element?.getElement(target.id);
+  if(element){
+   try{element.clearAllResults();element.execute(tab.dataset.query||"");}
+   catch(error){renderGoogleCse(target.id,tab.dataset.query||"")}
+  }else if(target){renderGoogleCse(target.id,tab.dataset.query||"")}
+ }else{
+  const frame=wrap.querySelector("iframe");
+  if(frame){const current=frame.src;frame.src="about:blank";requestAnimationFrame(()=>{if(frame.isConnected)frame.src=current})}
+ }
+});
 document.getElementById("chromeBack").addEventListener("click",()=>showBrowserPage("google"));
 document.getElementById("chromeForward").addEventListener("click",()=>showBrowserPage("math"));
 newMathTask();
